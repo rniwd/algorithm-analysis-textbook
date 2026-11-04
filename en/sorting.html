@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting: insertion sort and merge sort — 3AM</title>
+<meta name="description" content="A complete walkthrough of two sorting algorithms: insertion sort (a nonrecursive algorithm) and mergesort (a recursive one). The idea, a step-by-step example, pseudocode, analysis, Big-O, Python code, animations.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script defer src="../data/en/glossary.js"></script>
+<script defer src="../assets/viz/common.js"></script>
+<script defer src="../assets/viz/sorts.js"></script>
+<script defer src="../assets/nav.js"></script>
+</head>
+<body data-page="sorting">
+<div class="layout">
+<nav class="toc" aria-label="Page sections"></nav>
+<main>
+<p class="kicker">Homework · Levitin, §4.1 and §5.1</p>
+<h1>Two Sorting Algorithms: Insertion Sort and Mergesort</h1>
+<p class="lead">We take two algorithms from the idea all the way to code. Insertion sort is an example of a nonrecursive algorithm, mergesort of a recursive one. At the end we compare which one is faster and why.</p>
+
+<h2 id="task">What we do</h2>
+<p>Both algorithms solve the same problem: arrange the numbers of an array in increasing order. For example, turn $[89, 45, 68, 90]$ into $[45, 68, 89, 90]$.</p>
+<p>For each algorithm we follow the same order:</p>
+<ol>
+<li><strong>Idea</strong>: how it works, with an everyday example.</li>
+<li><strong>Step-by-step example</strong> and an animation where you can walk through every step yourself.</li>
+<li><strong>Pseudocode</strong> in Levitin's notation.</li>
+<li><strong>Analysis</strong>: we count how many times the <a data-term="basic-operation">basic operation</a> is executed and obtain a formula.</li>
+<li><strong>Big-O</strong>: what this formula means in practice.</li>
+<li><strong>Python code</strong> with a counter: the program verifies that the formula is correct.</li>
+</ol>
+<p>In both algorithms the basic operation is the <strong>comparison of two elements</strong>. Comparisons are executed most often, and the running time depends on their number.</p>
+
+<h2 id="insertion">Part 1. Insertion sort (a nonrecursive algorithm)</h2>
+
+<h3 id="ins-idea">Idea: like cards in your hand</h3>
+<p>Imagine picking up cards from the table one at a time. The cards in your hand are always kept in order. You compare each new card with the cards in your hand from right to left until you find its place, and insert it there.</p>
+<p>The same goes for an array. The left part of the array is the “hand”: it is already sorted. Initially it holds one element, $A[0]$. At each step we take the next element $v = A[i]$ and shift to the right all elements of the hand that are greater than $v$. We put $v$ into the freed cell. The hand has grown by one element. We do this for $i = 1, 2, \dots, n-1$.</p>
+
+<h3 id="ins-example">Step-by-step example</h3>
+<p>Let us sort the array from Levitin's book: $89, 45, 68, 90, 29, 34, 17$. The bar $|$ separates the sorted part (on the left) from the rest. The inserted element is in bold.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>Take $v$</th><th>Array after the step</th><th>Comparisons</th><th>Why that many</th></tr></thead>
+<tbody>
+<tr><td>start</td><td>—</td><td>89 | 45 68 90 29 34 17</td><td>0</td><td>a single element is already “sorted”</td></tr>
+<tr><td>$i = 1$</td><td>45</td><td><b>45</b> 89 | 68 90 29 34 17</td><td>1</td><td>89 &gt; 45: shift; no more elements</td></tr>
+<tr><td>$i = 2$</td><td>68</td><td>45 <b>68</b> 89 | 90 29 34 17</td><td>2</td><td>89 &gt; 68: shift; 45 &gt; 68: no, stop</td></tr>
+<tr><td>$i = 3$</td><td>90</td><td>45 68 89 <b>90</b> | 29 34 17</td><td>1</td><td>89 &gt; 90: no, stop at once</td></tr>
+<tr><td>$i = 4$</td><td>29</td><td><b>29</b> 45 68 89 90 | 34 17</td><td>4</td><td>all four are greater than 29</td></tr>
+<tr><td>$i = 5$</td><td>34</td><td>29 <b>34</b> 45 68 89 90 | 17</td><td>5</td><td>four are greater than 34, stop at 29</td></tr>
+<tr><td>$i = 6$</td><td>17</td><td><b>17</b> 29 34 45 68 89 90</td><td>6</td><td>all six are greater than 17</td></tr>
+</tbody>
+</table>
+</div>
+<p>In total, $1 + 2 + 1 + 4 + 5 + 6 = 19$ comparisons. Note: at step $i = 3$ one comparison was enough, because 90 was already in its place. But 17 had to be compared with everything. <strong>The number of comparisons depends on which array is given as input.</strong></p>
+<div class="viz" data-viz="insertion">
+<figcaption>Animation of insertion sort. The blue label $v$ marks the element looking for its place. A red cell is a comparison “yes, greater, shift”, a green one is “no, place found”. Try the inputs “decreasing” and “already sorted”: the counter will show the worst and best cases.</figcaption>
+</div>
+
+<h3 id="ins-pseudo">Pseudocode</h3>
+<pre class="pseudo">ALGORITHM InsertionSort(A[0..n − 1])
+//Sorts a given array by insertion sort
+//Input: An array A[0..n − 1] of n orderable elements
+//Output: Array A[0..n − 1] sorted in nondecreasing order
+for i ← 1 to n − 1 do
+    v ← A[i]
+    j ← i − 1
+    while j ≥ 0 and A[j] > v do
+        A[j + 1] ← A[j]
+        j ← j − 1
+    A[j + 1] ← v</pre>
+<p>Line by line: $v$ is the element being inserted; $j$ moves through the sorted part from right to left; while the element $A[j]$ is greater than $v$, we shift it one cell to the right; when the loop stops, the cell $A[j+1]$ is free, and we put $v$ there.</p>
+
+<h3 id="ins-analysis">Analysis following the five-step plan</h3>
+<div class="plan-walk">
+<div><span class="k">1. Input size</span><div class="v">The number of elements $n$.</div></div>
+<div><span class="k">2. Basic operation</span><div class="v">The comparison $A[j] > v$ in the inner loop. It sits in the innermost place and is executed most often.</div></div>
+<div><span class="k">3. Cases</span><div class="v">They differ. The inner loop may stop immediately, or it may run all the way to the beginning of the array. So we count the worst, best and average cases separately.</div></div>
+<div><span class="k">4. Sum</span><div class="v"><strong>Worst case</strong>: a decreasing array. Then every new $v$ is smaller than everything in the hand, and step $i$ makes $i$ comparisons ($j$ runs from $i-1$ down to $0$):
+$$C_{worst}(n) = \sum_{i=1}^{n-1}\ \sum_{j=0}^{i-1} 1 = \sum_{i=1}^{n-1} i.$$
+<strong>Best case</strong>: the array is already sorted. Then at each step the very first comparison says “no”, and the loop stops:
+$$C_{best}(n) = \sum_{i=1}^{n-1} 1.$$</div></div>
+<div><span class="k">5. Solution</span><div class="v">$C_{worst}(n) = 1 + 2 + \dots + (n-1) = \frac{(n-1)n}{2}$: this is the formula for the sum of the first integers (as in UniqueElements). $C_{best}(n) = n - 1$. Check for $n = 7$: worst $\frac{6\cdot7}{2} = 21$, best $6$; the example above gives 19, in between.</div></div>
+<div><span class="k">Class</span><div class="v">Worst: $\Theta(n^2)$. Best: $\Theta(n)$. Average (random array): $C_{avg}(n) \approx \frac{n^2}{4} \in \Theta(n^2)$.</div></div>
+</div>
+<p><strong>Where the average $\frac{n^2}{4}$ comes from.</strong> In a random array the new element $v$ is, on average, smaller than about half of the elements in the hand. So step $i$ makes about $\frac{i}{2}$ comparisons on average, half of the worst case. Half of $\frac{n^2}{2}$ is $\frac{n^2}{4}$. This is also how Levitin counts it (§4.1). The program below confirms it on 200 random arrays.</p>
+
+<h3 id="ins-bigo">Big-O in plain words</h3>
+<ul>
+<li><strong>$O(n^2)$</strong>: “no slower than $n^2$”. This holds for <em>any</em> input: even the worst case makes $\frac{n(n-1)}{2} \le n^2$ comparisons.</li>
+<li><strong>$\Omega(n)$</strong>: “no faster than $n$”. Even on a sorted array every element has to be compared at least once: $n - 1$ comparisons.</li>
+<li><strong>$\Theta(n^2)$</strong> for the worst and average cases, <strong>$\Theta(n)$</strong> for the best case.</li>
+</ul>
+<p>What this means in practice: if the array becomes 2 times longer, in the worst case the work grows 4 times ($2^2 = 4$). For $n = 1000$ this is up to $499\,500$ comparisons.</p>
+<p>But insertion sort has an important advantage: on an <strong>almost sorted</strong> array it runs in almost linear time, since every element finds its place almost immediately. That is why it is used for small and nearly sorted arrays. It needs no extra memory: everything is done within the array itself.</p>
+
+<h3 id="ins-code">Python code</h3>
+<pre><code class="language-python">def insertion_sort(a):
+    """Sorts list a in place. Returns the number of comparisons A[j] > v."""
+    comparisons = 0
+    for i in range(1, len(a)):
+        v = a[i]               # the element being inserted
+        j = i - 1
+        while j >= 0:
+            comparisons += 1   # basic operation: A[j] > v
+            if a[j] <= v:      # place found
+                break
+            a[j + 1] = a[j]    # shift the greater element to the right
+            j -= 1
+        a[j + 1] = v           # put v into the freed cell
+    return comparisons
+
+a = [89, 45, 68, 90, 29, 34, 17]
+print(insertion_sort(a), a)    # 19 [17, 29, 34, 45, 68, 89, 90]
+
+for n in [10, 100, 1000]:
+    worst = list(range(n, 0, -1))          # decreasing
+    print(n, insertion_sort(worst), n * (n - 1) // 2)</code></pre>
+<p>The full program is <code>code/hw_insertion_sort.py</code>. It checks the worst, best and average cases for $n$ from 2 to 400 and plots a chart:</p>
+<figure>
+<img src="../assets/img/hw-insertion-sort.svg" alt="Insertion sort: the number of comparisons in the worst case coincides with n(n−1)/2, the average case is about half of it, the best case is the straight line n − 1">
+<figcaption>The worst-case points lie exactly on the dashed curve $\frac{n(n-1)}{2}$. The average case (squares) is about half as high, around $\frac{n^2}{4}$. The best case (triangles) hugs the axis: just $n - 1$.</figcaption>
+</figure>
+
+<h2 id="merge">Part 2. Mergesort (a recursive algorithm)</h2>
+
+<h3 id="merge-idea">Idea: divide and conquer</h3>
+<p>Sorting a large array is hard. But it is very easy to <strong>merge</strong> two already sorted arrays into one. Imagine two piles of cards, each sorted, with the smaller card on top. We look at the top cards of the two piles, take the smaller one and put it into the result. We repeat until one pile runs out. The rest of the other pile is simply moved over: it is already sorted.</p>
+<p>This gives an algorithm of three steps:</p>
+<ol>
+<li><strong>Divide</strong> the array in half.</li>
+<li><strong>Sort</strong> each half with the same algorithm (this is the recursion).</li>
+<li><strong>Merge</strong> the two sorted halves into one.</li>
+</ol>
+<p>When do we stop? An array of one element is already sorted and does not need to be divided. This is the <a data-term="initial-condition">initial condition</a> of the recursion.</p>
+
+<h3 id="merge-example">Step-by-step example</h3>
+<p>Levitin's example: $8, 3, 2, 9, 7, 1, 5, 4$.</p>
+<ol>
+<li><strong>Divide</strong> down to single elements: $8\,3\,2\,9 \mid 7\,1\,5\,4$ → $8\,3 \mid 2\,9 \mid 7\,1 \mid 5\,4$ → eight arrays of one element each.</li>
+<li><strong>Merge pairs</strong> (1 comparison per pair): $3\,8$, $2\,9$, $1\,7$, $4\,5$: 4 comparisons.</li>
+<li><strong>Merge fours</strong>: $3\,8 + 2\,9 \to 2\,3\,8\,9$ (3 comparisons) and $1\,7 + 4\,5 \to 1\,4\,5\,7$ (3 comparisons).</li>
+<li><strong>Final merge</strong>: $2\,3\,8\,9 + 1\,4\,5\,7 \to 1\,2\,3\,4\,5\,7\,8\,9$.</li>
+</ol>
+<p>Let us look at the final merge in detail. $B$ is on the left, $C$ on the right; we compare the first elements not yet taken:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>No.</th><th>Compare</th><th>The smaller goes to the result</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2 and 1</td><td>1 (from C)</td><td>1</td></tr>
+<tr><td>2</td><td>2 and 4</td><td>2 (from B)</td><td>1 2</td></tr>
+<tr><td>3</td><td>3 and 4</td><td>3 (from B)</td><td>1 2 3</td></tr>
+<tr><td>4</td><td>8 and 4</td><td>4 (from C)</td><td>1 2 3 4</td></tr>
+<tr><td>5</td><td>8 and 5</td><td>5 (from C)</td><td>1 2 3 4 5</td></tr>
+<tr><td>6</td><td>8 and 7</td><td>7 (from C)</td><td>1 2 3 4 5 7</td></tr>
+<tr><td>—</td><td>C is exhausted</td><td>rest of B: 8 9, no comparisons</td><td>1 2 3 4 5 7 8 9</td></tr>
+</tbody>
+</table>
+</div>
+<p>In total, $4 + 3 + 3 + 6 = 16$ comparisons. The key observation: <strong>each comparison sends exactly one element to the result</strong>. Therefore merging $n$ elements makes at most $n - 1$ comparisons: the last element leaves without a comparison.</p>
+<div class="viz" data-viz="merge">
+<figcaption>Animation of mergesort in the order the recursion executes. Each row is a level of the call tree. The blue frame is the current call, a dashed frame means a merge is in progress, green cells are the sorted part. The elements being compared are highlighted, the smaller one in dark blue. Faded cells have already been taken into the result by the level above.</figcaption>
+</div>
+
+<h3 id="merge-pseudo">Pseudocode</h3>
+<pre class="pseudo">ALGORITHM Mergesort(A[0..n − 1])
+//Sorts array A[0..n − 1] by recursive mergesort
+//Input: An array A[0..n − 1] of orderable elements
+//Output: Array A[0..n − 1] sorted in nondecreasing order
+if n > 1
+    copy A[0..⌊n/2⌋ − 1] to B[0..⌊n/2⌋ − 1]
+    copy A[⌊n/2⌋..n − 1] to C[0..⌈n/2⌉ − 1]
+    Mergesort(B[0..⌊n/2⌋ − 1])
+    Mergesort(C[0..⌈n/2⌉ − 1])
+    Merge(B, C, A)</pre>
+<pre class="pseudo">ALGORITHM Merge(B[0..p − 1], C[0..q − 1], A[0..p + q − 1])
+//Merges two sorted arrays into one sorted array
+i ← 0; j ← 0; k ← 0
+while i &lt; p and j &lt; q do
+    if B[i] ≤ C[j]
+        A[k] ← B[i]; i ← i + 1
+    else
+        A[k] ← C[j]; j ← j + 1
+    k ← k + 1
+if i = p
+    copy C[j..q − 1] to A[k..p + q − 1]
+else
+    copy B[i..p − 1] to A[k..p + q − 1]</pre>
+<p>$\lfloor n/2 \rfloor$ is division rounded down, $\lceil n/2 \rceil$ rounded up. For $n = 7$ the halves have 3 and 4 elements.</p>
+
+<h3 id="merge-analysis">Analysis following the plan for recursive algorithms</h3>
+<div class="plan-walk">
+<div><span class="k">1. Input size</span><div class="v">The number of elements $n$.</div></div>
+<div><span class="k">2. Basic operation</span><div class="v">The comparison $B[i] \le C[j]$ in the Merge procedure.</div></div>
+<div><span class="k">3. Cases</span><div class="v">They differ, but only slightly: a merge makes from $\min(p, q)$ to $p + q - 1$ comparisons. We count the worst case.</div></div>
+<div><span class="k">4. Recurrence</span><div class="v">Sorting an array of $n$ elements = two sorts of the halves + one merge. In the worst case the merge makes $n - 1$ comparisons:
+$$C(n) = 2C(n/2) + n - 1 \ \text{ for } n > 1, \qquad C(1) = 0.$$
+$C(1) = 0$: an array of one element is not compared with anything.</div></div>
+<div><span class="k">5. Solution</span><div class="v">For $n = 2^k$, by the method of <a data-term="backward-substitution">backward substitutions</a> (step by step below): $C(n) = n\log_2 n - n + 1$.</div></div>
+<div><span class="k">Class</span><div class="v">$\Theta(n\log n)$ in the worst, best and average cases.</div></div>
+</div>
+
+<p><strong>Solving the recurrence step by step.</strong> Take $n = 2^k$ so that the halves always divide evenly. Then $n/2 = 2^{k-1}$ and $\log_2 n = k$. We substitute the formula into itself:</p>
+$$\begin{aligned}
+C(2^k) &= 2C(2^{k-1}) + 2^k - 1\\
+&= 2\left[2C(2^{k-2}) + 2^{k-1} - 1\right] + 2^k - 1 = 2^2C(2^{k-2}) + 2\cdot2^k - 2 - 1\\
+&= 2^3C(2^{k-3}) + 3\cdot2^k - 4 - 2 - 1\\
+&\;\;\vdots\\
+&= 2^iC(2^{k-i}) + i\cdot2^k - (2^i - 1).
+\end{aligned}$$
+<ul>
+<li>Each substitution adds one more term $2^k$, so there are $i$ of them: $i \cdot 2^k$.</li>
+<li>The tail $1 + 2 + 4 + \dots + 2^{i-1} = 2^i - 1$: a sum of powers of two is one less than the next power.</li>
+<li>The initial condition is known at $n = 1 = 2^0$, so we take $i = k$.</li>
+</ul>
+$$C(2^k) = 2^k \cdot C(1) + k\cdot 2^k - 2^k + 1 = k\cdot2^k - 2^k + 1, \quad\text{i.e.}\quad C(n) = n\log_2 n - n + 1.$$
+<p><strong>A check on small numbers.</strong> By the recurrence: $C(2) = 2\cdot0 + 1 = 1$, $C(4) = 2\cdot1 + 3 = 5$, $C(8) = 2\cdot5 + 7 = 17$. By the formula: $2\cdot1 - 2 + 1 = 1$, $4\cdot2 - 4 + 1 = 5$, $8\cdot3 - 8 + 1 = 17$. They match.</p>
+<p><strong>What if $n$ is not a power of two?</strong> The function $C(n)$ is nondecreasing, and $n\log n$ is a <a data-term="smoothness-rule">smooth</a> function. By the smoothness rule, the answer $\Theta(n\log n)$ holds for all $n$. The exact worst-case formula for any $n$: $C(n) = n\lceil\log_2 n\rceil - 2^{\lceil\log_2 n\rceil} + 1$; the program checked it for $n = 3, 5, 7, 10, 100, 1000$ and by exhaustive enumeration of all permutations for $n \le 8$.</p>
+<p><strong>Best case</strong>: an already sorted array. Each merge takes the whole left half and stops after $n/2$ comparisons. We get $C_{best}(n) = \frac{n}{2}\log_2 n$, which is also $\Theta(n\log n)$, only half of the worst case. That is why all three cases belong to the same class.</p>
+<p><strong>Another view: the call tree.</strong> The array is halved until single elements remain, so the tree has $\log_2 n + 1$ levels. At each level all $n$ elements are merged, which takes fewer than $n$ comparisons. There are $\log_2 n$ levels with merges, so in total there are at most $n\log_2 n$ comparisons.</p>
+<p><strong>Memory.</strong> Merging needs the extra arrays $B$ and $C$, which is $\Theta(n)$ extra memory. The recursion depth is $\log_2 n + 1$: for a million elements, only 21 levels.</p>
+
+<h3 id="merge-bigo">Big-O in plain words</h3>
+<ul>
+<li><strong>$O(n\log n)$</strong>: on any input there are at most $n\log_2 n$ comparisons.</li>
+<li><strong>$\Omega(n\log n)$</strong>: even on an already sorted array there are at least $\frac{n}{2}\log_2 n$ of them.</li>
+<li>Hence, <strong>$\Theta(n\log n)$</strong> always.</li>
+</ul>
+<p>What this means in practice: $\log_2 n$ grows very slowly ($\log_2 1000 \approx 10$, $\log_2 10^6 \approx 20$). So $n\log n$ is only slightly larger than $n$. If the array becomes 2 times longer, the work grows a little more than 2 times, not 4 times as with insertion sort.</p>
+
+<h3 id="merge-code">Python code</h3>
+<pre><code class="language-python">def merge(b, c, a, count):
+    """Merges sorted b and c into a. count[0] is the comparison counter."""
+    i = j = k = 0
+    while i &lt; len(b) and j &lt; len(c):
+        count[0] += 1          # basic operation: B[i] ≤ C[j]
+        if b[i] &lt;= c[j]:
+            a[k] = b[i]; i += 1
+        else:
+            a[k] = c[j]; j += 1
+        k += 1
+    if i == len(b):
+        a[k:] = c[j:]          # b is exhausted: append the rest of c
+    else:
+        a[k:] = b[i:]          # c is exhausted: append the rest of b
+
+def merge_sort(a, count):
+    n = len(a)
+    if n &gt; 1:                  # an array of one element is already sorted
+        b = a[: n // 2]        # left half: ⌊n/2⌋ elements
+        c = a[n // 2 :]        # right half: ⌈n/2⌉ elements
+        merge_sort(b, count)   # recursion
+        merge_sort(c, count)
+        merge(b, c, a, count)
+
+a = [8, 3, 2, 9, 7, 1, 5, 4]
+count = [0]
+merge_sort(a, count)
+print(count[0], a)             # 16 [1, 2, 3, 4, 5, 7, 8, 9]</code></pre>
+<p>The counter is stored in the list <code>count</code> so that all recursive calls increment the same number. The full program is <code>code/hw_merge_sort.py</code>: it checks the worst-case and best-case formulas for $n = 2, 4, \dots, 1024$, the formula for any $n$, and the recursion depth.</p>
+<figure>
+<img src="../assets/img/hw-merge-sort.svg" alt="Mergesort: the number of comparisons in the worst case coincides with n·log2 n − n + 1, the best case is (n/2)·log2 n">
+<figcaption>The worst case (dots) lies exactly on the dashed curve $n\log_2 n - n + 1$: for $n = 1024$ this is $9217$ comparisons. The best case (triangles) is $\frac{n}{2}\log_2 n$, which for $n = 1024$ is $5120$. Both curves are almost straight: $n\log n$ grows only slightly faster than $n$.</figcaption>
+</figure>
+
+<h2 id="compare">Comparison: which sort is faster</h2>
+<p>The number of comparisons in the <strong>worst case</strong> (values computed from the formulas and verified by the programs):</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>$n$</th><th>Insertion: $\frac{n(n-1)}{2}$</th><th>Merge: $\approx n\log_2 n$</th><th>How many times faster mergesort is</th></tr></thead>
+<tbody>
+<tr><td>8</td><td>28</td><td>17</td><td>≈ 1.6</td></tr>
+<tr><td>100</td><td>4,950</td><td>573</td><td>≈ 9</td></tr>
+<tr><td>1,000</td><td>499,500</td><td>8,977</td><td>≈ 56</td></tr>
+<tr><td>1,000,000</td><td>≈ 5·10<sup>11</sup></td><td>≈ 1.9·10<sup>7</sup></td><td>≈ 26,000</td></tr>
+</tbody>
+</table>
+</div>
+<p>If a computer performs a billion comparisons per second, insertion sort would handle a million numbers in the worst case in about 8 minutes, while mergesort would take 0.02 seconds.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th></th><th>Insertion sort</th><th>Mergesort</th></tr></thead>
+<tbody>
+<tr><td>Type</td><td>nonrecursive: two loops</td><td>recursive: divide and conquer</td></tr>
+<tr><td>How we analyze it</td><td>the sum $\sum i$</td><td>the recurrence $C(n) = 2C(n/2) + n - 1$</td></tr>
+<tr><td>Worst case</td><td>$\frac{n(n-1)}{2} \in \Theta(n^2)$</td><td>$n\log_2 n - n + 1 \in \Theta(n\log n)$</td></tr>
+<tr><td>Best case</td><td>$n - 1 \in \Theta(n)$: already sorted</td><td>$\frac{n}{2}\log_2 n \in \Theta(n\log n)$</td></tr>
+<tr><td>Average case</td><td>$\approx \frac{n^2}{4} \in \Theta(n^2)$</td><td>$\Theta(n\log n)$</td></tr>
+<tr><td>Extra memory</td><td>$\Theta(1)$: everything within the array</td><td>$\Theta(n)$: arrays $B$ and $C$</td></tr>
+<tr><td>When to choose</td><td>small or nearly sorted arrays</td><td>large arrays; guaranteed running time</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>The main takeaway.</strong> A simple algorithm with two loops gives $\Theta(n^2)$. The idea “split in half and merge” reduces the work to $\Theta(n\log n)$. On small arrays the difference is unnoticeable, but on large ones it is huge. Still, insertion sort is not useless: on nearly sorted data it is faster, and it needs no extra memory.</p>
+
+<h2 id="selfcheck">Check yourself</h2>
+<details><summary>How many comparisons will insertion sort make on the array 5 4 3 2 1?</summary><div class="body">This is the worst case (decreasing order): $\frac{5\cdot4}{2} = 10$ comparisons.</div></details>
+<details><summary>Why is the best case of insertion sort $\Theta(n)$, but not that of mergesort?</summary><div class="body">On a sorted array, insertion sort makes one comparison per element and stops right away. Mergesort, however, always divides the array down to single elements and merges everything back, and each merge makes at least half as many comparisons as there are elements. There are $\log_2 n$ levels, so the result is $\frac{n}{2}\log_2 n$.</div></details>
+<details><summary>Why does the mergesort recurrence have $- 1$ in the term $n - 1$?</summary><div class="body">Each comparison sends one element to the result. When one half runs out, the remaining elements are moved without comparisons. In the worst case exactly one element, the last one, leaves without a comparison, so there are $n - 1$ comparisons.</div></details>
+<details><summary>What is $C(16)$ for mergesort in the worst case?</summary><div class="body">$16\log_2 16 - 16 + 1 = 64 - 15 = 49$. By the recurrence: $C(16) = 2C(8) + 15 = 2\cdot17 + 15 = 49$.</div></details>
+
+<p class="muted small">Sources: A. Levitin, “Introduction to the Design and Analysis of Algorithms”, 3rd ed.: §4.1 (insertion sort), §5.1 (mergesort), §2.3–2.4 (plan of analysis), Appendix B (recurrences). The example arrays are taken from the book; the animations, code and checks are our own.</p>
+</main>
+</div>
+</body>
+</html>

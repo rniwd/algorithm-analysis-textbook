@@ -21,6 +21,8 @@ SCRIPTS = [
     "m2_rec_max.py",
     "m2_fast_pow.py",
     "m2_rec_sum.py",
+    "hw_insertion_sort.py",
+    "hw_merge_sort.py",
     "tasks/m1_e1_triple_loop.py",
     "tasks/m2_e1_split.py",
 ]

@@ -9,6 +9,7 @@
     { id: "intro", href: "intro.html", title: T("Введение", "Introduction") },
     { id: "module1", href: "module1.html", title: T("Модуль 1", "Module 1") },
     { id: "module2", href: "module2.html", title: T("Модуль 2", "Module 2") },
+    { id: "sorting", href: "sorting.html", title: T("Сортировки", "Sorting") },
     { id: "glossary", href: "glossary.html", title: T("Глоссарий", "Glossary") },
     { id: "sources", href: "sources.html", title: T("Источники", "Sources") }
   ];
@@ -16,6 +17,7 @@
     intro: T("Введение: основы анализа", "Introduction: the basics"),
     module1: T("Модуль 1. Нерекурсивные алгоритмы", "Module 1. Nonrecursive algorithms"),
     module2: T("Модуль 2. Рекурсивные алгоритмы", "Module 2. Recursive algorithms"),
+    sorting: T("Сортировки: вставками и слиянием", "Sorting: insertion sort and merge sort"),
     glossary: T("Глоссарий", "Glossary"),
     sources: T("Источники", "Sources")
   };
@@ -40,6 +42,16 @@
     html += "</div></div>";
     header.innerHTML = html;
     document.body.insertBefore(header, document.body.firstChild);
+    // на узком экране вкладки прокручиваются: показываем текущую и отмечаем, есть ли что-то за краем
+    var tabs = header.querySelector(".tabs"), cur = tabs.querySelector('[aria-current="page"]');
+    if (cur && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = cur.offsetLeft - (tabs.clientWidth - cur.offsetWidth) / 2;
+    function edges() {
+      tabs.classList.toggle("more-left", tabs.scrollLeft > 2);
+      tabs.classList.toggle("more-right", tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 2);
+    }
+    tabs.addEventListener("scroll", edges, { passive: true });
+    window.addEventListener("resize", edges);
+    edges();
   }
 
   function buildPager() {
