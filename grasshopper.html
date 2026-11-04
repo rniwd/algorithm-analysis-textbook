@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кузнечик на лестнице — 3AM</title>
+<meta name="description" content="Задача о кузнечике: сколькими способами дойти до ступеньки n прыжками на 1 и на 2, наименьшее число прыжков, формула для любой ступеньки, рекурсия против цикла.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script defer src="data/glossary.js"></script>
+<script defer src="assets/viz/common.js"></script>
+<script defer src="assets/viz/grasshopper.js"></script>
+<script defer src="assets/nav.js"></script>
+</head>
+<body data-page="grasshopper">
+<div class="layout">
+<nav class="toc" aria-label="Разделы страницы"></nav>
+<main>
+<p class="kicker">Задача · рекуррентность и Фибоначчи</p>
+<h1>Кузнечик на лестнице</h1>
+<p class="lead">Кузнечик сидит на <strong>ступеньке 0</strong>. За один прыжок он поднимается на <span style="color:#3b82f6;font-weight:700">1</span> или на <span style="color:#f59e0b;font-weight:700">2</span> ступеньки вверх.</p>
+<ol>
+<li><strong>Сколькими способами</strong> он может попасть на ступеньку 5?</li>
+<li>За какое <strong>наименьшее число прыжков</strong>?</li>
+<li>Какая <strong>формула</strong> для любой ступеньки $n$?</li>
+</ol>
+
+<h2 id="model">Попробуйте сами</h2>
+<p><span class="hop-legend"><span class="hop-seg j1"></span>прыжок на 1</span><span class="hop-legend"><span class="hop-seg j2"></span>прыжок на 2</span></p>
+<div class="viz" data-viz="grasshopper">
+<figcaption>Число на ступеньке — сколькими способами до неё можно добраться. Выберите путь из списка и нажмите «пуск»: кузнечик пройдёт его прыжок за прыжком. Пути с наименьшим числом прыжков отмечены ★.</figcaption>
+</div>
+
+<h2 id="ways">Задача 1. Сколько способов</h2>
+<p><strong>Главная мысль — посмотреть на последний прыжок.</strong> На ступеньку $n$ кузнечик попадает либо со ступеньки $n-1$ (прыжком на 1), либо со ступеньки $n-2$ (прыжком на 2). Других вариантов нет, и эти два набора путей не пересекаются. Значит, способы просто складываются:</p>
+$$W(n) = W(n-1) + W(n-2), \qquad W(0) = 1,\quad W(1) = 1.$$
+<p>$W(0) = 1$: на ступеньке 0 он уже стоит, это один способ «ничего не делать». $W(1) = 1$: на первую ступеньку можно попасть только прыжком на 1.</p>
+<div class="table-wrap">
+<table class="hop-table">
+<thead><tr><th>Ступенька $n$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody><tr><th>Способов $W(n)$</th><td>1</td><td>1</td><td>1 + 1 = 2</td><td>2 + 1 = 3</td><td>3 + 2 = 5</td><td><b>5 + 3 = 8</b></td></tr></tbody>
+</table>
+</div>
+<p><strong>Ответ: 8 способов.</strong> Вот они все, по числу прыжков на 2:</p>
+<div class="hop-groups">
+<div><b>без прыжков на 2</b> — 1 способ
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span></span> 1 + 1 + 1 + 1 + 1</p></div>
+<div><b>один прыжок на 2</b> — 4 способа
+<p><span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span></span> 2 + 1 + 1 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span></span> 1 + 2 + 1 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span></span> 1 + 1 + 2 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span></span> 1 + 1 + 1 + 2</p></div>
+<div><b>два прыжка на 2</b> — 3 способа
+<p><span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span></span> 2 + 2 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span></span> 2 + 1 + 2</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j2"></span></span> 1 + 2 + 2</p></div>
+</div>
+<p>$1 + 4 + 3 = 8$ — совпадает с таблицей.</p>
+
+<h2 id="min">Задача 2. Наименьшее число прыжков</h2>
+<p><strong>Идея: прыгать на 2, пока можно.</strong> Один прыжок поднимает не больше чем на 2 ступеньки, поэтому за $k$ прыжков можно подняться не выше $2k$. Чтобы дойти до $n$, нужно $2k \ge n$, то есть $k \ge n/2$. Число прыжков целое, поэтому:</p>
+$$J_{\min}(n) = \left\lceil \frac{n}{2} \right\rceil.$$
+<p>Для $n = 5$: $\lceil 5/2 \rceil = 3$ прыжка. Меньше нельзя: два прыжка дают максимум $2 + 2 = 4$ ступеньки.</p>
+<p><strong>Ответ: 3 прыжка</strong>, и таких путей три: <span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span></span> 2 + 2 + 1, <span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span></span> 2 + 1 + 2, <span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j2"></span></span> 1 + 2 + 2. Если $n$ чётное, путь с минимумом один: все прыжки по 2.</p>
+<p>То же можно получить рекуррентностью, как в задаче 1: последний прыжок пришёл с $n-1$ или с $n-2$, выбираем лучший вариант:</p>
+$$J(n) = 1 + \min\bigl(J(n-1),\ J(n-2)\bigr), \qquad J(0) = 0,\quad J(1) = 1.$$
+
+<h2 id="formula">Формула для любой ступеньки</h2>
+<p>Числа $1, 1, 2, 3, 5, 8, 13, \dots$ — это <a href="module2.html#fibonacci">числа Фибоначчи</a>, сдвинутые на одну позицию: $W(n) = F(n+1)$. Отсюда три формулы:</p>
+<div class="hop-formulas">
+<div><span class="k">Рекуррентная</span>$$W(n) = W(n-1) + W(n-2)$$<span class="muted small">удобно считать по шагам</span></div>
+<div><span class="k">Через сочетания</span>$$W(n) = \sum_{k=0}^{\lfloor n/2 \rfloor} \binom{n-k}{k}$$<span class="muted small">$k$ прыжков на 2 и $n - 2k$ на 1: всего $n - k$ прыжков, из них выбираем, какие $k$ будут двойными</span></div>
+<div><span class="k">Явная (Бине)</span>$$W(n) = \frac{\varphi^{\,n+1} - \psi^{\,n+1}}{\sqrt5} \approx 0{,}72\cdot 1{,}618^{\,n}$$<span class="muted small">$\varphi = \frac{1+\sqrt5}{2} \approx 1{,}618$, $\psi = \frac{1-\sqrt5}{2}$</span></div>
+</div>
+<p>Проверка при $n = 5$: сочетания $\binom{5}{0} + \binom{4}{1} + \binom{3}{2} = 1 + 4 + 3 = 8$ (ровно три группы выше); Бине $0{,}72 \cdot 1{,}618^5 \approx 8$.</p>
+<div class="table-wrap">
+<table class="hop-table">
+<thead><tr><th>$n$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+<tbody>
+<tr><th>способов $W(n)$</th><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td><td><b>8</b></td><td>13</td><td>21</td><td>34</td><td>55</td><td>89</td></tr>
+<tr><th>минимум прыжков</th><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td><b>3</b></td><td>3</td><td>4</td><td>4</td><td>5</td><td>5</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted small">Если кузнечик стартует со ступеньки 1, до ступеньки 5 ему остаётся 4 ступеньки: $W(4) = 5$ способов и $\lceil 4/2 \rceil = 2$ прыжка.</p>
+
+<h2 id="efficiency">Связь с курсом: рекурсия или цикл</h2>
+<p>Формулу $W(n) = W(n-1) + W(n-2)$ хочется сразу записать рекурсивной функцией. Но она, как <a href="module2.html#fibonacci">наивный Фибоначчи</a>, много раз пересчитывает одно и то же: число вызовов равно $2W(n) - 1 \in \Theta(\varphi^n)$, то есть растёт экспоненциально. Цикл, который идёт по ступенькам снизу вверх и помнит два последних значения, делает всего $n - 1$ сложений: $\Theta(n)$.</p>
+<figure>
+<img src="assets/img/hw-grasshopper.svg" alt="Число вызовов наивной рекурсии растёт экспоненциально, цикл делает n − 1 сложений">
+<figcaption>Шкала логарифмическая. Наивная рекурсия (точки): при $n = 20$ уже $21\,891$ вызов. Цикл (пунктир): $19$ сложений.</figcaption>
+</figure>
+
+<h2 id="code">Код на Python</h2>
+<pre><code class="language-python">def ways(n):
+    """Сколькими способами дойти до ступеньки n. Цикл: Θ(n)."""
+    a, b = 1, 1                  # W(0), W(1)
+    for _ in range(n - 1):
+        a, b = b, a + b          # W(k) = W(k−1) + W(k−2)
+    return b if n >= 1 else a
+
+def min_jumps(n):
+    return (n + 1) // 2          # ⌈n/2⌉
+
+def all_paths(n):
+    """Все пути: рекурсивный перебор по первому прыжку."""
+    if n == 0:
+        return [[]]
+    paths = [[1] + p for p in all_paths(n - 1)]
+    if n >= 2:
+        paths += [[2] + p for p in all_paths(n - 2)]
+    return paths
+
+print(ways(5), min_jumps(5))     # 8 3
+for p in all_paths(5):
+    print(" + ".join(map(str, p)))</code></pre>
+<p>Полная программа — <code>code/hw_grasshopper.py</code>. Для $n$ от 0 до 20 она перебирает все пути и сверяет их число с рекуррентностью, с формулой Бине и с суммой сочетаний, а наименьшее число прыжков — с $\lceil n/2 \rceil$. Все строки совпали.</p>
+
+<h2 id="selfcheck">Проверь себя</h2>
+<details><summary>Сколько способов дойти до ступеньки 6?</summary><div class="body">$W(6) = W(5) + W(4) = 8 + 5 = 13$.</div></details>
+<details><summary>Наименьшее число прыжков до ступеньки 10? Сколько таких путей?</summary><div class="body">$\lceil 10/2 \rceil = 5$ прыжков, путь один: пять прыжков по 2.</div></details>
+<details><summary>Почему способы складываются, а не умножаются?</summary><div class="body">Каждый путь кончается ровно одним из двух прыжков: с $n-1$ или с $n-2$. Это два непересекающихся набора путей, а число элементов в объединении непересекающихся наборов — сумма.</div></details>
+</main>
+</div>
+</body>
+</html>

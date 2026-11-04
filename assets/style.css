@@ -549,3 +549,27 @@ table.mtable tr.current td { background: var(--accent-soft); }
   .layout { display: block; }
   details { border: 0; }
 }
+
+/* Кузнечик: список путей */
+.hop-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.4rem; margin-top: 0.8rem; max-height: 320px; overflow-y: auto; }
+.hop-path { display: flex; align-items: center; gap: 0.5rem; text-align: left; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); cursor: pointer; font: inherit; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.hop-path:hover { border-color: var(--accent-mid); }
+.hop-path.on { border-color: var(--accent); background: var(--accent-soft); }
+.hop-bar { display: inline-flex; gap: 2px; flex: none; }
+.hop-seg { display: inline-block; height: 12px; border-radius: 3px; }
+.hop-seg.j1 { width: 12px; background: #3b82f6; }
+.hop-seg.j2 { width: 26px; background: #f59e0b; }
+.hop-txt { flex: 1; }
+.hop-best { font-size: 0.75rem; font-weight: 600; color: var(--ok); white-space: nowrap; }
+.hop-legend { display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 0.8rem; }
+.hop-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.6rem; margin: 1rem 0; }
+.hop-groups > div { border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.8rem; background: var(--surface); font-size: 0.92rem; }
+.hop-groups p { margin: 0.35rem 0 0; font-variant-numeric: tabular-nums; }
+.hop-groups .hop-bar, p .hop-bar { vertical-align: middle; margin-right: 0.35rem; }
+.hop-formulas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem; margin: 1rem 0; }
+.hop-formulas > div { border-radius: 8px; padding: 0.7rem 0.9rem; border-top: 4px solid #3b82f6; background: var(--surface); }
+.hop-formulas > div:nth-child(2) { border-top-color: #f59e0b; }
+.hop-formulas > div:nth-child(3) { border-top-color: #10b981; }
+.hop-formulas .k { font-weight: 600; font-size: 0.9rem; }
+.hop-table td, .hop-table th { text-align: center; }
+.hop-table tbody th { text-align: left; white-space: nowrap; }

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Grasshopper on the Stairs — 3AM</title>
+<meta name="description" content="The grasshopper problem: in how many ways can it reach step n with jumps of 1 and 2, the fewest number of jumps, a formula for any step, recursion versus a loop.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script defer src="../data/en/glossary.js"></script>
+<script defer src="../assets/viz/common.js"></script>
+<script defer src="../assets/viz/grasshopper.js"></script>
+<script defer src="../assets/nav.js"></script>
+</head>
+<body data-page="grasshopper">
+<div class="layout">
+<nav class="toc" aria-label="Page sections"></nav>
+<main>
+<p class="kicker">Problem · recurrences and Fibonacci</p>
+<h1>The Grasshopper on the Stairs</h1>
+<p class="lead">A grasshopper sits on <strong>step 0</strong>. In one jump it moves up <span style="color:#3b82f6;font-weight:700">1</span> or <span style="color:#f59e0b;font-weight:700">2</span> steps.</p>
+<ol>
+<li><strong>In how many ways</strong> can it reach step 5?</li>
+<li>What is the <strong>fewest number of jumps</strong>?</li>
+<li>What is the <strong>formula</strong> for any step $n$?</li>
+</ol>
+
+<h2 id="model">Try it yourself</h2>
+<p><span class="hop-legend"><span class="hop-seg j1"></span>jump of 1</span><span class="hop-legend"><span class="hop-seg j2"></span>jump of 2</span></p>
+<div class="viz" data-viz="grasshopper">
+<figcaption>The number on a step is how many ways there are to reach it. Choose a path from the list and press “play”: the grasshopper will follow it jump by jump. Paths with the fewest jumps are marked ★.</figcaption>
+</div>
+
+<h2 id="ways">Problem 1. How many ways</h2>
+<p><strong>The key idea is to look at the last jump.</strong> The grasshopper reaches step $n$ either from step $n-1$ (with a jump of 1) or from step $n-2$ (with a jump of 2). There are no other options, and these two sets of paths do not overlap. So the numbers of ways simply add up:</p>
+$$W(n) = W(n-1) + W(n-2), \qquad W(0) = 1,\quad W(1) = 1.$$
+<p>$W(0) = 1$: the grasshopper is already on step 0, and that is one way, “do nothing”. $W(1) = 1$: the first step can be reached only with a jump of 1.</p>
+<div class="table-wrap">
+<table class="hop-table">
+<thead><tr><th>Step $n$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody><tr><th>Ways $W(n)$</th><td>1</td><td>1</td><td>1 + 1 = 2</td><td>2 + 1 = 3</td><td>3 + 2 = 5</td><td><b>5 + 3 = 8</b></td></tr></tbody>
+</table>
+</div>
+<p><strong>Answer: 8 ways.</strong> Here they all are, grouped by the number of jumps of 2:</p>
+<div class="hop-groups">
+<div><b>no jumps of 2</b> — 1 way
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span></span> 1 + 1 + 1 + 1 + 1</p></div>
+<div><b>one jump of 2</b> — 4 ways
+<p><span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span></span> 2 + 1 + 1 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span></span> 1 + 2 + 1 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span></span> 1 + 1 + 2 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span></span> 1 + 1 + 1 + 2</p></div>
+<div><b>two jumps of 2</b> — 3 ways
+<p><span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span></span> 2 + 2 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span></span> 2 + 1 + 2</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j2"></span></span> 1 + 2 + 2</p></div>
+</div>
+<p>$1 + 4 + 3 = 8$, which matches the table.</p>
+
+<h2 id="min">Problem 2. The fewest jumps</h2>
+<p><strong>The idea: jump by 2 while you can.</strong> One jump raises the grasshopper by at most 2 steps, so in $k$ jumps it can climb no higher than $2k$. To reach $n$ we need $2k \ge n$, that is, $k \ge n/2$. The number of jumps is an integer, so:</p>
+$$J_{\min}(n) = \left\lceil \frac{n}{2} \right\rceil.$$
+<p>For $n = 5$: $\lceil 5/2 \rceil = 3$ jumps. Fewer is impossible: two jumps give at most $2 + 2 = 4$ steps.</p>
+<p><strong>Answer: 3 jumps</strong>, and there are three such paths: <span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span></span> 2 + 2 + 1, <span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span></span> 2 + 1 + 2, <span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j2"></span></span> 1 + 2 + 2. If $n$ is even, there is only one shortest path: all jumps of 2.</p>
+<p>The same result can be obtained with a recurrence, as in Problem 1: the last jump came from $n-1$ or from $n-2$, and we pick the better option:</p>
+$$J(n) = 1 + \min\bigl(J(n-1),\ J(n-2)\bigr), \qquad J(0) = 0,\quad J(1) = 1.$$
+
+<h2 id="formula">A formula for any step</h2>
+<p>The numbers $1, 1, 2, 3, 5, 8, 13, \dots$ are the <a href="module2.html#fibonacci">Fibonacci numbers</a> shifted by one position: $W(n) = F(n+1)$. This gives three formulas:</p>
+<div class="hop-formulas">
+<div><span class="k">Recurrence</span>$$W(n) = W(n-1) + W(n-2)$$<span class="muted small">convenient for step-by-step computation</span></div>
+<div><span class="k">Via combinations</span>$$W(n) = \sum_{k=0}^{\lfloor n/2 \rfloor} \binom{n-k}{k}$$<span class="muted small">$k$ jumps of 2 and $n - 2k$ of 1: $n - k$ jumps in total, and we choose which $k$ of them are double</span></div>
+<div><span class="k">Closed form (Binet)</span>$$W(n) = \frac{\varphi^{\,n+1} - \psi^{\,n+1}}{\sqrt5} \approx 0.72\cdot 1.618^{\,n}$$<span class="muted small">$\varphi = \frac{1+\sqrt5}{2} \approx 1.618$, $\psi = \frac{1-\sqrt5}{2}$</span></div>
+</div>
+<p>Check for $n = 5$: combinations give $\binom{5}{0} + \binom{4}{1} + \binom{3}{2} = 1 + 4 + 3 = 8$ (exactly the three groups above); Binet gives $0.72 \cdot 1.618^5 \approx 8$.</p>
+<div class="table-wrap">
+<table class="hop-table">
+<thead><tr><th>$n$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+<tbody>
+<tr><th>ways $W(n)$</th><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td><td><b>8</b></td><td>13</td><td>21</td><td>34</td><td>55</td><td>89</td></tr>
+<tr><th>fewest jumps</th><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td><b>3</b></td><td>3</td><td>4</td><td>4</td><td>5</td><td>5</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted small">If the grasshopper starts from step 1, it has 4 steps left to reach step 5: $W(4) = 5$ ways and $\lceil 4/2 \rceil = 2$ jumps.</p>
+
+<h2 id="efficiency">Connection to the course: recursion or a loop</h2>
+<p>It is tempting to write the formula $W(n) = W(n-1) + W(n-2)$ directly as a recursive function. But, like the <a href="module2.html#fibonacci">naive Fibonacci</a>, it recomputes the same values many times: the number of calls is $2W(n) - 1 \in \Theta(\varphi^n)$, so it grows exponentially. A loop that goes up the steps from the bottom and remembers the last two values makes only $n - 1$ additions: $\Theta(n)$.</p>
+<figure>
+<img src="../assets/img/hw-grasshopper.svg" alt="The number of calls of the naive recursion grows exponentially, while the loop makes n − 1 additions">
+<figcaption>The scale is logarithmic. Naive recursion (dots): at $n = 20$ there are already $21\,891$ calls. Loop (dashed line): $19$ additions.</figcaption>
+</figure>
+
+<h2 id="code">Python code</h2>
+<pre><code class="language-python">def ways(n):
+    """Number of ways to reach step n. Loop: Θ(n)."""
+    a, b = 1, 1                  # W(0), W(1)
+    for _ in range(n - 1):
+        a, b = b, a + b          # W(k) = W(k−1) + W(k−2)
+    return b if n >= 1 else a
+
+def min_jumps(n):
+    return (n + 1) // 2          # ⌈n/2⌉
+
+def all_paths(n):
+    """All paths: recursive enumeration by the first jump."""
+    if n == 0:
+        return [[]]
+    paths = [[1] + p for p in all_paths(n - 1)]
+    if n >= 2:
+        paths += [[2] + p for p in all_paths(n - 2)]
+    return paths
+
+print(ways(5), min_jumps(5))     # 8 3
+for p in all_paths(5):
+    print(" + ".join(map(str, p)))</code></pre>
+<p>The full program is <code>code/hw_grasshopper.py</code>. For $n$ from 0 to 20 it enumerates all paths and checks their number against the recurrence, the Binet formula and the sum of combinations, and checks the fewest number of jumps against $\lceil n/2 \rceil$. All rows matched.</p>
+
+<h2 id="selfcheck">Check yourself</h2>
+<details><summary>How many ways are there to reach step 6?</summary><div class="body">$W(6) = W(5) + W(4) = 8 + 5 = 13$.</div></details>
+<details><summary>What is the fewest number of jumps to reach step 10? How many such paths are there?</summary><div class="body">$\lceil 10/2 \rceil = 5$ jumps, and there is one path: five jumps of 2.</div></details>
+<details><summary>Why do the numbers of ways add up rather than multiply?</summary><div class="body">Every path ends with exactly one of two jumps: from $n-1$ or from $n-2$. These are two non-overlapping sets of paths, and the number of elements in a union of non-overlapping sets is the sum.</div></details>
+</main>
+</div>
+</body>
+</html>

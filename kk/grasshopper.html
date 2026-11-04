@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Баспалдақтағы шегіртке — 3AM</title>
+<meta name="description" content="Шегіртке туралы есеп: 1 және 2 сатыға секіріп, n-сатыға неше тәсілмен жетуге болады, секірістердің ең аз саны, кез келген сатыға арналған формула, рекурсия мен циклды салыстыру.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script defer src="../assets/i18n-kk.js"></script>
+<script defer src="../data/kk/glossary.js"></script>
+<script defer src="../assets/viz/common.js"></script>
+<script defer src="../assets/viz/grasshopper.js"></script>
+<script defer src="../assets/nav.js"></script>
+</head>
+<body data-page="grasshopper">
+<div class="layout">
+<nav class="toc" aria-label="Бет бөлімдері"></nav>
+<main>
+<p class="kicker">Есеп · рекуррентті қатынас және Фибоначчи сандары</p>
+<h1>Баспалдақтағы шегіртке</h1>
+<p class="lead">Шегіртке <strong>0-сатыда</strong> отыр. Бір секірісте ол жоғары қарай <span style="color:#3b82f6;font-weight:700">1</span> немесе <span style="color:#f59e0b;font-weight:700">2</span> сатыға көтеріледі.</p>
+<ol>
+<li>Ол 5-сатыға <strong>неше тәсілмен</strong> жете алады?</li>
+<li><strong>Секірістердің ең аз саны</strong> қанша?</li>
+<li>Кез келген $n$ саты үшін <strong>формула</strong> қандай?</li>
+</ol>
+
+<h2 id="model">Өзіңіз байқап көріңіз</h2>
+<p><span class="hop-legend"><span class="hop-seg j1"></span>1 сатыға секіріс</span><span class="hop-legend"><span class="hop-seg j2"></span>2 сатыға секіріс</span></p>
+<div class="viz" data-viz="grasshopper">
+<figcaption>Сатыдағы сан — оған неше тәсілмен жетуге болатынын көрсетеді. Тізімнен жолды таңдап, «ойнату» батырмасын басыңыз: шегіртке оны секіріс сайын жүріп өтеді. Секірістер саны ең аз жолдар ★ белгісімен белгіленген.</figcaption>
+</div>
+
+<h2 id="ways">1-есеп. Неше тәсіл бар</h2>
+<p><strong>Негізгі ой — соңғы секіріске қарау.</strong> $n$-сатыға шегіртке не $n-1$-сатыдан (1 сатыға секіріспен), не $n-2$-сатыдан (2 сатыға секіріспен) келеді. Басқа нұсқа жоқ, және бұл екі жолдар жиыны қиылыспайды. Демек, тәсілдер жай ғана қосылады:</p>
+$$W(n) = W(n-1) + W(n-2), \qquad W(0) = 1,\quad W(1) = 1.$$
+<p>$W(0) = 1$: ол 0-сатыда әлдеқашан тұр, бұл «ештеңе істемеудің» бір тәсілі. $W(1) = 1$: бірінші сатыға тек 1 сатыға секіріспен жетуге болады.</p>
+<div class="table-wrap">
+<table class="hop-table">
+<thead><tr><th>Саты $n$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody><tr><th>Тәсілдер $W(n)$</th><td>1</td><td>1</td><td>1 + 1 = 2</td><td>2 + 1 = 3</td><td>3 + 2 = 5</td><td><b>5 + 3 = 8</b></td></tr></tbody>
+</table>
+</div>
+<p><strong>Жауабы: 8 тәсіл.</strong> Міне, олардың бәрі, 2 сатыға секірістер саны бойынша топтастырылған:</p>
+<div class="hop-groups">
+<div><b>2 сатыға секіріссіз</b> — 1 тәсіл
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span></span> 1 + 1 + 1 + 1 + 1</p></div>
+<div><b>2 сатыға бір секіріс</b> — 4 тәсіл
+<p><span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span></span> 2 + 1 + 1 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span></span> 1 + 2 + 1 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span></span> 1 + 1 + 2 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span></span> 1 + 1 + 1 + 2</p></div>
+<div><b>2 сатыға екі секіріс</b> — 3 тәсіл
+<p><span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span></span> 2 + 2 + 1</p>
+<p><span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span></span> 2 + 1 + 2</p>
+<p><span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j2"></span></span> 1 + 2 + 2</p></div>
+</div>
+<p>$1 + 4 + 3 = 8$ — кестемен сәйкес келеді.</p>
+
+<h2 id="min">2-есеп. Секірістердің ең аз саны</h2>
+<p><strong>Идея: мүмкін болғанша 2 сатыға секіру.</strong> Бір секіріс 2 сатыдан артық көтермейді, сондықтан $k$ секірісте $2k$-дан жоғары көтерілу мүмкін емес. $n$-ге жету үшін $2k \ge n$, яғни $k \ge n/2$ болуы керек. Секірістер саны — бүтін сан, сондықтан:</p>
+$$J_{\min}(n) = \left\lceil \frac{n}{2} \right\rceil.$$
+<p>$n = 5$ үшін: $\lceil 5/2 \rceil = 3$ секіріс. Одан аз болмайды: екі секіріс ең көбі $2 + 2 = 4$ сатыға көтереді.</p>
+<p><strong>Жауабы: 3 секіріс</strong>, және мұндай жолдар үшеу: <span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j2"></span><span class="hop-seg j1"></span></span> 2 + 2 + 1, <span class="hop-bar"><span class="hop-seg j2"></span><span class="hop-seg j1"></span><span class="hop-seg j2"></span></span> 2 + 1 + 2, <span class="hop-bar"><span class="hop-seg j1"></span><span class="hop-seg j2"></span><span class="hop-seg j2"></span></span> 1 + 2 + 2. Егер $n$ жұп болса, секірістері ең аз жол біреу ғана: барлық секірістер 2 сатыдан.</p>
+<p>Дәл осыны 1-есептегідей рекуррентті қатынаспен де алуға болады: соңғы секіріс $n-1$-ден немесе $n-2$-ден келді, ең жақсы нұсқаны таңдаймыз:</p>
+$$J(n) = 1 + \min\bigl(J(n-1),\ J(n-2)\bigr), \qquad J(0) = 0,\quad J(1) = 1.$$
+
+<h2 id="formula">Кез келген сатыға арналған формула</h2>
+<p>$1, 1, 2, 3, 5, 8, 13, \dots$ сандары — бір позицияға ығыстырылған <a href="module2.html#fibonacci">Фибоначчи сандары</a>: $W(n) = F(n+1)$. Осыдан үш формула шығады:</p>
+<div class="hop-formulas">
+<div><span class="k">Рекуррентті</span>$$W(n) = W(n-1) + W(n-2)$$<span class="muted small">қадам бойынша есептеуге ыңғайлы</span></div>
+<div><span class="k">Терулер арқылы</span>$$W(n) = \sum_{k=0}^{\lfloor n/2 \rfloor} \binom{n-k}{k}$$<span class="muted small">2 сатыға $k$ секіріс және 1 сатыға $n - 2k$ секіріс: барлығы $n - k$ секіріс, олардың қайсы $k$-сы екілік болатынын таңдаймыз</span></div>
+<div><span class="k">Айқын (Бине)</span>$$W(n) = \frac{\varphi^{\,n+1} - \psi^{\,n+1}}{\sqrt5} \approx 0{,}72\cdot 1{,}618^{\,n}$$<span class="muted small">$\varphi = \frac{1+\sqrt5}{2} \approx 1{,}618$, $\psi = \frac{1-\sqrt5}{2}$</span></div>
+</div>
+<p>$n = 5$ кезіндегі тексеру: терулер $\binom{5}{0} + \binom{4}{1} + \binom{3}{2} = 1 + 4 + 3 = 8$ (жоғарыдағы дәл сол үш топ); Бине $0{,}72 \cdot 1{,}618^5 \approx 8$.</p>
+<div class="table-wrap">
+<table class="hop-table">
+<thead><tr><th>$n$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+<tbody>
+<tr><th>тәсілдер $W(n)$</th><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td><td><b>8</b></td><td>13</td><td>21</td><td>34</td><td>55</td><td>89</td></tr>
+<tr><th>секірістердің ең аз саны</th><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td><b>3</b></td><td>3</td><td>4</td><td>4</td><td>5</td><td>5</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted small">Егер шегіртке 1-сатыдан бастаса, 5-сатыға дейін оған 4 саты қалады: $W(4) = 5$ тәсіл және $\lceil 4/2 \rceil = 2$ секіріс.</p>
+
+<h2 id="efficiency">Курспен байланыс: рекурсия ма, цикл ма</h2>
+<p>$W(n) = W(n-1) + W(n-2)$ формуласын бірден рекурсивті функция түрінде жазғың келеді. Бірақ ол <a href="module2.html#fibonacci">аңғал Фибоначчи</a> сияқты бір нәрсені көп рет қайта есептейді: шақырулар саны $2W(n) - 1 \in \Theta(\varphi^n)$, яғни экспоненциалды түрде өседі. Сатылар бойынша төменнен жоғары жүретін және соңғы екі мәнді есте сақтайтын цикл бар болғаны $n - 1$ қосу жасайды: $\Theta(n)$.</p>
+<figure>
+<img src="../assets/img/hw-grasshopper.svg" alt="Аңғал рекурсияның шақырулар саны экспоненциалды түрде өседі, цикл n − 1 қосу жасайды">
+<figcaption>Шкала логарифмдік. Аңғал рекурсия (нүктелер): $n = 20$ кезінде $21\,891$ шақыру. Цикл (пунктир): $19$ қосу.</figcaption>
+</figure>
+
+<h2 id="code">Python коды</h2>
+<pre><code class="language-python">def ways(n):
+    """n-сатыға неше тәсілмен жетуге болады. Цикл: Θ(n)."""
+    a, b = 1, 1                  # W(0), W(1)
+    for _ in range(n - 1):
+        a, b = b, a + b          # W(k) = W(k−1) + W(k−2)
+    return b if n >= 1 else a
+
+def min_jumps(n):
+    return (n + 1) // 2          # ⌈n/2⌉
+
+def all_paths(n):
+    """Барлық жолдар: бірінші секіріс бойынша рекурсивті іріктеу."""
+    if n == 0:
+        return [[]]
+    paths = [[1] + p for p in all_paths(n - 1)]
+    if n >= 2:
+        paths += [[2] + p for p in all_paths(n - 2)]
+    return paths
+
+print(ways(5), min_jumps(5))     # 8 3
+for p in all_paths(5):
+    print(" + ".join(map(str, p)))</code></pre>
+<p>Толық бағдарлама — <code>code/hw_grasshopper.py</code>. $n$ 0-ден 20-ға дейін болғанда ол барлық жолдарды іріктеп шығып, олардың санын рекуррентті қатынаспен, Бине формуласымен және терулер қосындысымен, ал секірістердің ең аз санын $\lceil n/2 \rceil$ мәнімен салыстырады. Нәтижелердің бәрі сәйкес келді.</p>
+
+<h2 id="selfcheck">Өзіңді тексер</h2>
+<details><summary>6-сатыға неше тәсілмен жетуге болады?</summary><div class="body">$W(6) = W(5) + W(4) = 8 + 5 = 13$.</div></details>
+<details><summary>10-сатыға дейінгі секірістердің ең аз саны қанша? Мұндай жолдар нешеу?</summary><div class="body">$\lceil 10/2 \rceil = 5$ секіріс, жол біреу: 2 сатыдан бес секіріс.</div></details>
+<details><summary>Неліктен тәсілдер көбейтілмей, қосылады?</summary><div class="body">Әр жол екі секірістің дәл біреуімен аяқталады: $n-1$-ден немесе $n-2$-ден. Бұл — қиылыспайтын екі жолдар жиыны, ал қиылыспайтын жиындар бірігуіндегі элементтер саны олардың қосындысына тең.</div></details>
+</main>
+</div>
+</body>
+</html>

@@ -23,6 +23,7 @@ SCRIPTS = [
     "m2_rec_sum.py",
     "hw_insertion_sort.py",
     "hw_merge_sort.py",
+    "hw_grasshopper.py",
     "tasks/m1_e1_triple_loop.py",
     "tasks/m2_e1_split.py",
 ]

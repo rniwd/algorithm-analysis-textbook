@@ -10,6 +10,7 @@
     { id: "module1", href: "module1.html", title: T("Модуль 1", "Module 1") },
     { id: "module2", href: "module2.html", title: T("Модуль 2", "Module 2") },
     { id: "sorting", href: "sorting.html", title: T("Сортировки", "Sorting") },
+    { id: "grasshopper", href: "grasshopper.html", title: T("Кузнечик", "Grasshopper") },
     { id: "glossary", href: "glossary.html", title: T("Глоссарий", "Glossary") },
     { id: "sources", href: "sources.html", title: T("Источники", "Sources") }
   ];
@@ -18,6 +19,7 @@
     module1: T("Модуль 1. Нерекурсивные алгоритмы", "Module 1. Nonrecursive algorithms"),
     module2: T("Модуль 2. Рекурсивные алгоритмы", "Module 2. Recursive algorithms"),
     sorting: T("Сортировки: вставками и слиянием", "Sorting: insertion sort and merge sort"),
+    grasshopper: T("Кузнечик на лестнице", "The grasshopper on the stairs"),
     glossary: T("Глоссарий", "Glossary"),
     sources: T("Источники", "Sources")
   };
