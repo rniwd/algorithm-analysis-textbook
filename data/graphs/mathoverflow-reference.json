@@ -1,0 +1,4569 @@
+{
+  "schemaVersion": 2,
+  "createdAt": "2026-12-01T22:36:08.764Z",
+  "parameters": {
+    "size": 1000,
+    "fraction": 1,
+    "sourceMode": "high",
+    "sourceID": 0,
+    "model": "frequency",
+    "repeats": 5,
+    "seed": 42,
+    "algorithm": "all",
+    "suite": "all"
+  },
+  "records": [
+    {
+      "kind": "baseline",
+      "graph": {
+        "n": 1000,
+        "m": 22955,
+        "density": 0.04595595595595595,
+        "availableEdges": 22955,
+        "actualFraction": 1,
+        "sourceLocal": 2,
+        "sourceID": 613,
+        "sourceDegree": 910,
+        "signature": "mix32-73f3cb2d",
+        "samplingMs": 6.067666000000003,
+        "adjacencyMs": 0.112209,
+        "sourceSelectionMs": 0.22854099999999988,
+        "parameters": {
+          "size": 1000,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.4638750000000016,
+              0.3932500000000019,
+              0.391292,
+              0.4197500000000005,
+              0.3745409999999936
+            ],
+            "mean": 0.4085415999999995,
+            "median": 0.3932500000000019,
+            "min": 0.3745409999999936,
+            "max": 0.4638750000000016,
+            "stddev": 0.03491001259381243,
+            "q1": 0.391292,
+            "q3": 0.4197500000000005,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 22955,
+            "successfulRelaxations": 2338,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 2339,
+            "heapPop": 2339,
+            "maxQueueSize": 2081,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 116745073.10870892,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 293.07806684785044,
+            "meanDistance": 0.33881015443981394,
+            "maxDistance": 1.3942890540202053,
+            "edgeSignature": "a1704974",
+            "edgeOverlapBaseline": 1
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.7523750000000007,
+              1.0018749999999983,
+              0.5126249999999999,
+              0.5817089999999965,
+              0.4180419999999927
+            ],
+            "mean": 0.6533251999999976,
+            "median": 0.5817089999999965,
+            "min": 0.4180419999999927,
+            "max": 1.0018749999999983,
+            "stddev": 0.22998991094437324,
+            "q1": 0.5126249999999999,
+            "q3": 0.7523750000000007,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 22955,
+            "keyUpdates": 2504,
+            "heapPush": 2505,
+            "heapPop": 2505,
+            "maxQueueSize": 2185,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 78922622.82343969,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 0.35823647257109154,
+            "maxDistance": 1.4103810080431938,
+            "edgeSignature": "69df2f73",
+            "edgeOverlapBaseline": 1
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              3.291375000000002,
+              2.9990000000000023,
+              3.163792000000001,
+              2.8921670000000006,
+              2.817542000000003
+            ],
+            "mean": 3.032775200000002,
+            "median": 2.9990000000000023,
+            "min": 2.817542000000003,
+            "max": 3.291375000000002,
+            "stddev": 0.19447108966810445,
+            "q1": 2.8921670000000006,
+            "q3": 3.163792000000001,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 12630,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 268486,
+            "finds": 25260,
+            "unions": 999,
+            "rejected": 11631,
+            "accepted": 999
+          },
+          "estimatedBytes": 100816,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 4211403.801267086,
+          "sorting": {
+            "samples": [
+              2.7647499999999994,
+              2.5010000000000048,
+              2.629374999999996,
+              2.315165999999998,
+              2.3781669999999906
+            ],
+            "mean": 2.517691599999998,
+            "median": 2.5010000000000048,
+            "min": 2.315165999999998,
+            "max": 2.7647499999999994,
+            "stddev": 0.1832166593252386,
+            "q1": 2.3781669999999906,
+            "q3": 2.629374999999996
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 0.3597930679966466,
+            "maxDistance": 1.4103810080431938,
+            "edgeSignature": "b75fddf7",
+            "edgeOverlapBaseline": 1
+          }
+        }
+      },
+      "validationMs": 16.306875000000005
+    },
+    {
+      "kind": "scale",
+      "graph": {
+        "n": 100,
+        "m": 331,
+        "density": 0.06686868686868687,
+        "availableEdges": 331,
+        "actualFraction": 1,
+        "sourceLocal": 2,
+        "sourceID": 613,
+        "sourceDegree": 94,
+        "signature": "mix32-75be49c0",
+        "samplingMs": 1.097875000000002,
+        "adjacencyMs": 0.005834000000007222,
+        "sourceSelectionMs": 0.03499999999999659,
+        "parameters": {
+          "size": 100,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.09205921052631613,
+              0.007105263157895006,
+              0.008230263157894581,
+              0.0175745789473684,
+              0.0070899473684210975
+            ],
+            "mean": 0.026411852631579042,
+            "median": 0.008230263157894581,
+            "min": 0.0070899473684210975,
+            "max": 0.09205921052631613,
+            "stddev": 0.03696053172176624,
+            "q1": 0.007105263157895006,
+            "q3": 0.0175745789473684,
+            "batchSize": 19
+          },
+          "ops": {
+            "edgeChecks": 662,
+            "verticesProcessed": 100,
+            "relaxAttempts": 331,
+            "successfulRelaxations": 136,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 137,
+            "heapPop": 137,
+            "maxQueueSize": 114,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 3232,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 80434852.11830689,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 100,
+            "edges": 99,
+            "weight": 51.647231146046934,
+            "meanDistance": 0.5736449978634987,
+            "maxDistance": 1.4,
+            "edgeSignature": "98bb2b10"
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.035612499999999866,
+              0.010675000000000523,
+              0.007897949999999553,
+              0.0162395999999994,
+              0.01809794999999994
+            ],
+            "mean": 0.017704599999999855,
+            "median": 0.0162395999999994,
+            "min": 0.007897949999999553,
+            "max": 0.035612499999999866,
+            "stddev": 0.010823348511609038,
+            "q1": 0.010675000000000523,
+            "q3": 0.01809794999999994,
+            "batchSize": 20
+          },
+          "ops": {
+            "edgeChecks": 662,
+            "verticesProcessed": 100,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 331,
+            "keyUpdates": 148,
+            "heapPush": 149,
+            "heapPop": 149,
+            "maxQueueSize": 122,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 3232,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 40764550.85100769,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 100,
+            "edges": 99,
+            "weight": 49.92104066985646,
+            "meanDistance": 0.5876864835796256,
+            "maxDistance": 1.4,
+            "edgeSignature": "f948ed61"
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              0.030222826086956714,
+              0.025383152173913067,
+              0.025149456521739118,
+              0.07134782608695645,
+              0.04810326086956521
+            ],
+            "mean": 0.040041304347826115,
+            "median": 0.030222826086956714,
+            "min": 0.025149456521739118,
+            "max": 0.07134782608695645,
+            "stddev": 0.019862807697737125,
+            "q1": 0.025383152173913067,
+            "q3": 0.04810326086956521,
+            "batchSize": 46
+          },
+          "ops": {
+            "edgeChecks": 226,
+            "verticesProcessed": 100,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 2047,
+            "finds": 452,
+            "unions": 99,
+            "rejected": 127,
+            "accepted": 99
+          },
+          "estimatedBytes": 2220,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 7477791.764071163,
+          "sorting": {
+            "samples": [
+              0.017803478260869345,
+              0.014370543478260592,
+              0.014984608695651441,
+              0.04255791304347782,
+              0.026508130434784814
+            ],
+            "mean": 0.0232449347826088,
+            "median": 0.017803478260869345,
+            "min": 0.014370543478260592,
+            "max": 0.04255791304347782,
+            "stddev": 0.011834661299892786,
+            "q1": 0.014984608695651441,
+            "q3": 0.026508130434784814
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 100,
+            "edges": 99,
+            "weight": 49.92104066985646,
+            "meanDistance": 0.597864137309911,
+            "maxDistance": 1.4,
+            "edgeSignature": "1e8e05a7"
+          }
+        }
+      },
+      "validationMs": 0.9284999999999997
+    },
+    {
+      "kind": "scale",
+      "graph": {
+        "n": 500,
+        "m": 8538,
+        "density": 0.06844088176352706,
+        "availableEdges": 8538,
+        "actualFraction": 1,
+        "sourceLocal": 2,
+        "sourceID": 613,
+        "sourceDegree": 494,
+        "signature": "mix32-e38bde7d",
+        "samplingMs": 1.7642090000000081,
+        "adjacencyMs": 0.04683299999999235,
+        "sourceSelectionMs": 0.1392500000000041,
+        "parameters": {
+          "size": 500,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.20537499999999959,
+              0.13785128571428476,
+              0.09808342857142804,
+              0.13026199999999985,
+              0.11039871428571603
+            ],
+            "mean": 0.13639408571428566,
+            "median": 0.13026199999999985,
+            "min": 0.09808342857142804,
+            "max": 0.20537499999999959,
+            "stddev": 0.04165800712098227,
+            "q1": 0.11039871428571603,
+            "q3": 0.13785128571428476,
+            "batchSize": 7
+          },
+          "ops": {
+            "edgeChecks": 17076,
+            "verticesProcessed": 500,
+            "relaxAttempts": 8538,
+            "successfulRelaxations": 1122,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 1123,
+            "heapPop": 1123,
+            "maxQueueSize": 993,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 20784,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 131089650.08981912,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 500,
+            "edges": 499,
+            "weight": 160.5944360192953,
+            "meanDistance": 0.3713942269690911,
+            "maxDistance": 1.4,
+            "edgeSignature": "ce19cc6a"
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.1499583333333321,
+              0.11209722222222258,
+              0.12530099999999955,
+              0.11601388888888822,
+              0.09275000000000154
+            ],
+            "mean": 0.1192240888888888,
+            "median": 0.11601388888888822,
+            "min": 0.09275000000000154,
+            "max": 0.1499583333333321,
+            "stddev": 0.020877605377798248,
+            "q1": 0.11209722222222258,
+            "q3": 0.12530099999999955,
+            "batchSize": 9
+          },
+          "ops": {
+            "edgeChecks": 17076,
+            "verticesProcessed": 500,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 8538,
+            "keyUpdates": 1257,
+            "heapPush": 1258,
+            "heapPop": 1258,
+            "maxQueueSize": 1093,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 33072,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 147189273.3149775,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 500,
+            "edges": 499,
+            "weight": 156.89563913828488,
+            "meanDistance": 0.3991511274197825,
+            "maxDistance": 1.4538037300031303,
+            "edgeSignature": "ec6ce64c"
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              1.0116249999999951,
+              0.9867919999999941,
+              0.9982499999999987,
+              0.9816249999999798,
+              0.9500419999999963
+            ],
+            "mean": 0.9856667999999928,
+            "median": 0.9867919999999941,
+            "min": 0.9500419999999963,
+            "max": 1.0116249999999951,
+            "stddev": 0.02301572107712536,
+            "q1": 0.9816249999999798,
+            "q3": 0.9982499999999987,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 4982,
+            "verticesProcessed": 500,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 89398,
+            "finds": 9964,
+            "unions": 499,
+            "rejected": 4483,
+            "accepted": 499
+          },
+          "estimatedBytes": 38648,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 5048683.005131811,
+          "sorting": {
+            "samples": [
+              0.8204999999999956,
+              0.8008750000000049,
+              0.8036670000000044,
+              0.8022079999999789,
+              0.7734580000000051
+            ],
+            "mean": 0.8001415999999978,
+            "median": 0.8022079999999789,
+            "min": 0.7734580000000051,
+            "max": 0.8204999999999956,
+            "stddev": 0.01690942998151844,
+            "q1": 0.8008750000000049,
+            "q3": 0.8036670000000044
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 500,
+            "edges": 499,
+            "weight": 156.89563913828488,
+            "meanDistance": 0.3972488115725651,
+            "maxDistance": 1.4538037300031303,
+            "edgeSignature": "fd17ccd0"
+          }
+        }
+      },
+      "validationMs": 2.731332999999978
+    },
+    {
+      "kind": "scale",
+      "graph": {
+        "n": 1000,
+        "m": 22955,
+        "density": 0.04595595595595595,
+        "availableEdges": 22955,
+        "actualFraction": 1,
+        "sourceLocal": 2,
+        "sourceID": 613,
+        "sourceDegree": 910,
+        "signature": "mix32-73f3cb2d",
+        "samplingMs": 3.9574169999999924,
+        "adjacencyMs": 0.1372920000000022,
+        "sourceSelectionMs": 0.1249170000000106,
+        "parameters": {
+          "size": 1000,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.318091800000002,
+              0.3280584000000033,
+              0.32320000000000276,
+              0.2968500000000006,
+              0.32853319999999825
+            ],
+            "mean": 0.31894668000000137,
+            "median": 0.32320000000000276,
+            "min": 0.2968500000000006,
+            "max": 0.32853319999999825,
+            "stddev": 0.013057656996261041,
+            "q1": 0.318091800000002,
+            "q3": 0.3280584000000033,
+            "batchSize": 5
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 22955,
+            "successfulRelaxations": 2338,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 2339,
+            "heapPop": 2339,
+            "maxQueueSize": 2081,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 142048267.32673147,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 293.07806684785044,
+            "meanDistance": 0.33881015443981394,
+            "maxDistance": 1.3942890540202053,
+            "edgeSignature": "a1704974"
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.34480550000000204,
+              0.30368749999999994,
+              0.3401804999999977,
+              0.2873471666666679,
+              0.33111116666666857
+            ],
+            "mean": 0.32142636666666724,
+            "median": 0.33111116666666857,
+            "min": 0.2873471666666679,
+            "max": 0.34480550000000204,
+            "stddev": 0.02484026975900205,
+            "q1": 0.30368749999999994,
+            "q3": 0.3401804999999977,
+            "batchSize": 6
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 22955,
+            "keyUpdates": 2504,
+            "heapPush": 2505,
+            "heapPop": 2505,
+            "maxQueueSize": 2185,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 138654339.15195572,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 0.35823647257109154,
+            "maxDistance": 1.4103810080431938,
+            "edgeSignature": "69df2f73"
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              2.6968750000000057,
+              2.8187499999999943,
+              2.7351250000000107,
+              2.7344579999999894,
+              2.806749999999994
+            ],
+            "mean": 2.7583915999999986,
+            "median": 2.7351250000000107,
+            "min": 2.6968750000000057,
+            "max": 2.8187499999999943,
+            "stddev": 0.05215389549496287,
+            "q1": 2.7344579999999894,
+            "q3": 2.806749999999994,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 12630,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 268486,
+            "finds": 25260,
+            "unions": 999,
+            "rejected": 11631,
+            "accepted": 999
+          },
+          "estimatedBytes": 100816,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 4617704.858096047,
+          "sorting": {
+            "samples": [
+              2.2372500000000173,
+              2.358666999999997,
+              2.252749999999992,
+              2.275207999999992,
+              2.3548749999999927
+            ],
+            "mean": 2.295749999999998,
+            "median": 2.275207999999992,
+            "min": 2.2372500000000173,
+            "max": 2.358666999999997,
+            "stddev": 0.057331357645702415,
+            "q1": 2.252749999999992,
+            "q3": 2.3548749999999927
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 0.3597930679966466,
+            "maxDistance": 1.4103810080431938,
+            "edgeSignature": "b75fddf7"
+          }
+        }
+      },
+      "validationMs": 7.007458000000014
+    },
+    {
+      "kind": "scale",
+      "graph": {
+        "n": 2500,
+        "m": 68215,
+        "density": 0.021837535014005604,
+        "availableEdges": 68215,
+        "actualFraction": 1,
+        "sourceLocal": 3,
+        "sourceID": 1465,
+        "sourceDegree": 1136,
+        "signature": "mix32-de7c7876",
+        "samplingMs": 11.976458999999977,
+        "adjacencyMs": 0.29170799999999986,
+        "sourceSelectionMs": 0.33891700000000924,
+        "parameters": {
+          "size": 2500,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              1.1414589999999976,
+              1.147625000000005,
+              1.1064169999999933,
+              1.1940839999999753,
+              1.2350830000000315
+            ],
+            "mean": 1.1649336000000006,
+            "median": 1.147625000000005,
+            "min": 1.1064169999999933,
+            "max": 1.2350830000000315,
+            "stddev": 0.05011367352131476,
+            "q1": 1.1414589999999976,
+            "q3": 1.1940839999999753,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 136430,
+            "verticesProcessed": 2500,
+            "relaxAttempts": 68215,
+            "successfulRelaxations": 5859,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 5860,
+            "heapPop": 5860,
+            "maxQueueSize": 5268,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 140800,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 118880296.264023,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 2500,
+            "edges": 2499,
+            "weight": 768.7130672490013,
+            "meanDistance": 0.36359539334202234,
+            "maxDistance": 1.326313320825516,
+            "edgeSignature": "381e844f"
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              1.092375000000004,
+              1.1574579999999912,
+              1.356708000000026,
+              1.1267500000000155,
+              5.0621249999999804
+            ],
+            "mean": 1.9590832000000034,
+            "median": 1.1574579999999912,
+            "min": 1.092375000000004,
+            "max": 5.0621249999999804,
+            "stddev": 1.7376916380047573,
+            "q1": 1.1267500000000155,
+            "q3": 1.356708000000026,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 136430,
+            "verticesProcessed": 2500,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 68215,
+            "keyUpdates": 6326,
+            "heapPush": 6327,
+            "heapPop": 6327,
+            "maxQueueSize": 5577,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 140800,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 117870367.65049015,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 2500,
+            "edges": 2499,
+            "weight": 754.9116654053653,
+            "meanDistance": 0.3987225537815161,
+            "maxDistance": 1.5541316232127838,
+            "edgeSignature": "c6adceb1"
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              10.109958000000006,
+              10.008583000000016,
+              9.879750000000001,
+              9.87216699999999,
+              11.578333000000043
+            ],
+            "mean": 10.289758200000012,
+            "median": 10.008583000000016,
+            "min": 9.87216699999999,
+            "max": 11.578333000000043,
+            "stddev": 0.7270319378464243,
+            "q1": 9.879750000000001,
+            "q3": 10.109958000000006,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 34391,
+            "verticesProcessed": 2500,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 984285,
+            "finds": 68782,
+            "unions": 2499,
+            "rejected": 31892,
+            "accepted": 2499
+          },
+          "estimatedBytes": 295356,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 3436150.751809716,
+          "sorting": {
+            "samples": [
+              8.772041999999999,
+              8.655583000000007,
+              8.496041999999989,
+              8.528292000000022,
+              8.899707999999976
+            ],
+            "mean": 8.670333399999999,
+            "median": 8.655583000000007,
+            "min": 8.496041999999989,
+            "max": 8.899707999999976,
+            "stddev": 0.16861803889796767,
+            "q1": 8.528292000000022,
+            "q3": 8.772041999999999
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 2500,
+            "edges": 2499,
+            "weight": 754.9116654053653,
+            "meanDistance": 0.3986153185990059,
+            "maxDistance": 1.5541316232127838,
+            "edgeSignature": "409d4314"
+          }
+        }
+      },
+      "validationMs": 30.53754200000003
+    },
+    {
+      "kind": "scale",
+      "graph": {
+        "n": 5000,
+        "m": 105001,
+        "density": 0.008401760352070414,
+        "availableEdges": 105001,
+        "actualFraction": 1,
+        "sourceLocal": 7,
+        "sourceID": 1409,
+        "sourceDegree": 1557,
+        "signature": "mix32-c6bf50ba",
+        "samplingMs": 21.26049999999998,
+        "adjacencyMs": 0.4415419999999699,
+        "sourceSelectionMs": 1.0297909999999888,
+        "parameters": {
+          "size": 5000,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              1.9366249999999923,
+              2.030125000000055,
+              2.0346669999999563,
+              1.8835829999999874,
+              1.9890420000000404
+            ],
+            "mean": 1.9748084000000063,
+            "median": 1.9890420000000404,
+            "min": 1.8835829999999874,
+            "max": 2.0346669999999563,
+            "stddev": 0.06447018543327779,
+            "q1": 1.9366249999999923,
+            "q3": 2.030125000000055,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 210002,
+            "verticesProcessed": 5000,
+            "relaxAttempts": 105001,
+            "successfulRelaxations": 10788,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 10789,
+            "heapPop": 10789,
+            "maxQueueSize": 9720,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 281604,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 105579469.9156658,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 5000,
+            "edges": 4999,
+            "weight": 1821.0701362634247,
+            "meanDistance": 0.42459836740700424,
+            "maxDistance": 1.2919602781742539,
+            "edgeSignature": "ceafcf1e"
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              1.885915999999952,
+              1.9893329999999878,
+              2.004250000000013,
+              1.8896669999999745,
+              2.0014170000000036
+            ],
+            "mean": 1.954116599999986,
+            "median": 1.9893329999999878,
+            "min": 1.885915999999952,
+            "max": 2.004250000000013,
+            "stddev": 0.06081930870457721,
+            "q1": 1.8896669999999745,
+            "q3": 2.0014170000000036,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 210002,
+            "verticesProcessed": 5000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 105001,
+            "keyUpdates": 11489,
+            "heapPush": 11490,
+            "heapPop": 11490,
+            "maxQueueSize": 10151,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 281604,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 105564025.73123822,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 5000,
+            "edges": 4999,
+            "weight": 1790.1539557028068,
+            "meanDistance": 0.4681634434178328,
+            "maxDistance": 1.5271509814712896,
+            "edgeSignature": "b496c117"
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              16.44100000000003,
+              17.31533300000001,
+              16.433334000000002,
+              16.048666999999966,
+              16.03729100000004
+            ],
+            "mean": 16.45512500000001,
+            "median": 16.433334000000002,
+            "min": 16.03729100000004,
+            "max": 17.31533300000001,
+            "stddev": 0.5197175973281092,
+            "q1": 16.048666999999966,
+            "q3": 16.44100000000003,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 52126,
+            "verticesProcessed": 5000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 1586354,
+            "finds": 104252,
+            "unions": 4999,
+            "rejected": 47127,
+            "accepted": 4999
+          },
+          "estimatedBytes": 465000,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 3171967.4169587255,
+          "sorting": {
+            "samples": [
+              14.30841700000002,
+              14.854041999999993,
+              14.215958,
+              13.919125000000008,
+              13.656957999999975
+            ],
+            "mean": 14.1909,
+            "median": 14.215958,
+            "min": 13.656957999999975,
+            "max": 14.854041999999993,
+            "stddev": 0.45087447554890975,
+            "q1": 13.919125000000008,
+            "q3": 14.30841700000002
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 5000,
+            "edges": 4999,
+            "weight": 1790.1539557028068,
+            "meanDistance": 0.4687152841774239,
+            "maxDistance": 1.5894237298078817,
+            "edgeSignature": "f62e625c"
+          }
+        }
+      },
+      "validationMs": 38.69295800000003
+    },
+    {
+      "kind": "scale",
+      "graph": {
+        "n": 10000,
+        "m": 146544,
+        "density": 0.002931173117311731,
+        "availableEdges": 146544,
+        "actualFraction": 1,
+        "sourceLocal": 267,
+        "sourceID": 290,
+        "sourceDegree": 2172,
+        "signature": "mix32-11f1be7a",
+        "samplingMs": 34.832374999999956,
+        "adjacencyMs": 0.6529170000000022,
+        "sourceSelectionMs": 1.7191659999999729,
+        "parameters": {
+          "size": 10000,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              3.2235829999999623,
+              3.496582999999987,
+              3.1544169999999667,
+              3.279209000000037,
+              3.1132499999999936
+            ],
+            "mean": 3.2534083999999894,
+            "median": 3.2235829999999623,
+            "min": 3.1132499999999936,
+            "max": 3.496582999999987,
+            "stddev": 0.15011061412772095,
+            "q1": 3.1544169999999667,
+            "q3": 3.279209000000037,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 293088,
+            "verticesProcessed": 10000,
+            "relaxAttempts": 146544,
+            "successfulRelaxations": 19037,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 19038,
+            "heapPop": 19038,
+            "maxQueueSize": 16946,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 563212,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 90919948.39282979,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 10000,
+            "edges": 9999,
+            "weight": 4426.38709758302,
+            "meanDistance": 0.5067562436614723,
+            "maxDistance": 2.038239538239538,
+            "edgeSignature": "e7583440"
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              3.09045900000001,
+              3.20637499999998,
+              3.0802079999999705,
+              3.1675409999999147,
+              3.132791999999995
+            ],
+            "mean": 3.135474999999974,
+            "median": 3.132791999999995,
+            "min": 3.0802079999999705,
+            "max": 3.20637499999998,
+            "stddev": 0.05278048500628355,
+            "q1": 3.09045900000001,
+            "q3": 3.1675409999999147,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 293088,
+            "verticesProcessed": 10000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 146544,
+            "keyUpdates": 20015,
+            "heapPush": 20016,
+            "heapPop": 20016,
+            "maxQueueSize": 17478,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 563212,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 93554886.50379613,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 10000,
+            "edges": 9999,
+            "weight": 4369.8089008379275,
+            "meanDistance": 0.5446831240076714,
+            "maxDistance": 2.0531261048108567,
+            "edgeSignature": "3761eabf"
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              23.51254199999994,
+              22.840583000000038,
+              23.059541999999965,
+              23.017124999999965,
+              22.569999999999936
+            ],
+            "mean": 22.99995839999997,
+            "median": 23.017124999999965,
+            "min": 22.569999999999936,
+            "max": 23.51254199999994,
+            "stddev": 0.34527220724711366,
+            "q1": 22.840583000000038,
+            "q3": 23.059541999999965,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 81201,
+            "verticesProcessed": 10000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 2285675,
+            "finds": 162402,
+            "unions": 9999,
+            "rejected": 71202,
+            "accepted": 9999
+          },
+          "estimatedBytes": 676172,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 3527851.5453168075,
+          "sorting": {
+            "samples": [
+              20.40866600000004,
+              19.598082999999974,
+              19.889415999999983,
+              19.878416000000016,
+              19.496332999999936
+            ],
+            "mean": 19.85418279999999,
+            "median": 19.878416000000016,
+            "min": 19.496332999999936,
+            "max": 20.40866600000004,
+            "stddev": 0.3545856146147578,
+            "q1": 19.598082999999974,
+            "q3": 19.889415999999983
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 10000,
+            "edges": 9999,
+            "weight": 4369.808900837925,
+            "meanDistance": 0.5483109790201163,
+            "maxDistance": 2.0749309761846932,
+            "edgeSignature": "b1e79f8b"
+          }
+        }
+      },
+      "validationMs": 59.952
+    },
+    {
+      "kind": "scale",
+      "graph": {
+        "n": 20000,
+        "m": 181053,
+        "density": 0.0009053102655132756,
+        "availableEdges": 181053,
+        "actualFraction": 1,
+        "sourceLocal": 267,
+        "sourceID": 290,
+        "sourceDegree": 2172,
+        "signature": "mix32-3b0ffea8",
+        "samplingMs": 33.044000000000096,
+        "adjacencyMs": 0.8754579999999805,
+        "sourceSelectionMs": 3.3544999999999163,
+        "parameters": {
+          "size": 20000,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              5.290041999999971,
+              4.80783299999996,
+              4.747000000000071,
+              4.721708000000035,
+              4.847250000000031
+            ],
+            "mean": 4.882766600000013,
+            "median": 4.80783299999996,
+            "min": 4.721708000000035,
+            "max": 5.290041999999971,
+            "stddev": 0.23298184856290302,
+            "q1": 4.747000000000071,
+            "q3": 4.847250000000031,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 362106,
+            "verticesProcessed": 20000,
+            "relaxAttempts": 181053,
+            "successfulRelaxations": 32519,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 32520,
+            "heapPop": 32520,
+            "maxQueueSize": 28937,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 733212,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 75315843.95714307,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 20000,
+            "edges": 19999,
+            "weight": 10910.617658268766,
+            "meanDistance": 0.6215638579965481,
+            "maxDistance": 2.041666666666667,
+            "edgeSignature": "b35bf10f"
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              4.83299999999997,
+              4.773416999999995,
+              4.738709000000085,
+              4.741041999999993,
+              4.894125000000031
+            ],
+            "mean": 4.7960586000000145,
+            "median": 4.773416999999995,
+            "min": 4.738709000000085,
+            "max": 4.894125000000031,
+            "stddev": 0.06672730098916607,
+            "q1": 4.741041999999993,
+            "q3": 4.83299999999997,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 362106,
+            "verticesProcessed": 20000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 181053,
+            "keyUpdates": 33725,
+            "heapPush": 33726,
+            "heapPop": 33726,
+            "maxQueueSize": 29649,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 733212,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 75858865.88161068,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 20000,
+            "edges": 19999,
+            "weight": 10800.334258801524,
+            "meanDistance": 0.6587282559672304,
+            "maxDistance": 2.0749309761846932,
+            "edgeSignature": "542cc874"
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              29.08529199999998,
+              28.527874999999995,
+              28.597749999999905,
+              27.896582999999964,
+              28.89666599999987
+            ],
+            "mean": 28.600833199999943,
+            "median": 28.597749999999905,
+            "min": 27.896582999999964,
+            "max": 29.08529199999998,
+            "stddev": 0.45373949677175884,
+            "q1": 28.527874999999995,
+            "q3": 28.89666599999987,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 150628,
+            "verticesProcessed": 20000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 2873015,
+            "finds": 301256,
+            "unions": 19999,
+            "rejected": 130629,
+            "accepted": 19999
+          },
+          "estimatedBytes": 904208,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 5267127.658644492,
+          "sorting": {
+            "samples": [
+              24.679416999999944,
+              24.18045799999993,
+              24.274583000000007,
+              23.703916999999933,
+              24.367083000000093
+            ],
+            "mean": 24.241091599999983,
+            "median": 24.274583000000007,
+            "min": 23.703916999999933,
+            "max": 24.679416999999944,
+            "stddev": 0.35403306602888635,
+            "q1": 24.18045799999993,
+            "q3": 24.367083000000093
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 20000,
+            "edges": 19999,
+            "weight": 10800.334258801518,
+            "meanDistance": 0.6624315664104118,
+            "maxDistance": 2.0749309761846932,
+            "edgeSignature": "bc125c31"
+          }
+        }
+      },
+      "validationMs": 80.94958300000008
+    },
+    {
+      "kind": "scale",
+      "graph": {
+        "n": 24668,
+        "m": 187939,
+        "density": 0.0006177270705830855,
+        "availableEdges": 187939,
+        "actualFraction": 1,
+        "sourceLocal": 267,
+        "sourceID": 290,
+        "sourceDegree": 2172,
+        "signature": "mix32-9f0e7c4c",
+        "samplingMs": 32.84875000000011,
+        "adjacencyMs": 0.7972909999998592,
+        "sourceSelectionMs": 4.05966699999999,
+        "parameters": {
+          "size": 0,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              5.37929199999985,
+              5.438333000000057,
+              5.297917000000098,
+              5.32266699999991,
+              5.375208000000157
+            ],
+            "mean": 5.362683400000014,
+            "median": 5.375208000000157,
+            "min": 5.297917000000098,
+            "max": 5.438333000000057,
+            "stddev": 0.054661622774123016,
+            "q1": 5.32266699999991,
+            "q3": 5.37929199999985,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 375878,
+            "verticesProcessed": 24668,
+            "relaxAttempts": 187939,
+            "successfulRelaxations": 37528,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 37529,
+            "heapPop": 37529,
+            "maxQueueSize": 31574,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 812568,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 69928084.64342013,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 24668,
+            "edges": 24667,
+            "weight": 14615.87364672471,
+            "meanDistance": 0.7096400454898593,
+            "maxDistance": 3.1215728715728717,
+            "edgeSignature": "786f3f2c"
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              5.247624999999971,
+              5.301875000000109,
+              5.215582999999924,
+              5.4211669999999685,
+              5.459792000000107
+            ],
+            "mean": 5.329208400000016,
+            "median": 5.301875000000109,
+            "min": 5.215582999999924,
+            "max": 5.459792000000107,
+            "stddev": 0.10703055421144717,
+            "q1": 5.247624999999971,
+            "q3": 5.4211669999999685,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 375878,
+            "verticesProcessed": 24668,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 187939,
+            "keyUpdates": 38787,
+            "heapPush": 38788,
+            "heapPop": 38788,
+            "maxQueueSize": 32263,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 812568,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 70895296.47530209,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 24668,
+            "edges": 24667,
+            "weight": 14485.641437733675,
+            "meanDistance": 0.7485289747218128,
+            "maxDistance": 3.2217641935179544,
+            "edgeSignature": "93191458"
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              29.557542000000012,
+              29.473208999999997,
+              29.605833000000075,
+              31.410457999999835,
+              29.569332999999915
+            ],
+            "mean": 29.92327499999997,
+            "median": 29.569332999999915,
+            "min": 29.473208999999997,
+            "max": 31.410457999999835,
+            "stddev": 0.8327781321969129,
+            "q1": 29.557542000000012,
+            "q3": 29.605833000000075,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 187939,
+            "verticesProcessed": 24668,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 2991975,
+            "finds": 375878,
+            "unions": 24667,
+            "rejected": 163272,
+            "accepted": 24667
+          },
+          "estimatedBytes": 973764,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 6355875.528203512,
+          "sorting": {
+            "samples": [
+              24.976084000000128,
+              24.833249999999907,
+              24.898916999999983,
+              26.521083999999973,
+              24.87974999999983
+            ],
+            "mean": 25.221816999999966,
+            "median": 24.898916999999983,
+            "min": 24.833249999999907,
+            "max": 26.521083999999973,
+            "stddev": 0.7281376931178722,
+            "q1": 24.87974999999983,
+            "q3": 24.976084000000128
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 24668,
+            "edges": 24667,
+            "weight": 14485.64143773368,
+            "meanDistance": 0.7526203502275727,
+            "maxDistance": 3.5126582278481013,
+            "edgeSignature": "eb36868c"
+          }
+        }
+      },
+      "validationMs": 91.52937500000007
+    },
+    {
+      "kind": "density",
+      "graph": {
+        "n": 1000,
+        "m": 5739,
+        "density": 0.01148948948948949,
+        "availableEdges": 22955,
+        "actualFraction": 0.2500108908734481,
+        "sourceLocal": 2,
+        "sourceID": 613,
+        "sourceDegree": 902,
+        "signature": "mix32-cebd8efc",
+        "samplingMs": 4.512833999999884,
+        "adjacencyMs": 0.025542000000086773,
+        "sourceSelectionMs": 0.12037499999996726,
+        "parameters": {
+          "size": 1000,
+          "fraction": 0.25,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.09703036363637031,
+              0.10221209090908898,
+              0.08212118181817955,
+              0.10848863636362115,
+              0.11763254545454319
+            ],
+            "mean": 0.10149696363636065,
+            "median": 0.10221209090908898,
+            "min": 0.08212118181817955,
+            "max": 0.11763254545454319,
+            "stddev": 0.013277079232442764,
+            "q1": 0.09703036363637031,
+            "q3": 0.10848863636362115,
+            "batchSize": 11
+          },
+          "ops": {
+            "edgeChecks": 11478,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 5739,
+            "successfulRelaxations": 1624,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 1625,
+            "heapPop": 1625,
+            "maxQueueSize": 1423,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 41572,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 112295912.33202475,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 425.2604217834956,
+            "meanDistance": 0.47049074774562333,
+            "maxDistance": 1.3942890540202053,
+            "edgeSignature": "e9531979"
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.1278825454545437,
+              0.11231063636364524,
+              0.11490909090908148,
+              0.12590909090909008,
+              0.09122727272725487
+            ],
+            "mean": 0.11444772727272308,
+            "median": 0.11490909090908148,
+            "min": 0.09122727272725487,
+            "max": 0.1278825454545437,
+            "stddev": 0.014627258109779034,
+            "q1": 0.11231063636364524,
+            "q3": 0.12590909090909008,
+            "batchSize": 11
+          },
+          "ops": {
+            "edgeChecks": 11478,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 5739,
+            "keyUpdates": 1756,
+            "heapPush": 1757,
+            "heapPop": 1757,
+            "maxQueueSize": 1498,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 41572,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 99887658.2278563,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 418.4979975117053,
+            "meanDistance": 0.49605655598077764,
+            "maxDistance": 1.3942890540202053,
+            "edgeSignature": "96d4d56"
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              0.6467920000000049,
+              0.6823340000000826,
+              0.6651249999999891,
+              0.6836249999998927,
+              0.6508330000001479
+            ],
+            "mean": 0.6657418000000235,
+            "median": 0.6651249999999891,
+            "min": 0.6467920000000049,
+            "max": 0.6836249999998927,
+            "stddev": 0.017152679257147557,
+            "q1": 0.6508330000001479,
+            "q3": 0.6823340000000826,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 3478,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 57471,
+            "finds": 6956,
+            "unions": 999,
+            "rejected": 2479,
+            "accepted": 999
+          },
+          "estimatedBytes": 31952,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 5229092.275888077,
+          "sorting": {
+            "samples": [
+              0.5074580000000424,
+              0.5132080000000769,
+              0.49383399999987887,
+              0.5405419999999594,
+              0.5117909999999029
+            ],
+            "mean": 0.5133665999999721,
+            "median": 0.5117909999999029,
+            "min": 0.49383399999987887,
+            "max": 0.5405419999999594,
+            "stddev": 0.017010614709662232,
+            "q1": 0.5074580000000424,
+            "q3": 0.5132080000000769
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 418.4979975117053,
+            "meanDistance": 0.5002801962624832,
+            "maxDistance": 1.3942890540202053,
+            "edgeSignature": "cc24b185"
+          }
+        }
+      },
+      "validationMs": 2.6384590000000117
+    },
+    {
+      "kind": "density",
+      "graph": {
+        "n": 1000,
+        "m": 11478,
+        "density": 0.02297897897897898,
+        "availableEdges": 22955,
+        "actualFraction": 0.5000217817468962,
+        "sourceLocal": 2,
+        "sourceID": 613,
+        "sourceDegree": 904,
+        "signature": "mix32-9e3a3517",
+        "samplingMs": 8.296125000000075,
+        "adjacencyMs": 0.045457999999825915,
+        "sourceSelectionMs": 0.11466700000005403,
+        "parameters": {
+          "size": 1000,
+          "fraction": 0.5,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.18804687499999773,
+              0.1766562499999793,
+              0.18477612499998486,
+              0.1881041249999953,
+              0.170510500000006
+            ],
+            "mean": 0.18161877499999263,
+            "median": 0.18477612499998486,
+            "min": 0.170510500000006,
+            "max": 0.1881041249999953,
+            "stddev": 0.007768035805564622,
+            "q1": 0.1766562499999793,
+            "q3": 0.18804687499999773,
+            "batchSize": 8
+          },
+          "ops": {
+            "edgeChecks": 22956,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 11478,
+            "successfulRelaxations": 1944,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 1945,
+            "heapPop": 1945,
+            "maxQueueSize": 1711,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 41572,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 124236829.83936307,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 354.204376570141,
+            "meanDistance": 0.4004219917304213,
+            "maxDistance": 1.3942890540202053,
+            "edgeSignature": "76e54436"
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.1931874999999934,
+              0.15521874999998886,
+              0.19560937500000364,
+              0.1553593750000175,
+              0.16733324999998445
+            ],
+            "mean": 0.17334164999999757,
+            "median": 0.16733324999998445,
+            "min": 0.15521874999998886,
+            "max": 0.19560937500000364,
+            "stddev": 0.019859581617216984,
+            "q1": 0.1553593750000175,
+            "q3": 0.1931874999999934,
+            "batchSize": 8
+          },
+          "ops": {
+            "edgeChecks": 22956,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 11478,
+            "keyUpdates": 2133,
+            "heapPush": 2134,
+            "heapPop": 2134,
+            "maxQueueSize": 1833,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 41572,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 137187319.31640682,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 348.1953437561659,
+            "meanDistance": 0.4293882971989168,
+            "maxDistance": 1.4103810080431938,
+            "edgeSignature": "61031f8d"
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              1.300416000000041,
+              1.2860829999999623,
+              1.328125,
+              1.3172910000000684,
+              1.2795000000000982
+            ],
+            "mean": 1.302283000000034,
+            "median": 1.300416000000041,
+            "min": 1.2795000000000982,
+            "max": 1.328125,
+            "stddev": 0.020481942083202483,
+            "q1": 1.2860829999999623,
+            "q3": 1.3172910000000684,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 6502,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 124402,
+            "finds": 13004,
+            "unions": 999,
+            "rejected": 5503,
+            "accepted": 999
+          },
+          "estimatedBytes": 54908,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 4999938.4812243115,
+          "sorting": {
+            "samples": [
+              1.0598750000001473,
+              1.0451670000002196,
+              1.0876250000001164,
+              1.0730419999999867,
+              1.0376670000000559
+            ],
+            "mean": 1.0606752000001052,
+            "median": 1.0598750000001473,
+            "min": 1.0376670000000559,
+            "max": 1.0876250000001164,
+            "stddev": 0.020308565414599886,
+            "q1": 1.0451670000002196,
+            "q3": 1.0730419999999867
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 348.1953437561659,
+            "meanDistance": 0.43314163311667886,
+            "maxDistance": 1.4103810080431938,
+            "edgeSignature": "3a06360c"
+          }
+        }
+      },
+      "validationMs": 3.999875000000202
+    },
+    {
+      "kind": "density",
+      "graph": {
+        "n": 1000,
+        "m": 22955,
+        "density": 0.04595595595595595,
+        "availableEdges": 22955,
+        "actualFraction": 1,
+        "sourceLocal": 2,
+        "sourceID": 613,
+        "sourceDegree": 910,
+        "signature": "mix32-73f3cb2d",
+        "samplingMs": 4.197791999999936,
+        "adjacencyMs": 0.08633300000019517,
+        "sourceSelectionMs": 0.11208300000021154,
+        "parameters": {
+          "size": 1000,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.31004166666669636,
+              0.3172430000000001,
+              0.2699096666666492,
+              0.28159033333334565,
+              0.2974306666666659
+            ],
+            "mean": 0.29524306666667144,
+            "median": 0.2974306666666659,
+            "min": 0.2699096666666492,
+            "max": 0.3172430000000001,
+            "stddev": 0.01959565963053842,
+            "q1": 0.28159033333334565,
+            "q3": 0.31004166666669636,
+            "batchSize": 6
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 22955,
+            "successfulRelaxations": 2338,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 2339,
+            "heapPop": 2339,
+            "maxQueueSize": 2081,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 154355300.7311512,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 293.07806684785044,
+            "meanDistance": 0.33881015443981394,
+            "maxDistance": 1.3942890540202053,
+            "edgeSignature": "a1704974"
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.3341805000000022,
+              0.28666666666667123,
+              0.3446736666666463,
+              0.30768750000000483,
+              0.31109716666666526
+            ],
+            "mean": 0.316861099999998,
+            "median": 0.31109716666666526,
+            "min": 0.28666666666667123,
+            "max": 0.3446736666666463,
+            "stddev": 0.022926960928667556,
+            "q1": 0.30768750000000483,
+            "q3": 0.3341805000000022,
+            "batchSize": 6
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 22955,
+            "keyUpdates": 2504,
+            "heapPush": 2505,
+            "heapPop": 2505,
+            "maxQueueSize": 2185,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 147574471.64149746,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 0.35823647257109154,
+            "maxDistance": 1.4103810080431938,
+            "edgeSignature": "69df2f73"
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              2.7397920000000795,
+              2.7053329999998823,
+              2.748666999999841,
+              2.738125000000082,
+              2.6781659999999192
+            ],
+            "mean": 2.722016599999961,
+            "median": 2.738125000000082,
+            "min": 2.6781659999999192,
+            "max": 2.748666999999841,
+            "stddev": 0.02952501839630253,
+            "q1": 2.7053329999998823,
+            "q3": 2.7397920000000795,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 12630,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 268486,
+            "finds": 25260,
+            "unions": 999,
+            "rejected": 11631,
+            "accepted": 999
+          },
+          "estimatedBytes": 100816,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 4612645.514722529,
+          "sorting": {
+            "samples": [
+              2.290292000000136,
+              2.2513340000000426,
+              2.2649579999999787,
+              2.286167000000205,
+              2.222582999999986
+            ],
+            "mean": 2.2630668000000695,
+            "median": 2.2649579999999787,
+            "min": 2.222582999999986,
+            "max": 2.290292000000136,
+            "stddev": 0.02763604553303948,
+            "q1": 2.2513340000000426,
+            "q3": 2.286167000000205
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 0.3597930679966466,
+            "maxDistance": 1.4103810080431938,
+            "edgeSignature": "b75fddf7"
+          }
+        }
+      },
+      "validationMs": 6.489874999999984
+    },
+    {
+      "kind": "start",
+      "graph": {
+        "n": 1000,
+        "m": 22955,
+        "density": 0.04595595595595595,
+        "availableEdges": 22955,
+        "actualFraction": 1,
+        "sourceLocal": 367,
+        "sourceID": 1475,
+        "sourceDegree": 1,
+        "signature": "mix32-73f3cb2d",
+        "samplingMs": 3.9801250000000437,
+        "adjacencyMs": 0.08087499999987813,
+        "sourceSelectionMs": 0.13295900000002803,
+        "parameters": {
+          "size": 1000,
+          "fraction": 1,
+          "sourceMode": "low",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.30389583333332365,
+              0.26345133333332643,
+              0.31275683333331017,
+              0.25401383333333644,
+              0.25234016666668896
+            ],
+            "mean": 0.2772915999999971,
+            "median": 0.26345133333332643,
+            "min": 0.25234016666668896,
+            "max": 0.31275683333331017,
+            "stddev": 0.028816442504319466,
+            "q1": 0.25401383333333644,
+            "q3": 0.30389583333332365,
+            "batchSize": 6
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 22955,
+            "successfulRelaxations": 2338,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 2339,
+            "heapPop": 2339,
+            "maxQueueSize": 2080,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 174263684.37434822,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 293.07806684785044,
+            "meanDistance": 1.3378091534388141,
+            "maxDistance": 2.3942890540202053,
+            "edgeSignature": "a1704974",
+            "edgeOverlapBaseline": 1
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.34847500000000764,
+              0.32202500000003054,
+              0.3494999999999891,
+              0.3184331999999813,
+              0.30583339999998316
+            ],
+            "mean": 0.3288533199999984,
+            "median": 0.32202500000003054,
+            "min": 0.30583339999998316,
+            "max": 0.3494999999999891,
+            "stddev": 0.019341776629155587,
+            "q1": 0.3184331999999813,
+            "q3": 0.34847500000000764,
+            "batchSize": 5
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 22955,
+            "keyUpdates": 2504,
+            "heapPush": 2505,
+            "heapPop": 2505,
+            "maxQueueSize": 2184,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 142566570.91839343,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 1.3572354715700907,
+            "maxDistance": 2.4103810080431938,
+            "edgeSignature": "69df2f73",
+            "edgeOverlapBaseline": 1
+          }
+        }
+      },
+      "validationMs": 2.4414999999999054
+    },
+    {
+      "kind": "start",
+      "graph": {
+        "n": 1000,
+        "m": 22955,
+        "density": 0.04595595595595595,
+        "availableEdges": 22955,
+        "actualFraction": 1,
+        "sourceLocal": 873,
+        "sourceID": 20557,
+        "sourceDegree": 19,
+        "signature": "mix32-73f3cb2d",
+        "samplingMs": 3.6063340000000608,
+        "adjacencyMs": 0.08387499999980719,
+        "sourceSelectionMs": 0.12633299999993142,
+        "parameters": {
+          "size": 1000,
+          "fraction": 1,
+          "sourceMode": "median",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.29761116666668386,
+              0.26216666666664423,
+              0.27131950000000415,
+              0.3416458333333215,
+              0.3015068333333299
+            ],
+            "mean": 0.2948499999999967,
+            "median": 0.29761116666668386,
+            "min": 0.26216666666664423,
+            "max": 0.3416458333333215,
+            "stddev": 0.031079222145904768,
+            "q1": 0.27131950000000415,
+            "q3": 0.3015068333333299,
+            "batchSize": 6
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 22955,
+            "successfulRelaxations": 2360,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 2361,
+            "heapPop": 2361,
+            "maxQueueSize": 2100,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 154261684.8494059,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 292.0101578974677,
+            "meanDistance": 0.55284773922254,
+            "maxDistance": 1.588065988065988,
+            "edgeSignature": "abbdce94",
+            "edgeOverlapBaseline": 0.8818818818818819
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.3502778333333178,
+              0.3231111666666872,
+              0.31267366666664503,
+              0.3632776666666662,
+              0.326784666666678
+            ],
+            "mean": 0.3352249999999989,
+            "median": 0.326784666666678,
+            "min": 0.31267366666664503,
+            "max": 0.3632776666666662,
+            "stddev": 0.02085717333670051,
+            "q1": 0.3231111666666872,
+            "q3": 0.3502778333333178,
+            "batchSize": 6
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 22955,
+            "keyUpdates": 2544,
+            "heapPush": 2545,
+            "heapPop": 2545,
+            "maxQueueSize": 2219,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 140490067.87343675,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 0.5712018171262255,
+            "maxDistance": 1.6067579548511752,
+            "edgeSignature": "d5d7f5d7",
+            "edgeOverlapBaseline": 0.9819819819819819
+          }
+        }
+      },
+      "validationMs": 2.4789160000000265
+    },
+    {
+      "kind": "start",
+      "graph": {
+        "n": 1000,
+        "m": 22955,
+        "density": 0.04595595595595595,
+        "availableEdges": 22955,
+        "actualFraction": 1,
+        "sourceLocal": 2,
+        "sourceID": 613,
+        "sourceDegree": 910,
+        "signature": "mix32-73f3cb2d",
+        "samplingMs": 4.242707999999993,
+        "adjacencyMs": 0.08387500000003456,
+        "sourceSelectionMs": 0.1124170000000504,
+        "parameters": {
+          "size": 1000,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.2956805000000031,
+              0.2664513333333313,
+              0.26075700000001234,
+              0.3004929999999983,
+              0.298215333333322
+            ],
+            "mean": 0.2843194333333334,
+            "median": 0.2956805000000031,
+            "min": 0.26075700000001234,
+            "max": 0.3004929999999983,
+            "stddev": 0.0190932670955793,
+            "q1": 0.2664513333333313,
+            "q3": 0.298215333333322,
+            "batchSize": 6
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 22955,
+            "successfulRelaxations": 2338,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 2339,
+            "heapPop": 2339,
+            "maxQueueSize": 2081,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 155268947.39422962,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 293.07806684785044,
+            "meanDistance": 0.33881015443981394,
+            "maxDistance": 1.3942890540202053,
+            "edgeSignature": "a1704974",
+            "edgeOverlapBaseline": 1
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.34906660000001466,
+              0.3329083999999966,
+              0.31179160000001505,
+              0.28348339999997735,
+              0.27534999999998033
+            ],
+            "mean": 0.3105199999999968,
+            "median": 0.31179160000001505,
+            "min": 0.27534999999998033,
+            "max": 0.34906660000001466,
+            "stddev": 0.03145077277366816,
+            "q1": 0.28348339999997735,
+            "q3": 0.3329083999999966,
+            "batchSize": 5
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 22955,
+            "keyUpdates": 2504,
+            "heapPush": 2505,
+            "heapPop": 2505,
+            "maxQueueSize": 2185,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 147245788.5331028,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 0.35823647257109154,
+            "maxDistance": 1.4103810080431938,
+            "edgeSignature": "69df2f73",
+            "edgeOverlapBaseline": 1
+          }
+        }
+      },
+      "validationMs": 2.454708999999866
+    },
+    {
+      "kind": "start",
+      "graph": {
+        "n": 1000,
+        "m": 22955,
+        "density": 0.04595595595595595,
+        "availableEdges": 22955,
+        "actualFraction": 1,
+        "sourceLocal": 924,
+        "sourceID": 3977,
+        "sourceDegree": 12,
+        "signature": "mix32-73f3cb2d",
+        "samplingMs": 3.791584000000057,
+        "adjacencyMs": 0.08391699999992852,
+        "sourceSelectionMs": 0.12295800000015333,
+        "parameters": {
+          "size": 1000,
+          "fraction": 1,
+          "sourceMode": "random",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.315558400000009,
+              0.26130840000000716,
+              0.26109160000000886,
+              0.34474159999999754,
+              0.26870840000001406
+            ],
+            "mean": 0.2902816800000073,
+            "median": 0.26870840000001406,
+            "min": 0.26109160000000886,
+            "max": 0.34474159999999754,
+            "stddev": 0.0379529761503846,
+            "q1": 0.26130840000000716,
+            "q3": 0.315558400000009,
+            "batchSize": 5
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 22955,
+            "successfulRelaxations": 2310,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 2311,
+            "heapPop": 2311,
+            "maxQueueSize": 2052,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 170854353.6413361,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 292.1030557977063,
+            "meanDistance": 0.5965938764154444,
+            "maxDistance": 1.6383116883116884,
+            "edgeSignature": "5c608ec6",
+            "edgeOverlapBaseline": 0.8218218218218218
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.3534917999999834,
+              0.3263166000000183,
+              0.31465839999996204,
+              0.2887167999999747,
+              0.3480083999999806
+            ],
+            "mean": 0.3262383999999838,
+            "median": 0.3263166000000183,
+            "min": 0.2887167999999747,
+            "max": 0.3534917999999834,
+            "stddev": 0.026261443664434343,
+            "q1": 0.31465839999996204,
+            "q3": 0.3480083999999806,
+            "batchSize": 5
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 22955,
+            "keyUpdates": 2522,
+            "heapPush": 2523,
+            "heapPop": 2523,
+            "maxQueueSize": 2198,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 140691586.02411717,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 0.6175640131907484,
+            "maxDistance": 1.6550298726352881,
+            "edgeSignature": "350e28f3",
+            "edgeOverlapBaseline": 0.965965965965966
+          }
+        }
+      },
+      "validationMs": 2.4653749999999945
+    },
+    {
+      "kind": "weight",
+      "graph": {
+        "n": 1000,
+        "m": 22955,
+        "density": 0.04595595595595595,
+        "availableEdges": 22955,
+        "actualFraction": 1,
+        "sourceLocal": 2,
+        "sourceID": 613,
+        "sourceDegree": 910,
+        "signature": "mix32-73f3cb2d",
+        "samplingMs": 3.5475000000001273,
+        "adjacencyMs": 0.08229099999994105,
+        "sourceSelectionMs": 0.10950000000002547,
+        "parameters": {
+          "size": 1000,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "frequency",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.3101596666666637,
+              1.342867999999991,
+              0.6625625000000355,
+              0.6396874999999985,
+              0.7880139999999756
+            ],
+            "mean": 0.748658333333333,
+            "median": 0.6625625000000355,
+            "min": 0.3101596666666637,
+            "max": 1.342867999999991,
+            "stddev": 0.3762320468015849,
+            "q1": 0.6396874999999985,
+            "q3": 0.7880139999999756,
+            "batchSize": 6
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 22955,
+            "successfulRelaxations": 2338,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 2339,
+            "heapPop": 2339,
+            "maxQueueSize": 2081,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 69291576.26638626,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 293.07806684785044,
+            "meanDistance": 0.33881015443981394,
+            "maxDistance": 1.3942890540202053,
+            "edgeSignature": "a1704974",
+            "edgeOverlapBaseline": 1
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.38187499999999847,
+              0.374541666666687,
+              0.6630140000000134,
+              0.7906736666666726,
+              0.6477846666666665
+            ],
+            "mean": 0.5715778000000076,
+            "median": 0.6477846666666665,
+            "min": 0.374541666666687,
+            "max": 0.7906736666666726,
+            "stddev": 0.1850550284069563,
+            "q1": 0.38187499999999847,
+            "q3": 0.6630140000000134,
+            "batchSize": 6
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 22955,
+            "keyUpdates": 2504,
+            "heapPush": 2505,
+            "heapPop": 2505,
+            "maxQueueSize": 2185,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 70872316.62373404,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 0.35823647257109154,
+            "maxDistance": 1.4103810080431938,
+            "edgeSignature": "69df2f73",
+            "edgeOverlapBaseline": 1
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              2.7917079999999714,
+              2.877666999999974,
+              7.7020420000001195,
+              5.804375000000164,
+              5.8432920000000195
+            ],
+            "mean": 5.00381680000005,
+            "median": 5.804375000000164,
+            "min": 2.7917079999999714,
+            "max": 7.7020420000001195,
+            "stddev": 2.123674268102101,
+            "q1": 2.877666999999974,
+            "q3": 5.8432920000000195,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 12630,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 268486,
+            "finds": 25260,
+            "unions": 999,
+            "rejected": 11631,
+            "accepted": 999
+          },
+          "estimatedBytes": 100816,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 2175944.8691718993,
+          "sorting": {
+            "samples": [
+              2.311374999999998,
+              2.323959000000059,
+              6.403166000000056,
+              4.618749999999864,
+              5.255625000000009
+            ],
+            "mean": 4.182574999999997,
+            "median": 4.618749999999864,
+            "min": 2.311374999999998,
+            "max": 6.403166000000056,
+            "stddev": 1.8185538346349508,
+            "q1": 2.323959000000059,
+            "q3": 5.255625000000009
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 287.09775500584936,
+            "meanDistance": 0.3597930679966466,
+            "maxDistance": 1.4103810080431938,
+            "edgeSignature": "b75fddf7",
+            "edgeOverlapBaseline": 1
+          }
+        }
+      },
+      "validationMs": 13.448750000000018
+    },
+    {
+      "kind": "weight",
+      "graph": {
+        "n": 1000,
+        "m": 22955,
+        "density": 0.04595595595595595,
+        "availableEdges": 22955,
+        "actualFraction": 1,
+        "sourceLocal": 2,
+        "sourceID": 613,
+        "sourceDegree": 910,
+        "signature": "mix32-89abd3c6",
+        "samplingMs": 7.893374999999878,
+        "adjacencyMs": 0.1514169999998103,
+        "sourceSelectionMs": 0.2639169999999922,
+        "parameters": {
+          "size": 1000,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "log",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.3942500000000564,
+              0.3445830000000569,
+              0.32995900000014444,
+              0.34145799999987503,
+              0.34112499999991996
+            ],
+            "mean": 0.35027500000001055,
+            "median": 0.34145799999987503,
+            "min": 0.32995900000014444,
+            "max": 0.3942500000000564,
+            "stddev": 0.025201197064832606,
+            "q1": 0.34112499999991996,
+            "q3": 0.3445830000000569,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 22955,
+            "successfulRelaxations": 1777,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 1778,
+            "heapPop": 1778,
+            "maxQueueSize": 1603,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 41572,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 134452846.3237552,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 717.5295295070113,
+            "meanDistance": 0.915774870372601,
+            "maxDistance": 2.524716321555686,
+            "edgeSignature": "b3fd7e19",
+            "edgeOverlapBaseline": 0.6316316316316316
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.7014169999999922,
+              0.4414999999999054,
+              0.394249999999829,
+              0.36712499999998727,
+              0.4722500000000309
+            ],
+            "mean": 0.47530839999994895,
+            "median": 0.4414999999999054,
+            "min": 0.36712499999998727,
+            "max": 0.7014169999999922,
+            "stddev": 0.13280773034845633,
+            "q1": 0.394249999999829,
+            "q3": 0.4722500000000309,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 22955,
+            "keyUpdates": 2504,
+            "heapPush": 2505,
+            "heapPop": 2505,
+            "maxQueueSize": 2185,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 66148,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 103986409.9660472,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 635.3766211577428,
+            "meanDistance": 1.522752814049044,
+            "maxDistance": 3.455698390730586,
+            "edgeSignature": "69df2f73",
+            "edgeOverlapBaseline": 1
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              2.930541999999832,
+              2.8023749999999836,
+              2.7590410000000247,
+              3.076332999999977,
+              2.924874999999929
+            ],
+            "mean": 2.8986331999999493,
+            "median": 2.924874999999929,
+            "min": 2.7590410000000247,
+            "max": 3.076332999999977,
+            "stddev": 0.12453478015475596,
+            "q1": 2.8023749999999836,
+            "q3": 2.930541999999832,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 12630,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 268486,
+            "finds": 25260,
+            "unions": 999,
+            "rejected": 11631,
+            "accepted": 999
+          },
+          "estimatedBytes": 100816,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 4318133.253557948,
+          "sorting": {
+            "samples": [
+              2.438957999999957,
+              2.3414999999999964,
+              2.27800000000002,
+              2.609083999999939,
+              2.3409169999999904
+            ],
+            "mean": 2.4016917999999805,
+            "median": 2.3414999999999964,
+            "min": 2.27800000000002,
+            "max": 2.609083999999939,
+            "stddev": 0.12943780820607256,
+            "q1": 2.3409169999999904,
+            "q3": 2.438957999999957
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 635.3766211577429,
+            "meanDistance": 1.5137071393432928,
+            "maxDistance": 3.5399454850116783,
+            "edgeSignature": "b75fddf7",
+            "edgeOverlapBaseline": 1
+          }
+        }
+      },
+      "validationMs": 6.517291000000114
+    },
+    {
+      "kind": "weight",
+      "graph": {
+        "n": 1000,
+        "m": 22955,
+        "density": 0.04595595595595595,
+        "availableEdges": 22955,
+        "actualFraction": 1,
+        "sourceLocal": 2,
+        "sourceID": 613,
+        "sourceDegree": 910,
+        "signature": "mix32-30e7254f",
+        "samplingMs": 4.032207999999855,
+        "adjacencyMs": 0.08762500000011642,
+        "sourceSelectionMs": 0.11841600000002472,
+        "parameters": {
+          "size": 1000,
+          "fraction": 1,
+          "sourceMode": "high",
+          "sourceID": 0,
+          "model": "unit",
+          "repeats": 5,
+          "seed": 42,
+          "algorithm": "all",
+          "suite": "all"
+        }
+      },
+      "algorithms": {
+        "dijkstra": {
+          "timing": {
+            "samples": [
+              0.20361250000000836,
+              0.22581250000000636,
+              0.18315410000000157,
+              0.18716249999999945,
+              0.17690000000000056
+            ],
+            "mean": 0.19532832000000325,
+            "median": 0.18716249999999945,
+            "min": 0.17690000000000056,
+            "max": 0.22581250000000636,
+            "stddev": 0.019700305171801755,
+            "q1": 0.18315410000000157,
+            "q3": 0.20361250000000836,
+            "batchSize": 10
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 22955,
+            "successfulRelaxations": 999,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 1000,
+            "heapPop": 1000,
+            "maxQueueSize": 996,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 29284,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 245294864.08869368,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 999,
+            "meanDistance": 1.0890890890890892,
+            "maxDistance": 2,
+            "edgeSignature": "fcaa5c69",
+            "edgeOverlapBaseline": 0.29429429429429427
+          }
+        },
+        "prim": {
+          "timing": {
+            "samples": [
+              0.2228207999999995,
+              0.18685829999999443,
+              0.19320419999999103,
+              0.18182079999999132,
+              0.19014999999999418
+            ],
+            "mean": 0.1949708199999941,
+            "median": 0.19014999999999418,
+            "min": 0.18182079999999132,
+            "max": 0.2228207999999995,
+            "stddev": 0.016130085589112504,
+            "q1": 0.18685829999999443,
+            "q3": 0.19320419999999103,
+            "batchSize": 10
+          },
+          "ops": {
+            "edgeChecks": 45910,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 22955,
+            "keyUpdates": 999,
+            "heapPush": 1000,
+            "heapPop": 1000,
+            "maxQueueSize": 996,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0,
+            "rejected": 0,
+            "accepted": 0
+          },
+          "estimatedBytes": 29284,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 241440967.6571202,
+          "sorting": null,
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 999,
+            "meanDistance": 1.0890890890890892,
+            "maxDistance": 2,
+            "edgeSignature": "fcaa5c69",
+            "edgeOverlapBaseline": 0.24824824824824826
+          }
+        },
+        "kruskal": {
+          "timing": {
+            "samples": [
+              2.0551249999998618,
+              1.9640420000000631,
+              2.0284169999999904,
+              1.9632910000000265,
+              2.0078750000000127
+            ],
+            "mean": 2.003749999999991,
+            "median": 2.0078750000000127,
+            "min": 1.9632910000000265,
+            "max": 2.0551249999998618,
+            "stddev": 0.0402446365494157,
+            "q1": 1.9640420000000631,
+            "q3": 2.0284169999999904,
+            "batchSize": 1
+          },
+          "ops": {
+            "edgeChecks": 1296,
+            "verticesProcessed": 1000,
+            "relaxAttempts": 0,
+            "successfulRelaxations": 0,
+            "keyComparisons": 0,
+            "keyUpdates": 0,
+            "heapPush": 0,
+            "heapPop": 0,
+            "maxQueueSize": 0,
+            "sortComparisons": 219982,
+            "finds": 2592,
+            "unions": 999,
+            "rejected": 297,
+            "accepted": 999
+          },
+          "estimatedBytes": 100816,
+          "memoryMethod": "estimated-numeric-capacity-excludes-runtime-overhead",
+          "throughput": 645458.5071281787,
+          "sorting": {
+            "samples": [
+              1.647707999999966,
+              1.5484999999998763,
+              1.6052500000000691,
+              1.5643330000000333,
+              1.606166999999914
+            ],
+            "mean": 1.5943915999999718,
+            "median": 1.6052500000000691,
+            "min": 1.5484999999998763,
+            "max": 1.647707999999966,
+            "stddev": 0.03907928411961125,
+            "q1": 1.5643330000000333,
+            "q3": 1.606166999999914
+          },
+          "validation": {
+            "passed": true,
+            "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+          },
+          "result": {
+            "vertices": 1000,
+            "edges": 999,
+            "weight": 999,
+            "meanDistance": 1.2062062062062062,
+            "maxDistance": 3,
+            "edgeSignature": "1cb6b2cb",
+            "edgeOverlapBaseline": 0.2552552552552553
+          }
+        }
+      },
+      "validationMs": 4.400041999999985
+    }
+  ],
+  "treeComparison": {
+    "graph": {
+      "n": 18,
+      "m": 77,
+      "density": 0.5032679738562091,
+      "availableEdges": 77,
+      "actualFraction": 1,
+      "sourceLocal": 1,
+      "sourceID": 19516,
+      "sourceDegree": 16,
+      "signature": "mix32-e4e0a871",
+      "samplingMs": 0.21054199999980483,
+      "adjacencyMs": 0.001334000000042579,
+      "sourceSelectionMs": 0.0042089999999461725,
+      "parameters": {
+        "size": 18,
+        "fraction": 1,
+        "sourceMode": "high",
+        "sourceID": 0,
+        "model": "frequency",
+        "repeats": 5,
+        "seed": 42,
+        "algorithm": "all",
+        "suite": "all"
+      }
+    },
+    "ids": [
+      15857,
+      19516,
+      613,
+      1465,
+      402,
+      1106,
+      1358,
+      1409,
+      1847,
+      1898,
+      2622,
+      5091,
+      6494,
+      6666,
+      7206,
+      7519,
+      10446,
+      15837
+    ],
+    "edges": [
+      [
+        4,
+        5,
+        1,
+        1
+      ],
+      [
+        4,
+        7,
+        1,
+        1
+      ],
+      [
+        3,
+        4,
+        0.3333333333333333,
+        3
+      ],
+      [
+        4,
+        8,
+        1,
+        1
+      ],
+      [
+        4,
+        9,
+        1,
+        1
+      ],
+      [
+        4,
+        13,
+        0.5,
+        2
+      ],
+      [
+        4,
+        15,
+        1,
+        1
+      ],
+      [
+        1,
+        4,
+        1,
+        1
+      ],
+      [
+        2,
+        5,
+        0.1111111111111111,
+        9
+      ],
+      [
+        2,
+        6,
+        0.3333333333333333,
+        3
+      ],
+      [
+        2,
+        7,
+        0.2,
+        5
+      ],
+      [
+        2,
+        3,
+        0.125,
+        8
+      ],
+      [
+        2,
+        8,
+        0.0625,
+        16
+      ],
+      [
+        2,
+        10,
+        0.05555555555555555,
+        18
+      ],
+      [
+        2,
+        13,
+        0.2,
+        5
+      ],
+      [
+        2,
+        14,
+        0.5,
+        2
+      ],
+      [
+        2,
+        15,
+        0.5,
+        2
+      ],
+      [
+        2,
+        16,
+        0.5,
+        2
+      ],
+      [
+        2,
+        17,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        5,
+        6,
+        0.3333333333333333,
+        3
+      ],
+      [
+        5,
+        7,
+        0.1,
+        10
+      ],
+      [
+        3,
+        5,
+        0.2,
+        5
+      ],
+      [
+        5,
+        8,
+        1,
+        1
+      ],
+      [
+        5,
+        13,
+        0.25,
+        4
+      ],
+      [
+        5,
+        14,
+        1,
+        1
+      ],
+      [
+        5,
+        16,
+        1,
+        1
+      ],
+      [
+        1,
+        5,
+        1,
+        1
+      ],
+      [
+        6,
+        7,
+        0.05263157894736842,
+        19
+      ],
+      [
+        3,
+        6,
+        0.058823529411764705,
+        17
+      ],
+      [
+        6,
+        8,
+        0.125,
+        8
+      ],
+      [
+        6,
+        9,
+        0.5,
+        2
+      ],
+      [
+        6,
+        11,
+        0.5,
+        2
+      ],
+      [
+        6,
+        13,
+        1,
+        1
+      ],
+      [
+        6,
+        16,
+        0.25,
+        4
+      ],
+      [
+        1,
+        6,
+        1,
+        1
+      ],
+      [
+        3,
+        7,
+        0.027777777777777776,
+        36
+      ],
+      [
+        7,
+        8,
+        0.04,
+        25
+      ],
+      [
+        7,
+        10,
+        1,
+        1
+      ],
+      [
+        7,
+        12,
+        1,
+        1
+      ],
+      [
+        7,
+        13,
+        0.047619047619047616,
+        21
+      ],
+      [
+        7,
+        14,
+        0.16666666666666666,
+        6
+      ],
+      [
+        7,
+        16,
+        0.14285714285714285,
+        7
+      ],
+      [
+        7,
+        17,
+        0.5,
+        2
+      ],
+      [
+        1,
+        7,
+        0.5,
+        2
+      ],
+      [
+        3,
+        8,
+        0.1111111111111111,
+        9
+      ],
+      [
+        3,
+        9,
+        0.5,
+        2
+      ],
+      [
+        3,
+        10,
+        1,
+        1
+      ],
+      [
+        3,
+        13,
+        0.05,
+        20
+      ],
+      [
+        0,
+        3,
+        1,
+        1
+      ],
+      [
+        8,
+        9,
+        0.3333333333333333,
+        3
+      ],
+      [
+        8,
+        10,
+        1,
+        1
+      ],
+      [
+        8,
+        13,
+        0.3333333333333333,
+        3
+      ],
+      [
+        8,
+        15,
+        0.5,
+        2
+      ],
+      [
+        1,
+        8,
+        0.5,
+        2
+      ],
+      [
+        9,
+        12,
+        0.5,
+        2
+      ],
+      [
+        9,
+        16,
+        0.09090909090909091,
+        11
+      ],
+      [
+        1,
+        9,
+        1,
+        1
+      ],
+      [
+        10,
+        13,
+        0.3333333333333333,
+        3
+      ],
+      [
+        10,
+        15,
+        1,
+        1
+      ],
+      [
+        10,
+        16,
+        0.14285714285714285,
+        7
+      ],
+      [
+        1,
+        10,
+        1,
+        1
+      ],
+      [
+        11,
+        14,
+        1,
+        1
+      ],
+      [
+        11,
+        17,
+        1,
+        1
+      ],
+      [
+        1,
+        11,
+        1,
+        1
+      ],
+      [
+        12,
+        16,
+        0.5,
+        2
+      ],
+      [
+        1,
+        12,
+        0.5,
+        2
+      ],
+      [
+        1,
+        13,
+        1,
+        1
+      ],
+      [
+        14,
+        16,
+        0.25,
+        4
+      ],
+      [
+        14,
+        17,
+        1,
+        1
+      ],
+      [
+        1,
+        14,
+        1,
+        1
+      ],
+      [
+        1,
+        15,
+        1,
+        1
+      ],
+      [
+        16,
+        17,
+        1,
+        1
+      ],
+      [
+        1,
+        16,
+        1,
+        1
+      ],
+      [
+        1,
+        17,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ]
+    ],
+    "trees": {
+      "dijkstra": {
+        "edges": [
+          45,
+          55,
+          67,
+          37,
+          41,
+          29,
+          12,
+          22,
+          13,
+          43,
+          42,
+          57,
+          2,
+          76,
+          65,
+          72,
+          75
+        ],
+        "weight": 6.579850193665983,
+        "meanDistance": 0.6948814773118178,
+        "maxDistance": 1,
+        "meanStretch": 1,
+        "maxStretch": 1,
+        "distances": [
+          1,
+          0,
+          0.5625,
+          0.5277777777777778,
+          0.8611111111111112,
+          0.6,
+          0.5526315789473684,
+          0.5,
+          0.5,
+          0.7337662337662337,
+          0.6180555555555556,
+          1,
+          0.5,
+          0.5476190476190477,
+          0.6666666666666666,
+          1,
+          0.6428571428571428,
+          1
+        ],
+        "validation": {
+          "passed": true,
+          "message": "Passed · пути восстановлены, условия оптимальности выполнены (ε = 10⁻⁹)."
+        }
+      },
+      "prim": {
+        "edges": [
+          45,
+          37,
+          38,
+          41,
+          29,
+          12,
+          13,
+          22,
+          43,
+          57,
+          42,
+          2,
+          33,
+          67,
+          54,
+          44,
+          76
+        ],
+        "weight": 4.619850193665983,
+        "meanDistance": 0.7073892172498982,
+        "maxDistance": 1.0526315789473684,
+        "meanStretch": 1.0181448112460045,
+        "maxStretch": 1.08,
+        "distances": [
+          1,
+          0,
+          0.6025,
+          0.5277777777777778,
+          0.8611111111111112,
+          0.6,
+          0.5526315789473684,
+          0.5,
+          0.54,
+          0.7337662337662337,
+          0.6580555555555556,
+          1.0526315789473684,
+          0.5,
+          0.5476190476190477,
+          0.6666666666666666,
+          1.04,
+          0.6428571428571428,
+          1
+        ],
+        "validation": {
+          "passed": true,
+          "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+        }
+      },
+      "kruskal": {
+        "edges": [
+          37,
+          38,
+          41,
+          29,
+          13,
+          12,
+          57,
+          22,
+          43,
+          42,
+          2,
+          45,
+          67,
+          16,
+          33,
+          44,
+          76
+        ],
+        "weight": 4.619850193665983,
+        "meanDistance": 0.7110656878381336,
+        "maxDistance": 1.1025,
+        "meanStretch": 1.0218212818342398,
+        "maxStretch": 1.1025,
+        "distances": [
+          1,
+          0,
+          0.6025,
+          0.5277777777777778,
+          0.8611111111111112,
+          0.6,
+          0.5526315789473684,
+          0.5,
+          0.54,
+          0.7337662337662337,
+          0.6580555555555556,
+          1.0526315789473684,
+          0.5,
+          0.5476190476190477,
+          0.6666666666666666,
+          1.1025,
+          0.6428571428571428,
+          1
+        ],
+        "validation": {
+          "passed": true,
+          "message": "Passed · V − 1, связность, отсутствие циклов и независимый сертификат минимальности (ε = 10⁻⁹)."
+        }
+      }
+    },
+    "overlap": {
+      "dijkstra:dijkstra": 1,
+      "dijkstra:prim": 0.7647058823529411,
+      "dijkstra:kruskal": 0.7647058823529411,
+      "prim:dijkstra": 0.7647058823529411,
+      "prim:prim": 1,
+      "prim:kruskal": 0.9411764705882353,
+      "kruskal:dijkstra": 0.7647058823529411,
+      "kruskal:prim": 0.9411764705882353,
+      "kruskal:kruskal": 1
+    }
+  },
+  "method": {
+    "warmups": 1,
+    "repeats": 5,
+    "primary": "median",
+    "adaptiveBatch": "1..64 complete algorithm calls per sample; normalized per call; batchSize recorded",
+    "stddev": "sample (n-1); null when repeats=1",
+    "counters": "separate untimed run",
+    "memory": "estimated numeric buffer capacities; not RSS or measured peak",
+    "tolerance": 1e-9
+  },
+  "kind": "reference",
+  "environment": {
+    "runtime": "Node.js v24.21.0",
+    "v8": "13.6.233.17-node.53",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M5"
+  },
+  "dataset": {
+    "schemaVersion": 1,
+    "dataset": "sx-mathoverflow",
+    "title": "Stanford SNAP · MathOverflow",
+    "source": "https://snap.stanford.edu/data/sx-mathoverflow.html",
+    "download": "https://snap.stanford.edu/data/sx-mathoverflow.txt.gz",
+    "citation": "A. Paranjape, A. R. Benson, J. Leskovec. Motifs in Temporal Networks. WSDM, 2017.",
+    "sourceSha256": "cdc635fda76dab06ab02ca242563fa333bb83d096571342ef0326d85ff0c04da",
+    "binarySha256": "0b1291806cd55f696ce73ab34c754194d6a4b941849103bc30d532d55697ab80",
+    "binaryBytes": 2353956,
+    "version": "mathoverflow-static-frequency-v1",
+    "original": {
+      "vertices": 24818,
+      "temporalInteractions": 506550,
+      "uniqueDirectedEdges": 239978,
+      "firstTimestamp": 1254192988,
+      "lastTimestamp": 1457262355,
+      "firstUTC": "2009-09-29T02:56:28+00:00",
+      "lastUTC": "2016-03-06T11:05:55+00:00",
+      "exactSpanDays": 2350.3398958333332,
+      "publishedSpanDays": 2350
+    },
+    "preprocessing": {
+      "removedSelfLoops": 116109,
+      "retainedInteractions": 390441,
+      "uniqueUndirectedEdges": 187986,
+      "mergedInteractions": 202455,
+      "vertices": 24818,
+      "components": 104,
+      "componentSizes": [
+        24668,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "lccVertices": 24668,
+      "lccEdges": 187939,
+      "lccInteractions": 390375,
+      "excludedVertices": 150,
+      "excludedEdges": 47,
+      "interactionConservation": true
+    },
+    "lcc": {
+      "minDegree": 1,
+      "maxDegree": 2172,
+      "meanDegree": 15.23747365007297,
+      "minFrequency": 1,
+      "maxFrequency": 325,
+      "density": 0.0006177270705830855
+    },
+    "examples": [
+      {
+        "source": 1,
+        "destination": 4,
+        "timestamp": 1254192988,
+        "utc": "2009-09-29T02:56:28+00:00"
+      },
+      {
+        "source": 3,
+        "destination": 4,
+        "timestamp": 1254194656,
+        "utc": "2009-09-29T03:24:16+00:00"
+      },
+      {
+        "source": 1,
+        "destination": 2,
+        "timestamp": 1254202612,
+        "utc": "2009-09-29T05:36:52+00:00"
+      },
+      {
+        "source": 25,
+        "destination": 1,
+        "timestamp": 1254232804,
+        "utc": "2009-09-29T14:00:04+00:00"
+      },
+      {
+        "source": 14,
+        "destination": 16,
+        "timestamp": 1254263166,
+        "utc": "2009-09-29T22:26:06+00:00"
+      },
+      {
+        "source": 1,
+        "destination": 16,
+        "timestamp": 1254271943,
+        "utc": "2009-09-30T00:52:23+00:00"
+      }
+    ],
+    "degreeHistogram": [
+      {
+        "label": "1",
+        "lo": 1,
+        "hi": 2,
+        "count": 5888
+      },
+      {
+        "label": "2–3",
+        "lo": 2,
+        "hi": 4,
+        "count": 7641
+      },
+      {
+        "label": "4–7",
+        "lo": 4,
+        "hi": 8,
+        "count": 5170
+      },
+      {
+        "label": "8–15",
+        "lo": 8,
+        "hi": 16,
+        "count": 2628
+      },
+      {
+        "label": "16–31",
+        "lo": 16,
+        "hi": 32,
+        "count": 1430
+      },
+      {
+        "label": "32–63",
+        "lo": 32,
+        "hi": 64,
+        "count": 866
+      },
+      {
+        "label": "64–127",
+        "lo": 64,
+        "hi": 128,
+        "count": 520
+      },
+      {
+        "label": "128–255",
+        "lo": 128,
+        "hi": 256,
+        "count": 277
+      },
+      {
+        "label": "256–511",
+        "lo": 256,
+        "hi": 512,
+        "count": 154
+      },
+      {
+        "label": "512–1023",
+        "lo": 512,
+        "hi": 1024,
+        "count": 75
+      },
+      {
+        "label": "1024–2047",
+        "lo": 1024,
+        "hi": 2048,
+        "count": 18
+      },
+      {
+        "label": "2048–4095",
+        "lo": 2048,
+        "hi": 4096,
+        "count": 1
+      }
+    ],
+    "frequencyHistogram": [
+      {
+        "label": "1",
+        "lo": 1,
+        "hi": 2,
+        "count": 113446
+      },
+      {
+        "label": "2–3",
+        "lo": 2,
+        "hi": 4,
+        "count": 53129
+      },
+      {
+        "label": "4–7",
+        "lo": 4,
+        "hi": 8,
+        "count": 15946
+      },
+      {
+        "label": "8–15",
+        "lo": 8,
+        "hi": 16,
+        "count": 4106
+      },
+      {
+        "label": "16–31",
+        "lo": 16,
+        "hi": 32,
+        "count": 1031
+      },
+      {
+        "label": "32–63",
+        "lo": 32,
+        "hi": 64,
+        "count": 236
+      },
+      {
+        "label": "64–127",
+        "lo": 64,
+        "hi": 128,
+        "count": 39
+      },
+      {
+        "label": "128–255",
+        "lo": 128,
+        "hi": 256,
+        "count": 5
+      },
+      {
+        "label": "256–511",
+        "lo": 256,
+        "hi": 512,
+        "count": 1
+      }
+    ],
+    "downloadSeconds": 0,
+    "preprocessingSeconds": 0.6717352089999622,
+    "totalScriptSeconds": 0.6717565830003878,
+    "generatedAt": "2026-12-01T22:36:06.749046+00:00"
+  }
+}
