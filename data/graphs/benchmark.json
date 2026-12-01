@@ -1,0 +1,4257 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-01T19:55:24.898390+00:00",
+  "environment": {
+    "python": "3.14.7",
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "repeats": 5,
+  "sizes": [
+    250,
+    500,
+    1000,
+    2000,
+    0
+  ],
+  "fractions": [
+    0.25,
+    0.5,
+    1
+  ],
+  "method": "Instrumented implementations; median after one warm-up; rotated order; separate tracemalloc peak; graph loading/preparation/validation excluded.",
+  "experiments": [
+    {
+      "dataset": "grqc",
+      "size": 250,
+      "fraction": 0.25,
+      "n": 250,
+      "m": 467,
+      "density": 0.015004016064257029,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.123875,
+            0.121875,
+            0.121875,
+            0.1255,
+            0.1215
+          ],
+          "ms": 0.121875,
+          "minMs": 0.1215,
+          "maxMs": 0.1255,
+          "peakBytes": 38528,
+          "ops": {
+            "edgeChecks": 934,
+            "heapPush": 316,
+            "heapPop": 316,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 10231,
+            "reached": 250,
+            "maxDistance": 196
+          }
+        },
+        "prim": {
+          "samples": [
+            0.127416,
+            0.127709,
+            0.134625,
+            0.126958,
+            0.129541
+          ],
+          "ms": 0.127709,
+          "minMs": 0.126958,
+          "maxMs": 0.134625,
+          "peakBytes": 38368,
+          "ops": {
+            "edgeChecks": 934,
+            "heapPush": 344,
+            "heapPop": 344,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 9730,
+            "reached": 250,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.293167,
+            0.287041,
+            0.285833,
+            0.288417,
+            0.287834
+          ],
+          "ms": 0.287834,
+          "minMs": 0.285833,
+          "maxMs": 0.293167,
+          "peakBytes": 34464,
+          "ops": {
+            "edgeChecks": 467,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 3523,
+            "finds": 934,
+            "unions": 249
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 9730,
+            "reached": 250,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 500,
+      "fraction": 0.25,
+      "n": 500,
+      "m": 665,
+      "density": 0.00533066132264529,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.236042,
+            0.218708,
+            0.215333,
+            0.224042,
+            0.216042
+          ],
+          "ms": 0.218708,
+          "minMs": 0.215333,
+          "maxMs": 0.236042,
+          "peakBytes": 69920,
+          "ops": {
+            "edgeChecks": 1330,
+            "heapPush": 549,
+            "heapPop": 549,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 24141,
+            "reached": 500,
+            "maxDistance": 237
+          }
+        },
+        "prim": {
+          "samples": [
+            0.241834,
+            0.228375,
+            0.228167,
+            0.231042,
+            0.226917
+          ],
+          "ms": 0.228375,
+          "minMs": 0.226917,
+          "maxMs": 0.241834,
+          "peakBytes": 70208,
+          "ops": {
+            "edgeChecks": 1330,
+            "heapPush": 587,
+            "heapPop": 587,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 23270,
+            "reached": 500,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.474083,
+            0.450875,
+            0.446458,
+            0.449209,
+            0.456792
+          ],
+          "ms": 0.450875,
+          "minMs": 0.446458,
+          "maxMs": 0.474083,
+          "peakBytes": 58512,
+          "ops": {
+            "edgeChecks": 665,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 5368,
+            "finds": 1330,
+            "unions": 499
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 23270,
+            "reached": 500,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 1000,
+      "fraction": 0.25,
+      "n": 1000,
+      "m": 1041,
+      "density": 0.0020840840840840842,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.40725,
+            0.393209,
+            0.398792,
+            0.397125,
+            0.427166
+          ],
+          "ms": 0.398792,
+          "minMs": 0.393209,
+          "maxMs": 0.427166,
+          "peakBytes": 131904,
+          "ops": {
+            "edgeChecks": 2082,
+            "heapPush": 1010,
+            "heapPop": 1010,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 50588,
+            "reached": 1000,
+            "maxDistance": 272
+          }
+        },
+        "prim": {
+          "samples": [
+            0.408917,
+            0.426542,
+            0.41075,
+            0.439042,
+            0.406875
+          ],
+          "ms": 0.41075,
+          "minMs": 0.406875,
+          "maxMs": 0.439042,
+          "peakBytes": 122208,
+          "ops": {
+            "edgeChecks": 2082,
+            "heapPush": 1026,
+            "heapPop": 1026,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 50232,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.819584,
+            0.782875,
+            0.764,
+            0.766416,
+            0.894792
+          ],
+          "ms": 0.782875,
+          "minMs": 0.764,
+          "maxMs": 0.894792,
+          "peakBytes": 110080,
+          "ops": {
+            "edgeChecks": 1041,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 9108,
+            "finds": 2082,
+            "unions": 999
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 50232,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 2000,
+      "fraction": 0.25,
+      "n": 2000,
+      "m": 1999,
+      "density": 0.001,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.814125,
+            0.804875,
+            0.833958,
+            0.822792,
+            0.799708
+          ],
+          "ms": 0.814125,
+          "minMs": 0.799708,
+          "maxMs": 0.833958,
+          "peakBytes": 254848,
+          "ops": {
+            "edgeChecks": 3998,
+            "heapPush": 2000,
+            "heapPop": 2000,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 100450,
+            "reached": 2000,
+            "maxDistance": 346
+          }
+        },
+        "prim": {
+          "samples": [
+            0.895834,
+            0.832083,
+            0.821333,
+            0.815,
+            0.822625
+          ],
+          "ms": 0.822625,
+          "minMs": 0.815,
+          "maxMs": 0.895834,
+          "peakBytes": 230656,
+          "ops": {
+            "edgeChecks": 3998,
+            "heapPush": 2000,
+            "heapPop": 2000,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 100450,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            1.64225,
+            1.579083,
+            1.547375,
+            1.557667,
+            1.57175
+          ],
+          "ms": 1.57175,
+          "minMs": 1.547375,
+          "maxMs": 1.64225,
+          "peakBytes": 213288,
+          "ops": {
+            "edgeChecks": 1999,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 18795,
+            "finds": 3998,
+            "unions": 1999
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 100450,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 0,
+      "fraction": 0.25,
+      "n": 4158,
+      "m": 4157,
+      "density": 0.000481000481000481,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            1.832833,
+            1.826208,
+            1.859167,
+            1.780166,
+            1.861416
+          ],
+          "ms": 1.832833,
+          "minMs": 1.780166,
+          "maxMs": 1.861416,
+          "peakBytes": 541536,
+          "ops": {
+            "edgeChecks": 8314,
+            "heapPush": 4158,
+            "heapPop": 4158,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4157,
+            "weight": 212132,
+            "reached": 4158,
+            "maxDistance": 605
+          }
+        },
+        "prim": {
+          "samples": [
+            1.826709,
+            1.813125,
+            1.844792,
+            1.8015,
+            1.790292
+          ],
+          "ms": 1.813125,
+          "minMs": 1.790292,
+          "maxMs": 1.844792,
+          "peakBytes": 470688,
+          "ops": {
+            "edgeChecks": 8314,
+            "heapPush": 4158,
+            "heapPop": 4158,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4157,
+            "weight": 212132,
+            "reached": 4158,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            3.514125,
+            3.597541,
+            3.517542,
+            3.5745,
+            3.533917
+          ],
+          "ms": 3.533917,
+          "minMs": 3.514125,
+          "maxMs": 3.597541,
+          "peakBytes": 446568,
+          "ops": {
+            "edgeChecks": 4157,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 41532,
+            "finds": 8314,
+            "unions": 4157
+          },
+          "valid": true,
+          "result": {
+            "edges": 4157,
+            "weight": 212132,
+            "reached": 4158,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 250,
+      "fraction": 0.5,
+      "n": 250,
+      "m": 934,
+      "density": 0.030008032128514057,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.175375,
+            0.211209,
+            0.170166,
+            0.1715,
+            0.173333
+          ],
+          "ms": 0.173333,
+          "minMs": 0.170166,
+          "maxMs": 0.211209,
+          "peakBytes": 41952,
+          "ops": {
+            "edgeChecks": 1868,
+            "heapPush": 377,
+            "heapPop": 377,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 8368,
+            "reached": 250,
+            "maxDistance": 196
+          }
+        },
+        "prim": {
+          "samples": [
+            0.187958,
+            0.186625,
+            0.187542,
+            0.186792,
+            0.184625
+          ],
+          "ms": 0.186792,
+          "minMs": 0.184625,
+          "maxMs": 0.187958,
+          "peakBytes": 44896,
+          "ops": {
+            "edgeChecks": 1868,
+            "heapPush": 448,
+            "heapPop": 448,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 7701,
+            "reached": 250,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.608,
+            0.618417,
+            0.639875,
+            0.595375,
+            0.604917
+          ],
+          "ms": 0.608,
+          "minMs": 0.595375,
+          "maxMs": 0.639875,
+          "peakBytes": 68040,
+          "ops": {
+            "edgeChecks": 931,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 7984,
+            "finds": 1862,
+            "unions": 249
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 7701,
+            "reached": 250,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 500,
+      "fraction": 0.5,
+      "n": 500,
+      "m": 1329,
+      "density": 0.010653306613226454,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.296917,
+            0.293916,
+            0.300417,
+            0.317875,
+            0.302833
+          ],
+          "ms": 0.300417,
+          "minMs": 0.293916,
+          "maxMs": 0.317875,
+          "peakBytes": 75424,
+          "ops": {
+            "edgeChecks": 2658,
+            "heapPush": 662,
+            "heapPop": 662,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 20033,
+            "reached": 500,
+            "maxDistance": 230
+          }
+        },
+        "prim": {
+          "samples": [
+            0.333167,
+            0.32875,
+            0.357,
+            0.339292,
+            0.339041
+          ],
+          "ms": 0.339041,
+          "minMs": 0.32875,
+          "maxMs": 0.357,
+          "peakBytes": 77952,
+          "ops": {
+            "edgeChecks": 2658,
+            "heapPush": 782,
+            "heapPop": 782,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 18247,
+            "reached": 500,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.913667,
+            0.937208,
+            0.951042,
+            0.982833,
+            0.94925
+          ],
+          "ms": 0.94925,
+          "minMs": 0.913667,
+          "maxMs": 0.982833,
+          "peakBytes": 96416,
+          "ops": {
+            "edgeChecks": 1327,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 12015,
+            "finds": 2654,
+            "unions": 499
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 18247,
+            "reached": 500,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 1000,
+      "fraction": 0.5,
+      "n": 1000,
+      "m": 2083,
+      "density": 0.0041701701701701704,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.550291,
+            0.560542,
+            0.591875,
+            0.558708,
+            0.553333
+          ],
+          "ms": 0.558708,
+          "minMs": 0.550291,
+          "maxMs": 0.591875,
+          "peakBytes": 138368,
+          "ops": {
+            "edgeChecks": 4166,
+            "heapPush": 1242,
+            "heapPop": 1242,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 41785,
+            "reached": 1000,
+            "maxDistance": 272
+          }
+        },
+        "prim": {
+          "samples": [
+            0.620125,
+            0.620416,
+            0.630667,
+            0.629333,
+            0.633875
+          ],
+          "ms": 0.629333,
+          "minMs": 0.620125,
+          "maxMs": 0.633875,
+          "peakBytes": 140640,
+          "ops": {
+            "edgeChecks": 4166,
+            "heapPush": 1409,
+            "heapPop": 1409,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 38471,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            1.586459,
+            1.622583,
+            1.635708,
+            1.618625,
+            1.621792
+          ],
+          "ms": 1.621792,
+          "minMs": 1.586459,
+          "maxMs": 1.635708,
+          "peakBytes": 150528,
+          "ops": {
+            "edgeChecks": 2081,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 19772,
+            "finds": 4162,
+            "unions": 999
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 38471,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 2000,
+      "fraction": 0.5,
+      "n": 2000,
+      "m": 3428,
+      "density": 0.0017148574287143572,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            1.039375,
+            1.08225,
+            1.059333,
+            1.072,
+            1.060334
+          ],
+          "ms": 1.060334,
+          "minMs": 1.039375,
+          "maxMs": 1.08225,
+          "peakBytes": 264576,
+          "ops": {
+            "edgeChecks": 6856,
+            "heapPush": 2348,
+            "heapPop": 2348,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 86355,
+            "reached": 2000,
+            "maxDistance": 309
+          }
+        },
+        "prim": {
+          "samples": [
+            1.263292,
+            1.206792,
+            1.215583,
+            1.212541,
+            1.203541
+          ],
+          "ms": 1.212541,
+          "minMs": 1.203541,
+          "maxMs": 1.263292,
+          "peakBytes": 275008,
+          "ops": {
+            "edgeChecks": 6856,
+            "heapPush": 2647,
+            "heapPop": 2647,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 79940,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            2.808709,
+            2.795208,
+            2.860209,
+            2.881709,
+            2.729916
+          ],
+          "ms": 2.808709,
+          "minMs": 2.729916,
+          "maxMs": 2.881709,
+          "peakBytes": 247448,
+          "ops": {
+            "edgeChecks": 3427,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 33707,
+            "finds": 6854,
+            "unions": 1999
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 79940,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 0,
+      "fraction": 0.5,
+      "n": 4158,
+      "m": 6711,
+      "density": 0.0007765201414467712,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            2.310416,
+            2.298625,
+            2.289583,
+            2.258792,
+            2.280292
+          ],
+          "ms": 2.289583,
+          "minMs": 2.258792,
+          "maxMs": 2.310416,
+          "peakBytes": 544128,
+          "ops": {
+            "edgeChecks": 13422,
+            "heapPush": 4847,
+            "heapPop": 4847,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4157,
+            "weight": 184496,
+            "reached": 4158,
+            "maxDistance": 478
+          }
+        },
+        "prim": {
+          "samples": [
+            2.632583,
+            2.608042,
+            2.66175,
+            2.596875,
+            2.607083
+          ],
+          "ms": 2.608042,
+          "minMs": 2.596875,
+          "maxMs": 2.66175,
+          "peakBytes": 555424,
+          "ops": {
+            "edgeChecks": 13422,
+            "heapPush": 5393,
+            "heapPop": 5393,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4157,
+            "weight": 172693,
+            "reached": 4158,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            5.657,
+            5.6695,
+            5.693208,
+            5.625292,
+            5.664625
+          ],
+          "ms": 5.664625,
+          "minMs": 5.625292,
+          "maxMs": 5.693208,
+          "peakBytes": 483472,
+          "ops": {
+            "edgeChecks": 6711,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 68239,
+            "finds": 13422,
+            "unions": 4157
+          },
+          "valid": true,
+          "result": {
+            "edges": 4157,
+            "weight": 172693,
+            "reached": 4158,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 250,
+      "fraction": 1,
+      "n": 250,
+      "m": 1868,
+      "density": 0.060016064257028115,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.278291,
+            0.26625,
+            0.2735,
+            0.270792,
+            0.274667
+          ],
+          "ms": 0.2735,
+          "minMs": 0.26625,
+          "maxMs": 0.278291,
+          "peakBytes": 48992,
+          "ops": {
+            "edgeChecks": 3736,
+            "heapPush": 504,
+            "heapPop": 504,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 5398,
+            "reached": 250,
+            "maxDistance": 171
+          }
+        },
+        "prim": {
+          "samples": [
+            0.318792,
+            0.289917,
+            0.292875,
+            0.290583,
+            0.294833
+          ],
+          "ms": 0.292875,
+          "minMs": 0.289917,
+          "maxMs": 0.318792,
+          "peakBytes": 53160,
+          "ops": {
+            "edgeChecks": 3736,
+            "heapPush": 614,
+            "heapPop": 614,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 4729,
+            "reached": 250,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            1.346833,
+            1.27125,
+            1.308167,
+            1.301833,
+            1.324292
+          ],
+          "ms": 1.308167,
+          "minMs": 1.27125,
+          "maxMs": 1.346833,
+          "peakBytes": 135096,
+          "ops": {
+            "edgeChecks": 1844,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 17520,
+            "finds": 3688,
+            "unions": 249
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 4729,
+            "reached": 250,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 500,
+      "fraction": 1,
+      "n": 500,
+      "m": 2658,
+      "density": 0.021306613226452907,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.463958,
+            0.476208,
+            0.4725,
+            0.4695,
+            0.469458
+          ],
+          "ms": 0.4695,
+          "minMs": 0.463958,
+          "maxMs": 0.476208,
+          "peakBytes": 83936,
+          "ops": {
+            "edgeChecks": 5316,
+            "heapPush": 909,
+            "heapPop": 909,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 12820,
+            "reached": 500,
+            "maxDistance": 168
+          }
+        },
+        "prim": {
+          "samples": [
+            0.548084,
+            0.514791,
+            0.529292,
+            0.556084,
+            0.525167
+          ],
+          "ms": 0.529292,
+          "minMs": 0.514791,
+          "maxMs": 0.556084,
+          "peakBytes": 92224,
+          "ops": {
+            "edgeChecks": 5316,
+            "heapPush": 1084,
+            "heapPop": 1084,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 10969,
+            "reached": 500,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            1.957,
+            1.970208,
+            1.975041,
+            2.001292,
+            2.030334
+          ],
+          "ms": 1.975041,
+          "minMs": 1.957,
+          "maxMs": 2.030334,
+          "peakBytes": 191784,
+          "ops": {
+            "edgeChecks": 2523,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 25819,
+            "finds": 5046,
+            "unions": 499
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 10969,
+            "reached": 500,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 1000,
+      "fraction": 1,
+      "n": 1000,
+      "m": 4165,
+      "density": 0.008338338338338339,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.842375,
+            0.866917,
+            0.880333,
+            0.860083,
+            0.859292
+          ],
+          "ms": 0.860083,
+          "minMs": 0.842375,
+          "maxMs": 0.880333,
+          "peakBytes": 161280,
+          "ops": {
+            "edgeChecks": 8330,
+            "heapPush": 1696,
+            "heapPop": 1696,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 27389,
+            "reached": 1000,
+            "maxDistance": 213
+          }
+        },
+        "prim": {
+          "samples": [
+            0.975209,
+            0.986166,
+            0.991417,
+            0.985875,
+            1.01725
+          ],
+          "ms": 0.986166,
+          "minMs": 0.975209,
+          "maxMs": 1.01725,
+          "peakBytes": 174952,
+          "ops": {
+            "edgeChecks": 8330,
+            "heapPush": 2046,
+            "heapPop": 2046,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 23488,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            3.243292,
+            3.25225,
+            3.293958,
+            3.259958,
+            3.162375
+          ],
+          "ms": 3.25225,
+          "minMs": 3.162375,
+          "maxMs": 3.293958,
+          "peakBytes": 300448,
+          "ops": {
+            "edgeChecks": 4103,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 41339,
+            "finds": 8206,
+            "unions": 999
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 23488,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 2000,
+      "fraction": 1,
+      "n": 2000,
+      "m": 6856,
+      "density": 0.0034297148574287143,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            1.582875,
+            1.638833,
+            1.60775,
+            1.586958,
+            1.591917
+          ],
+          "ms": 1.591917,
+          "minMs": 1.582875,
+          "maxMs": 1.638833,
+          "peakBytes": 306336,
+          "ops": {
+            "edgeChecks": 13712,
+            "heapPush": 3135,
+            "heapPop": 3135,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 60571,
+            "reached": 2000,
+            "maxDistance": 248
+          }
+        },
+        "prim": {
+          "samples": [
+            1.827125,
+            1.877542,
+            1.835208,
+            1.872,
+            1.845084
+          ],
+          "ms": 1.845084,
+          "minMs": 1.827125,
+          "maxMs": 1.877542,
+          "peakBytes": 336160,
+          "ops": {
+            "edgeChecks": 13712,
+            "heapPush": 3772,
+            "heapPop": 3772,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 53012,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            5.557084,
+            5.562875,
+            5.457667,
+            5.406666,
+            5.528042
+          ],
+          "ms": 5.528042,
+          "minMs": 5.406666,
+          "maxMs": 5.562875,
+          "peakBytes": 493672,
+          "ops": {
+            "edgeChecks": 6836,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 69314,
+            "finds": 13672,
+            "unions": 1999
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 53012,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "grqc",
+      "size": 0,
+      "fraction": 1,
+      "n": 4158,
+      "m": 13422,
+      "density": 0.0015530402828935425,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            3.605458,
+            3.643291,
+            3.637958,
+            4.360834,
+            3.490792
+          ],
+          "ms": 3.637958,
+          "minMs": 3.490792,
+          "maxMs": 4.360834,
+          "peakBytes": 567664,
+          "ops": {
+            "edgeChecks": 26844,
+            "heapPush": 6217,
+            "heapPop": 6217,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4157,
+            "weight": 137460,
+            "reached": 4158,
+            "maxDistance": 384
+          }
+        },
+        "prim": {
+          "samples": [
+            3.993959,
+            4.784584,
+            4.110209,
+            4.238792,
+            4.437584
+          ],
+          "ms": 4.238792,
+          "minMs": 3.993959,
+          "maxMs": 4.784584,
+          "peakBytes": 629936,
+          "ops": {
+            "edgeChecks": 26844,
+            "heapPush": 7497,
+            "heapPop": 7497,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4157,
+            "weight": 121164,
+            "reached": 4158,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            11.382375,
+            12.183542,
+            11.409917,
+            12.247958,
+            11.538667
+          ],
+          "ms": 11.538667,
+          "minMs": 11.382375,
+          "maxMs": 12.247958,
+          "peakBytes": 966088,
+          "ops": {
+            "edgeChecks": 13421,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 138339,
+            "finds": 26842,
+            "unions": 4157
+          },
+          "valid": true,
+          "result": {
+            "edges": 4157,
+            "weight": 121164,
+            "reached": 4158,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 250,
+      "fraction": 0.25,
+      "n": 250,
+      "m": 249,
+      "density": 0.008,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.091542,
+            0.090959,
+            0.090125,
+            0.087334,
+            0.093042
+          ],
+          "ms": 0.090959,
+          "minMs": 0.087334,
+          "maxMs": 0.093042,
+          "peakBytes": 35200,
+          "ops": {
+            "edgeChecks": 498,
+            "heapPush": 250,
+            "heapPop": 250,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 12138,
+            "reached": 250,
+            "maxDistance": 197
+          }
+        },
+        "prim": {
+          "samples": [
+            0.088417,
+            0.08875,
+            0.084083,
+            0.085084,
+            0.089833
+          ],
+          "ms": 0.088417,
+          "minMs": 0.084083,
+          "maxMs": 0.089833,
+          "peakBytes": 33056,
+          "ops": {
+            "edgeChecks": 498,
+            "heapPush": 250,
+            "heapPop": 250,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 12138,
+            "reached": 250,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.152083,
+            0.151,
+            0.154375,
+            0.155458,
+            0.148625
+          ],
+          "ms": 0.152083,
+          "minMs": 0.148625,
+          "maxMs": 0.155458,
+          "peakBytes": 27784,
+          "ops": {
+            "edgeChecks": 249,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 1663,
+            "finds": 498,
+            "unions": 249
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 12138,
+            "reached": 250,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 500,
+      "fraction": 0.25,
+      "n": 500,
+      "m": 499,
+      "density": 0.004,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.225875,
+            0.203084,
+            0.193333,
+            0.192458,
+            0.193084
+          ],
+          "ms": 0.193333,
+          "minMs": 0.192458,
+          "maxMs": 0.225875,
+          "peakBytes": 67136,
+          "ops": {
+            "edgeChecks": 998,
+            "heapPush": 500,
+            "heapPop": 500,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 24263,
+            "reached": 500,
+            "maxDistance": 268
+          }
+        },
+        "prim": {
+          "samples": [
+            0.301625,
+            0.183042,
+            0.189083,
+            0.187,
+            0.191208
+          ],
+          "ms": 0.189083,
+          "minMs": 0.183042,
+          "maxMs": 0.301625,
+          "peakBytes": 62336,
+          "ops": {
+            "edgeChecks": 998,
+            "heapPush": 500,
+            "heapPop": 500,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 24263,
+            "reached": 500,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.355833,
+            0.338125,
+            0.343958,
+            0.347208,
+            0.334625
+          ],
+          "ms": 0.343958,
+          "minMs": 0.334625,
+          "maxMs": 0.355833,
+          "peakBytes": 57032,
+          "ops": {
+            "edgeChecks": 499,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 3815,
+            "finds": 998,
+            "unions": 499
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 24263,
+            "reached": 500,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 1000,
+      "fraction": 0.25,
+      "n": 1000,
+      "m": 999,
+      "density": 0.002,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.425625,
+            0.395042,
+            0.396709,
+            0.391625,
+            0.415125
+          ],
+          "ms": 0.396709,
+          "minMs": 0.391625,
+          "maxMs": 0.425625,
+          "peakBytes": 132928,
+          "ops": {
+            "edgeChecks": 1998,
+            "heapPush": 1000,
+            "heapPop": 1000,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 49670,
+            "reached": 1000,
+            "maxDistance": 269
+          }
+        },
+        "prim": {
+          "samples": [
+            0.396291,
+            0.418,
+            0.385708,
+            0.390042,
+            0.389916
+          ],
+          "ms": 0.390042,
+          "minMs": 0.385708,
+          "maxMs": 0.418,
+          "peakBytes": 121952,
+          "ops": {
+            "edgeChecks": 1998,
+            "heapPush": 1000,
+            "heapPop": 1000,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 49670,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.75875,
+            0.728125,
+            0.738209,
+            0.742583,
+            0.742209
+          ],
+          "ms": 0.742209,
+          "minMs": 0.728125,
+          "maxMs": 0.75875,
+          "peakBytes": 109672,
+          "ops": {
+            "edgeChecks": 999,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 8636,
+            "finds": 1998,
+            "unions": 999
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 49670,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 2000,
+      "fraction": 0.25,
+      "n": 2000,
+      "m": 1999,
+      "density": 0.001,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.908334,
+            0.858833,
+            0.963542,
+            0.905958,
+            0.852333
+          ],
+          "ms": 0.905958,
+          "minMs": 0.852333,
+          "maxMs": 0.963542,
+          "peakBytes": 263168,
+          "ops": {
+            "edgeChecks": 3998,
+            "heapPush": 2000,
+            "heapPop": 2000,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 98878,
+            "reached": 2000,
+            "maxDistance": 361
+          }
+        },
+        "prim": {
+          "samples": [
+            0.924291,
+            1.101083,
+            0.9195,
+            0.861959,
+            0.870375
+          ],
+          "ms": 0.9195,
+          "minMs": 0.861959,
+          "maxMs": 1.101083,
+          "peakBytes": 233984,
+          "ops": {
+            "edgeChecks": 3998,
+            "heapPush": 2000,
+            "heapPop": 2000,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 98878,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            2.083292,
+            1.729333,
+            1.63825,
+            1.715167,
+            1.620042
+          ],
+          "ms": 1.715167,
+          "minMs": 1.620042,
+          "maxMs": 2.083292,
+          "peakBytes": 213128,
+          "ops": {
+            "edgeChecks": 1999,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 18817,
+            "finds": 3998,
+            "unions": 1999
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 98878,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 0,
+      "fraction": 0.25,
+      "n": 8638,
+      "m": 8637,
+      "density": 0.00023153507756425097,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            4.173709,
+            4.146208,
+            4.180625,
+            4.254417,
+            4.077583
+          ],
+          "ms": 4.173709,
+          "minMs": 4.077583,
+          "maxMs": 4.254417,
+          "peakBytes": 1111200,
+          "ops": {
+            "edgeChecks": 17274,
+            "heapPush": 8638,
+            "heapPop": 8638,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 8637,
+            "weight": 442624,
+            "reached": 8638,
+            "maxDistance": 595
+          }
+        },
+        "prim": {
+          "samples": [
+            4.060333,
+            4.178541,
+            4.17975,
+            4.210125,
+            4.352541
+          ],
+          "ms": 4.17975,
+          "minMs": 4.060333,
+          "maxMs": 4.352541,
+          "peakBytes": 978464,
+          "ops": {
+            "edgeChecks": 17274,
+            "heapPush": 8638,
+            "heapPop": 8638,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 8637,
+            "weight": 442624,
+            "reached": 8638,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            7.714917,
+            7.728375,
+            7.795375,
+            7.628292,
+            7.654708
+          ],
+          "ms": 7.714917,
+          "minMs": 7.628292,
+          "maxMs": 7.795375,
+          "peakBytes": 921192,
+          "ops": {
+            "edgeChecks": 8637,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 88667,
+            "finds": 17274,
+            "unions": 8637
+          },
+          "valid": true,
+          "result": {
+            "edges": 8637,
+            "weight": 442624,
+            "reached": 8638,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 250,
+      "fraction": 0.5,
+      "n": 250,
+      "m": 330,
+      "density": 0.010602409638554217,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.104583,
+            0.100792,
+            0.099292,
+            0.1,
+            0.102958
+          ],
+          "ms": 0.100792,
+          "minMs": 0.099292,
+          "maxMs": 0.104583,
+          "peakBytes": 35456,
+          "ops": {
+            "edgeChecks": 660,
+            "heapPush": 273,
+            "heapPop": 273,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 11186,
+            "reached": 250,
+            "maxDistance": 170
+          }
+        },
+        "prim": {
+          "samples": [
+            0.105917,
+            0.106334,
+            0.104041,
+            0.104,
+            0.105041
+          ],
+          "ms": 0.105041,
+          "minMs": 0.104,
+          "maxMs": 0.106334,
+          "peakBytes": 34784,
+          "ops": {
+            "edgeChecks": 660,
+            "heapPush": 294,
+            "heapPop": 294,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 10660,
+            "reached": 250,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.201083,
+            0.199417,
+            0.200042,
+            0.202667,
+            0.2005
+          ],
+          "ms": 0.2005,
+          "minMs": 0.199417,
+          "maxMs": 0.202667,
+          "peakBytes": 28456,
+          "ops": {
+            "edgeChecks": 330,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 2352,
+            "finds": 660,
+            "unions": 249
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 10660,
+            "reached": 250,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 500,
+      "fraction": 0.5,
+      "n": 500,
+      "m": 659,
+      "density": 0.0052825651302605215,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.221667,
+            0.224709,
+            0.228291,
+            0.218125,
+            0.217
+          ],
+          "ms": 0.221667,
+          "minMs": 0.217,
+          "maxMs": 0.228291,
+          "peakBytes": 69376,
+          "ops": {
+            "edgeChecks": 1318,
+            "heapPush": 552,
+            "heapPop": 552,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 21835,
+            "reached": 500,
+            "maxDistance": 255
+          }
+        },
+        "prim": {
+          "samples": [
+            0.238375,
+            0.2355,
+            0.237459,
+            0.233583,
+            0.238125
+          ],
+          "ms": 0.237459,
+          "minMs": 0.233583,
+          "maxMs": 0.238375,
+          "peakBytes": 67200,
+          "ops": {
+            "edgeChecks": 1318,
+            "heapPush": 599,
+            "heapPop": 599,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 20629,
+            "reached": 500,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.460083,
+            0.452584,
+            0.489583,
+            0.478042,
+            0.447625
+          ],
+          "ms": 0.460083,
+          "minMs": 0.447625,
+          "maxMs": 0.489583,
+          "peakBytes": 58408,
+          "ops": {
+            "edgeChecks": 658,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 5344,
+            "finds": 1316,
+            "unions": 499
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 20629,
+            "reached": 500,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 1000,
+      "fraction": 0.5,
+      "n": 1000,
+      "m": 1522,
+      "density": 0.003047047047047047,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.505792,
+            0.502375,
+            0.509,
+            0.513083,
+            0.492125
+          ],
+          "ms": 0.505792,
+          "minMs": 0.492125,
+          "maxMs": 0.513083,
+          "peakBytes": 138208,
+          "ops": {
+            "edgeChecks": 3044,
+            "heapPush": 1173,
+            "heapPop": 1173,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 42068,
+            "reached": 1000,
+            "maxDistance": 255
+          }
+        },
+        "prim": {
+          "samples": [
+            0.560375,
+            0.558542,
+            0.539458,
+            0.561708,
+            0.549292
+          ],
+          "ms": 0.558542,
+          "minMs": 0.539458,
+          "maxMs": 0.561708,
+          "peakBytes": 140768,
+          "ops": {
+            "edgeChecks": 3044,
+            "heapPush": 1307,
+            "heapPop": 1307,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 39338,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            1.161166,
+            1.148833,
+            1.352792,
+            1.252166,
+            1.148833
+          ],
+          "ms": 1.161166,
+          "minMs": 1.148833,
+          "maxMs": 1.352792,
+          "peakBytes": 114136,
+          "ops": {
+            "edgeChecks": 1519,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 14080,
+            "finds": 3038,
+            "unions": 999
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 39338,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 2000,
+      "fraction": 0.5,
+      "n": 2000,
+      "m": 3719,
+      "density": 0.0018604302151075537,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            1.1875,
+            1.239209,
+            1.161,
+            1.131542,
+            1.260292
+          ],
+          "ms": 1.1875,
+          "minMs": 1.131542,
+          "maxMs": 1.260292,
+          "peakBytes": 284384,
+          "ops": {
+            "edgeChecks": 7438,
+            "heapPush": 2490,
+            "heapPop": 2490,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 77564,
+            "reached": 2000,
+            "maxDistance": 243
+          }
+        },
+        "prim": {
+          "samples": [
+            1.393666,
+            1.39575,
+            1.331833,
+            1.376042,
+            1.368833
+          ],
+          "ms": 1.376042,
+          "minMs": 1.331833,
+          "maxMs": 1.39575,
+          "peakBytes": 294144,
+          "ops": {
+            "edgeChecks": 7438,
+            "heapPush": 2885,
+            "heapPop": 2885,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 70268,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            3.073833,
+            2.972375,
+            3.1355,
+            3.0655,
+            3.154125
+          ],
+          "ms": 3.073833,
+          "minMs": 2.972375,
+          "maxMs": 3.154125,
+          "peakBytes": 268064,
+          "ops": {
+            "edgeChecks": 3709,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 36551,
+            "finds": 7418,
+            "unions": 1999
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 70268,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 0,
+      "fraction": 0.5,
+      "n": 8638,
+      "m": 12403,
+      "density": 0.00033249155575192834,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            5.02575,
+            5.033208,
+            5.022417,
+            4.972917,
+            5.010917
+          ],
+          "ms": 5.022417,
+          "minMs": 4.972917,
+          "maxMs": 5.033208,
+          "peakBytes": 1056736,
+          "ops": {
+            "edgeChecks": 24806,
+            "heapPush": 9837,
+            "heapPop": 9837,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 8637,
+            "weight": 389227,
+            "reached": 8638,
+            "maxDistance": 577
+          }
+        },
+        "prim": {
+          "samples": [
+            5.738042,
+            5.654208,
+            5.719083,
+            5.722708,
+            5.571167
+          ],
+          "ms": 5.719083,
+          "minMs": 5.571167,
+          "maxMs": 5.738042,
+          "peakBytes": 1052744,
+          "ops": {
+            "edgeChecks": 24806,
+            "heapPush": 10805,
+            "heapPop": 10805,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 8637,
+            "weight": 367236,
+            "reached": 8638,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            10.865041,
+            10.835167,
+            10.93825,
+            10.985166,
+            10.988834
+          ],
+          "ms": 10.93825,
+          "minMs": 10.835167,
+          "maxMs": 10.988834,
+          "peakBytes": 953112,
+          "ops": {
+            "edgeChecks": 12403,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 128447,
+            "finds": 24806,
+            "unions": 8637
+          },
+          "valid": true,
+          "result": {
+            "edges": 8637,
+            "weight": 367236,
+            "reached": 8638,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 250,
+      "fraction": 1,
+      "n": 250,
+      "m": 659,
+      "density": 0.02117269076305221,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.145708,
+            0.147167,
+            0.147666,
+            0.154917,
+            0.175875
+          ],
+          "ms": 0.147666,
+          "minMs": 0.145708,
+          "maxMs": 0.175875,
+          "peakBytes": 39488,
+          "ops": {
+            "edgeChecks": 1318,
+            "heapPush": 352,
+            "heapPop": 352,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 8015,
+            "reached": 250,
+            "maxDistance": 167
+          }
+        },
+        "prim": {
+          "samples": [
+            0.169792,
+            0.163292,
+            0.17675,
+            0.172084,
+            0.16975
+          ],
+          "ms": 0.169792,
+          "minMs": 0.163292,
+          "maxMs": 0.17675,
+          "peakBytes": 40352,
+          "ops": {
+            "edgeChecks": 1318,
+            "heapPush": 441,
+            "heapPop": 441,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 6711,
+            "reached": 250,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.409583,
+            0.412666,
+            0.411167,
+            0.439375,
+            0.416834
+          ],
+          "ms": 0.412666,
+          "minMs": 0.409583,
+          "maxMs": 0.439375,
+          "peakBytes": 48288,
+          "ops": {
+            "edgeChecks": 640,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 5336,
+            "finds": 1280,
+            "unions": 249
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 6711,
+            "reached": 250,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 500,
+      "fraction": 1,
+      "n": 500,
+      "m": 1317,
+      "density": 0.010557114228456914,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.331708,
+            0.342125,
+            0.316,
+            0.320542,
+            0.33625
+          ],
+          "ms": 0.331708,
+          "minMs": 0.316,
+          "maxMs": 0.342125,
+          "peakBytes": 77600,
+          "ops": {
+            "edgeChecks": 2634,
+            "heapPush": 725,
+            "heapPop": 725,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 14875,
+            "reached": 500,
+            "maxDistance": 206
+          }
+        },
+        "prim": {
+          "samples": [
+            0.381792,
+            0.379125,
+            0.381334,
+            0.375167,
+            0.394459
+          ],
+          "ms": 0.381334,
+          "minMs": 0.375167,
+          "maxMs": 0.394459,
+          "peakBytes": 81456,
+          "ops": {
+            "edgeChecks": 2634,
+            "heapPush": 881,
+            "heapPop": 881,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 12627,
+            "reached": 500,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.952958,
+            1.006167,
+            0.932917,
+            0.987708,
+            0.962417
+          ],
+          "ms": 0.962417,
+          "minMs": 0.932917,
+          "maxMs": 1.006167,
+          "peakBytes": 95520,
+          "ops": {
+            "edgeChecks": 1283,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 11982,
+            "finds": 2566,
+            "unions": 499
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 12627,
+            "reached": 500,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 1000,
+      "fraction": 1,
+      "n": 1000,
+      "m": 3043,
+      "density": 0.006092092092092092,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.74,
+            0.748125,
+            0.741625,
+            0.753417,
+            0.753041
+          ],
+          "ms": 0.748125,
+          "minMs": 0.74,
+          "maxMs": 0.753417,
+          "peakBytes": 161152,
+          "ops": {
+            "edgeChecks": 6086,
+            "heapPush": 1557,
+            "heapPop": 1557,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 27863,
+            "reached": 1000,
+            "maxDistance": 206
+          }
+        },
+        "prim": {
+          "samples": [
+            0.873792,
+            0.878292,
+            0.886334,
+            0.888333,
+            0.919417
+          ],
+          "ms": 0.886334,
+          "minMs": 0.873792,
+          "maxMs": 0.919417,
+          "peakBytes": 174696,
+          "ops": {
+            "edgeChecks": 6086,
+            "heapPush": 1898,
+            "heapPop": 1898,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 23806,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            2.333,
+            2.453167,
+            2.363625,
+            2.455583,
+            2.376334
+          ],
+          "ms": 2.376334,
+          "minMs": 2.333,
+          "maxMs": 2.455583,
+          "peakBytes": 219584,
+          "ops": {
+            "edgeChecks": 3008,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 30010,
+            "finds": 6016,
+            "unions": 999
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 23806,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 2000,
+      "fraction": 1,
+      "n": 2000,
+      "m": 7438,
+      "density": 0.0037208604302151073,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            1.781459,
+            1.783916,
+            1.804708,
+            1.726541,
+            1.744792
+          ],
+          "ms": 1.781459,
+          "minMs": 1.726541,
+          "maxMs": 1.804708,
+          "peakBytes": 329696,
+          "ops": {
+            "edgeChecks": 14876,
+            "heapPush": 3331,
+            "heapPop": 3331,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 52617,
+            "reached": 2000,
+            "maxDistance": 231
+          }
+        },
+        "prim": {
+          "samples": [
+            2.068292,
+            2.10825,
+            1.979083,
+            2.0035,
+            2.048167
+          ],
+          "ms": 2.048167,
+          "minMs": 1.979083,
+          "maxMs": 2.10825,
+          "peakBytes": 357872,
+          "ops": {
+            "edgeChecks": 14876,
+            "heapPush": 4009,
+            "heapPop": 4009,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 45113,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            5.8585,
+            5.9885,
+            5.981375,
+            5.997375,
+            5.962459
+          ],
+          "ms": 5.981375,
+          "minMs": 5.8585,
+          "maxMs": 5.997375,
+          "peakBytes": 535912,
+          "ops": {
+            "edgeChecks": 7400,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 75569,
+            "finds": 14800,
+            "unions": 1999
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 45113,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "hepth",
+      "size": 0,
+      "fraction": 1,
+      "n": 8638,
+      "m": 24806,
+      "density": 0.0006649831115038567,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            7.144625,
+            7.213958,
+            7.25775,
+            7.33925,
+            7.250917
+          ],
+          "ms": 7.250917,
+          "minMs": 7.144625,
+          "maxMs": 7.33925,
+          "peakBytes": 1089664,
+          "ops": {
+            "edgeChecks": 49612,
+            "heapPush": 12960,
+            "heapPop": 12960,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 8637,
+            "weight": 281474,
+            "reached": 8638,
+            "maxDistance": 509
+          }
+        },
+        "prim": {
+          "samples": [
+            8.428958,
+            8.603791,
+            8.440041,
+            8.240708,
+            8.308084
+          ],
+          "ms": 8.428958,
+          "minMs": 8.240708,
+          "maxMs": 8.603791,
+          "peakBytes": 1239400,
+          "ops": {
+            "edgeChecks": 49612,
+            "heapPush": 15171,
+            "heapPop": 15171,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 8637,
+            "weight": 252594,
+            "reached": 8638,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            21.00025,
+            21.049834,
+            20.761,
+            21.047166,
+            20.985625
+          ],
+          "ms": 21.00025,
+          "minMs": 20.761,
+          "maxMs": 21.049834,
+          "peakBytes": 1784776,
+          "ops": {
+            "edgeChecks": 24803,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 260136,
+            "finds": 49606,
+            "unions": 8637
+          },
+          "valid": true,
+          "result": {
+            "edges": 8637,
+            "weight": 252594,
+            "reached": 8638,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 250,
+      "fraction": 0.25,
+      "n": 250,
+      "m": 363,
+      "density": 0.011662650602409638,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.109375,
+            0.107417,
+            0.107625,
+            0.108875,
+            0.110125
+          ],
+          "ms": 0.108875,
+          "minMs": 0.107417,
+          "maxMs": 0.110125,
+          "peakBytes": 43424,
+          "ops": {
+            "edgeChecks": 726,
+            "heapPush": 279,
+            "heapPop": 279,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 11646,
+            "reached": 250,
+            "maxDistance": 100
+          }
+        },
+        "prim": {
+          "samples": [
+            0.113542,
+            0.115708,
+            0.113125,
+            0.115209,
+            0.112791
+          ],
+          "ms": 0.113542,
+          "minMs": 0.112791,
+          "maxMs": 0.115708,
+          "peakBytes": 43424,
+          "ops": {
+            "edgeChecks": 726,
+            "heapPush": 311,
+            "heapPop": 311,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 11069,
+            "reached": 250,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.2295,
+            0.222125,
+            0.230291,
+            0.224583,
+            0.221
+          ],
+          "ms": 0.224583,
+          "minMs": 0.221,
+          "maxMs": 0.230291,
+          "peakBytes": 28728,
+          "ops": {
+            "edgeChecks": 363,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 2618,
+            "finds": 726,
+            "unions": 249
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 11069,
+            "reached": 250,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 500,
+      "fraction": 0.25,
+      "n": 500,
+      "m": 1446,
+      "density": 0.011591182364729459,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.375459,
+            0.350792,
+            0.353792,
+            0.354,
+            0.360458
+          ],
+          "ms": 0.354,
+          "minMs": 0.350792,
+          "maxMs": 0.375459,
+          "peakBytes": 88832,
+          "ops": {
+            "edgeChecks": 2892,
+            "heapPush": 767,
+            "heapPop": 767,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 15963,
+            "reached": 500,
+            "maxDistance": 100
+          }
+        },
+        "prim": {
+          "samples": [
+            0.408292,
+            0.405417,
+            0.402667,
+            0.408959,
+            0.405791
+          ],
+          "ms": 0.405791,
+          "minMs": 0.402667,
+          "maxMs": 0.408959,
+          "peakBytes": 92288,
+          "ops": {
+            "edgeChecks": 2892,
+            "heapPush": 936,
+            "heapPop": 936,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 14099,
+            "reached": 500,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            1.05425,
+            1.045875,
+            1.055041,
+            1.063416,
+            1.070041
+          ],
+          "ms": 1.055041,
+          "minMs": 1.045875,
+          "maxMs": 1.070041,
+          "peakBytes": 104776,
+          "ops": {
+            "edgeChecks": 1440,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 13300,
+            "finds": 2880,
+            "unions": 499
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 14099,
+            "reached": 500,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 1000,
+      "fraction": 0.25,
+      "n": 1000,
+      "m": 6373,
+      "density": 0.01275875875875876,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            1.181625,
+            1.177792,
+            1.237125,
+            1.136792,
+            1.188792
+          ],
+          "ms": 1.181625,
+          "minMs": 1.136792,
+          "maxMs": 1.237125,
+          "peakBytes": 202912,
+          "ops": {
+            "edgeChecks": 12746,
+            "heapPush": 2061,
+            "heapPop": 2061,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 20002,
+            "reached": 1000,
+            "maxDistance": 99
+          }
+        },
+        "prim": {
+          "samples": [
+            1.295375,
+            1.29575,
+            1.279417,
+            1.269708,
+            1.302125
+          ],
+          "ms": 1.295375,
+          "minMs": 1.269708,
+          "maxMs": 1.302125,
+          "peakBytes": 218520,
+          "ops": {
+            "edgeChecks": 12746,
+            "heapPush": 2483,
+            "heapPop": 2483,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 17301,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            5.092666,
+            5.066209,
+            5.082584,
+            5.043,
+            5.016209
+          ],
+          "ms": 5.066209,
+          "minMs": 5.016209,
+          "maxMs": 5.092666,
+          "peakBytes": 459040,
+          "ops": {
+            "edgeChecks": 6255,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 64948,
+            "finds": 12510,
+            "unions": 999
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 17301,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 2000,
+      "fraction": 0.25,
+      "n": 2000,
+      "m": 10862,
+      "density": 0.005433716858429215,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            2.132709,
+            2.160042,
+            2.160208,
+            2.169958,
+            2.183875
+          ],
+          "ms": 2.160208,
+          "minMs": 2.132709,
+          "maxMs": 2.183875,
+          "peakBytes": 334976,
+          "ops": {
+            "edgeChecks": 21724,
+            "heapPush": 3779,
+            "heapPop": 3779,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 47320,
+            "reached": 2000,
+            "maxDistance": 152
+          }
+        },
+        "prim": {
+          "samples": [
+            2.463583,
+            2.491125,
+            2.454667,
+            2.417625,
+            2.435708
+          ],
+          "ms": 2.454667,
+          "minMs": 2.417625,
+          "maxMs": 2.491125,
+          "peakBytes": 388344,
+          "ops": {
+            "edgeChecks": 21724,
+            "heapPush": 4512,
+            "heapPop": 4512,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 41957,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            8.854625,
+            8.707333,
+            8.78125,
+            8.837167,
+            8.804209
+          ],
+          "ms": 8.804209,
+          "minMs": 8.707333,
+          "maxMs": 8.854625,
+          "peakBytes": 782008,
+          "ops": {
+            "edgeChecks": 10736,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 111976,
+            "finds": 21472,
+            "unions": 1999
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 41957,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 0,
+      "fraction": 0.25,
+      "n": 4039,
+      "m": 22059,
+      "density": 0.0027050521898856136,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            4.542208,
+            4.493167,
+            4.558583,
+            4.565959,
+            4.584167
+          ],
+          "ms": 4.558583,
+          "minMs": 4.493167,
+          "maxMs": 4.584167,
+          "peakBytes": 636160,
+          "ops": {
+            "edgeChecks": 44118,
+            "heapPush": 7603,
+            "heapPop": 7603,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4038,
+            "weight": 96722,
+            "reached": 4039,
+            "maxDistance": 244
+          }
+        },
+        "prim": {
+          "samples": [
+            5.224833,
+            5.21675,
+            5.204333,
+            5.192292,
+            5.207917
+          ],
+          "ms": 5.207917,
+          "minMs": 5.192292,
+          "maxMs": 5.224833,
+          "peakBytes": 744592,
+          "ops": {
+            "edgeChecks": 44118,
+            "heapPush": 9163,
+            "heapPop": 9163,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4038,
+            "weight": 84570,
+            "reached": 4039,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            18.157208,
+            18.176333,
+            18.48275,
+            18.263708,
+            18.199292
+          ],
+          "ms": 18.199292,
+          "minMs": 18.157208,
+          "maxMs": 18.48275,
+          "peakBytes": 1586864,
+          "ops": {
+            "edgeChecks": 22053,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 230783,
+            "finds": 44106,
+            "unions": 4038
+          },
+          "valid": true,
+          "result": {
+            "edges": 4038,
+            "weight": 84570,
+            "reached": 4039,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 250,
+      "fraction": 0.5,
+      "n": 250,
+      "m": 726,
+      "density": 0.023325301204819276,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.162875,
+            0.157875,
+            0.154958,
+            0.1535,
+            0.156875
+          ],
+          "ms": 0.156875,
+          "minMs": 0.1535,
+          "maxMs": 0.162875,
+          "peakBytes": 44576,
+          "ops": {
+            "edgeChecks": 1452,
+            "heapPush": 355,
+            "heapPop": 355,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 8703,
+            "reached": 250,
+            "maxDistance": 100
+          }
+        },
+        "prim": {
+          "samples": [
+            0.175417,
+            0.170083,
+            0.175333,
+            0.175209,
+            0.174917
+          ],
+          "ms": 0.175209,
+          "minMs": 0.170083,
+          "maxMs": 0.175417,
+          "peakBytes": 46176,
+          "ops": {
+            "edgeChecks": 1452,
+            "heapPush": 437,
+            "heapPop": 437,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 7500,
+            "reached": 250,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            0.4685,
+            0.481375,
+            0.471542,
+            0.466458,
+            0.4745
+          ],
+          "ms": 0.471542,
+          "minMs": 0.466458,
+          "maxMs": 0.481375,
+          "peakBytes": 53112,
+          "ops": {
+            "edgeChecks": 715,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 5976,
+            "finds": 1430,
+            "unions": 249
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 7500,
+            "reached": 250,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 500,
+      "fraction": 0.5,
+      "n": 500,
+      "m": 2891,
+      "density": 0.02317434869739479,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.549208,
+            0.571459,
+            0.538792,
+            0.536791,
+            0.538542
+          ],
+          "ms": 0.538792,
+          "minMs": 0.536791,
+          "maxMs": 0.571459,
+          "peakBytes": 101296,
+          "ops": {
+            "edgeChecks": 5782,
+            "heapPush": 1019,
+            "heapPop": 1019,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 10682,
+            "reached": 500,
+            "maxDistance": 100
+          }
+        },
+        "prim": {
+          "samples": [
+            0.592917,
+            0.598917,
+            0.623542,
+            0.578208,
+            0.5835
+          ],
+          "ms": 0.592917,
+          "minMs": 0.578208,
+          "maxMs": 0.623542,
+          "peakBytes": 108800,
+          "ops": {
+            "edgeChecks": 5782,
+            "heapPush": 1230,
+            "heapPop": 1230,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 9041,
+            "reached": 500,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            2.209167,
+            2.251334,
+            2.240709,
+            2.138167,
+            2.176459
+          ],
+          "ms": 2.209167,
+          "minMs": 2.138167,
+          "maxMs": 2.251334,
+          "peakBytes": 208688,
+          "ops": {
+            "edgeChecks": 2830,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 28285,
+            "finds": 5660,
+            "unions": 499
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 9041,
+            "reached": 500,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 1000,
+      "fraction": 0.5,
+      "n": 1000,
+      "m": 12746,
+      "density": 0.02551751751751752,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            1.828958,
+            1.821791,
+            1.828917,
+            1.799917,
+            1.808708
+          ],
+          "ms": 1.821791,
+          "minMs": 1.799917,
+          "maxMs": 1.828958,
+          "peakBytes": 239336,
+          "ops": {
+            "edgeChecks": 25492,
+            "heapPush": 2614,
+            "heapPop": 2614,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 12815,
+            "reached": 1000,
+            "maxDistance": 99
+          }
+        },
+        "prim": {
+          "samples": [
+            1.918375,
+            1.991417,
+            1.935209,
+            1.92925,
+            1.947542
+          ],
+          "ms": 1.935209,
+          "minMs": 1.918375,
+          "maxMs": 1.991417,
+          "peakBytes": 255864,
+          "ops": {
+            "edgeChecks": 25492,
+            "heapPush": 3065,
+            "heapPop": 3065,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 10792,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            10.097667,
+            10.044459,
+            10.07825,
+            10.020125,
+            10.026458
+          ],
+          "ms": 10.044459,
+          "minMs": 10.020125,
+          "maxMs": 10.097667,
+          "peakBytes": 917384,
+          "ops": {
+            "edgeChecks": 12483,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 131936,
+            "finds": 24966,
+            "unions": 999
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 10792,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 2000,
+      "fraction": 0.5,
+      "n": 2000,
+      "m": 21724,
+      "density": 0.01086743371685843,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            3.643084,
+            3.467708,
+            3.496459,
+            3.4065,
+            3.284458
+          ],
+          "ms": 3.467708,
+          "minMs": 3.284458,
+          "maxMs": 3.643084,
+          "peakBytes": 376784,
+          "ops": {
+            "edgeChecks": 43448,
+            "heapPush": 4835,
+            "heapPop": 4835,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 30085,
+            "reached": 2000,
+            "maxDistance": 144
+          }
+        },
+        "prim": {
+          "samples": [
+            3.876791,
+            3.6965,
+            3.700833,
+            3.57675,
+            3.716125
+          ],
+          "ms": 3.700833,
+          "minMs": 3.57675,
+          "maxMs": 3.876791,
+          "peakBytes": 463816,
+          "ops": {
+            "edgeChecks": 43448,
+            "heapPush": 5708,
+            "heapPop": 5708,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 25839,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            18.413833,
+            17.603292,
+            17.674833,
+            17.7015,
+            17.586084
+          ],
+          "ms": 17.674833,
+          "minMs": 17.586084,
+          "maxMs": 18.413833,
+          "peakBytes": 1562984,
+          "ops": {
+            "edgeChecks": 21282,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 226954,
+            "finds": 42564,
+            "unions": 1999
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 25839,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 0,
+      "fraction": 0.5,
+      "n": 4039,
+      "m": 44117,
+      "density": 0.0054099817517196435,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            7.173333,
+            7.083625,
+            7.09,
+            6.869209,
+            7.497375
+          ],
+          "ms": 7.09,
+          "minMs": 6.869209,
+          "maxMs": 7.497375,
+          "peakBytes": 711368,
+          "ops": {
+            "edgeChecks": 88234,
+            "heapPush": 9629,
+            "heapPop": 9629,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4038,
+            "weight": 62634,
+            "reached": 4039,
+            "maxDistance": 224
+          }
+        },
+        "prim": {
+          "samples": [
+            7.608208,
+            7.984,
+            7.630708,
+            7.617792,
+            8.158959
+          ],
+          "ms": 7.630708,
+          "minMs": 7.608208,
+          "maxMs": 8.158959,
+          "peakBytes": 856048,
+          "ops": {
+            "edgeChecks": 88234,
+            "heapPush": 11444,
+            "heapPop": 11444,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4038,
+            "weight": 53572,
+            "reached": 4039,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            36.309708,
+            36.326541,
+            42.171,
+            36.92125,
+            36.633417
+          ],
+          "ms": 36.633417,
+          "minMs": 36.309708,
+          "maxMs": 42.171,
+          "peakBytes": 3173536,
+          "ops": {
+            "edgeChecks": 44084,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 464954,
+            "finds": 88168,
+            "unions": 4038
+          },
+          "valid": true,
+          "result": {
+            "edges": 4038,
+            "weight": 53572,
+            "reached": 4039,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 250,
+      "fraction": 1,
+      "n": 250,
+      "m": 1452,
+      "density": 0.04665060240963855,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.248209,
+            0.252292,
+            0.250292,
+            0.254,
+            0.25075
+          ],
+          "ms": 0.25075,
+          "minMs": 0.248209,
+          "maxMs": 0.254,
+          "peakBytes": 52376,
+          "ops": {
+            "edgeChecks": 2904,
+            "heapPush": 514,
+            "heapPop": 514,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 4993,
+            "reached": 250,
+            "maxDistance": 99
+          }
+        },
+        "prim": {
+          "samples": [
+            0.268167,
+            0.279917,
+            0.266625,
+            0.268625,
+            0.3015
+          ],
+          "ms": 0.268625,
+          "minMs": 0.266625,
+          "maxMs": 0.3015,
+          "peakBytes": 54560,
+          "ops": {
+            "edgeChecks": 2904,
+            "heapPush": 604,
+            "heapPop": 604,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 4131,
+            "reached": 250,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            1.044958,
+            0.993375,
+            1.010625,
+            1.001042,
+            1.010667
+          ],
+          "ms": 1.010625,
+          "minMs": 0.993375,
+          "maxMs": 1.044958,
+          "peakBytes": 105224,
+          "ops": {
+            "edgeChecks": 1430,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 13297,
+            "finds": 2860,
+            "unions": 249
+          },
+          "valid": true,
+          "result": {
+            "edges": 249,
+            "weight": 4131,
+            "reached": 250,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 500,
+      "fraction": 1,
+      "n": 500,
+      "m": 5782,
+      "density": 0.04634869739478958,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            0.83825,
+            0.873,
+            0.836708,
+            0.822625,
+            0.840625
+          ],
+          "ms": 0.83825,
+          "minMs": 0.822625,
+          "maxMs": 0.873,
+          "peakBytes": 117928,
+          "ops": {
+            "edgeChecks": 11564,
+            "heapPush": 1290,
+            "heapPop": 1290,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 6811,
+            "reached": 500,
+            "maxDistance": 99
+          }
+        },
+        "prim": {
+          "samples": [
+            0.866708,
+            0.891958,
+            0.886833,
+            0.906708,
+            0.875917
+          ],
+          "ms": 0.886833,
+          "minMs": 0.866708,
+          "maxMs": 0.906708,
+          "peakBytes": 127312,
+          "ops": {
+            "edgeChecks": 11564,
+            "heapPush": 1539,
+            "heapPop": 1539,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 5595,
+            "reached": 500,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            4.430958,
+            4.621542,
+            4.614417,
+            4.542208,
+            4.498
+          ],
+          "ms": 4.542208,
+          "minMs": 4.430958,
+          "maxMs": 4.621542,
+          "peakBytes": 416568,
+          "ops": {
+            "edgeChecks": 5674,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 58632,
+            "finds": 11348,
+            "unions": 499
+          },
+          "valid": true,
+          "result": {
+            "edges": 499,
+            "weight": 5595,
+            "reached": 500,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 1000,
+      "fraction": 1,
+      "n": 1000,
+      "m": 25492,
+      "density": 0.05103503503503504,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            2.9815,
+            2.9415,
+            2.854375,
+            2.922375,
+            2.921958
+          ],
+          "ms": 2.922375,
+          "minMs": 2.854375,
+          "maxMs": 2.9815,
+          "peakBytes": 271688,
+          "ops": {
+            "edgeChecks": 50984,
+            "heapPush": 3103,
+            "heapPop": 3103,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 8116,
+            "reached": 1000,
+            "maxDistance": 99
+          }
+        },
+        "prim": {
+          "samples": [
+            3.042375,
+            3.070917,
+            2.975333,
+            2.986791,
+            3.036708
+          ],
+          "ms": 3.036708,
+          "minMs": 2.975333,
+          "maxMs": 3.070917,
+          "peakBytes": 294608,
+          "ops": {
+            "edgeChecks": 50984,
+            "heapPush": 3651,
+            "heapPop": 3651,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 6594,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            20.159792,
+            20.282542,
+            20.22025,
+            20.150917,
+            20.197166
+          ],
+          "ms": 20.197166,
+          "minMs": 20.150917,
+          "maxMs": 20.282542,
+          "peakBytes": 1834184,
+          "ops": {
+            "edgeChecks": 24981,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 266739,
+            "finds": 49962,
+            "unions": 999
+          },
+          "valid": true,
+          "result": {
+            "edges": 999,
+            "weight": 6594,
+            "reached": 1000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 2000,
+      "fraction": 1,
+      "n": 2000,
+      "m": 43448,
+      "density": 0.02173486743371686,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            5.402792,
+            5.380334,
+            5.312042,
+            5.261708,
+            5.418916
+          ],
+          "ms": 5.380334,
+          "minMs": 5.261708,
+          "maxMs": 5.418916,
+          "peakBytes": 423336,
+          "ops": {
+            "edgeChecks": 86896,
+            "heapPush": 5819,
+            "heapPop": 5819,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 19918,
+            "reached": 2000,
+            "maxDistance": 125
+          }
+        },
+        "prim": {
+          "samples": [
+            5.574958,
+            5.823875,
+            5.565,
+            5.508042,
+            5.660333
+          ],
+          "ms": 5.574958,
+          "minMs": 5.508042,
+          "maxMs": 5.823875,
+          "peakBytes": 539792,
+          "ops": {
+            "edgeChecks": 86896,
+            "heapPush": 6908,
+            "heapPop": 6908,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 16642,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            35.011041,
+            35.0405,
+            35.044709,
+            35.573292,
+            35.235042
+          ],
+          "ms": 35.044709,
+          "minMs": 35.011041,
+          "maxMs": 35.573292,
+          "peakBytes": 3125736,
+          "ops": {
+            "edgeChecks": 42553,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 457549,
+            "finds": 85106,
+            "unions": 1999
+          },
+          "valid": true,
+          "result": {
+            "edges": 1999,
+            "weight": 16642,
+            "reached": 2000,
+            "maxDistance": null
+          }
+        }
+      }
+    },
+    {
+      "dataset": "facebook",
+      "size": 0,
+      "fraction": 1,
+      "n": 4039,
+      "m": 88234,
+      "density": 0.010819963503439287,
+      "algorithms": {
+        "dijkstra": {
+          "samples": [
+            12.421083,
+            12.717542,
+            12.29725,
+            11.041709,
+            12.581584
+          ],
+          "ms": 12.421083,
+          "minMs": 11.041709,
+          "maxMs": 12.717542,
+          "peakBytes": 835200,
+          "ops": {
+            "edgeChecks": 176468,
+            "heapPush": 11545,
+            "heapPop": 11545,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4038,
+            "weight": 40347,
+            "reached": 4039,
+            "maxDistance": 178
+          }
+        },
+        "prim": {
+          "samples": [
+            11.859625,
+            13.088333,
+            11.828541,
+            11.797084,
+            13.359708
+          ],
+          "ms": 11.859625,
+          "minMs": 11.797084,
+          "maxMs": 13.359708,
+          "peakBytes": 1000416,
+          "ops": {
+            "edgeChecks": 176468,
+            "heapPush": 13662,
+            "heapPop": 13662,
+            "sortComparisons": 0,
+            "finds": 0,
+            "unions": 0
+          },
+          "valid": true,
+          "result": {
+            "edges": 4038,
+            "weight": 33632,
+            "reached": 4039,
+            "maxDistance": null
+          }
+        },
+        "kruskal": {
+          "samples": [
+            74.363792,
+            73.682625,
+            74.097708,
+            75.561041,
+            74.466166
+          ],
+          "ms": 74.363792,
+          "minMs": 73.682625,
+          "maxMs": 75.561041,
+          "peakBytes": 6346344,
+          "ops": {
+            "edgeChecks": 88181,
+            "heapPush": 0,
+            "heapPop": 0,
+            "sortComparisons": 933470,
+            "finds": 176362,
+            "unions": 4038
+          },
+          "valid": true,
+          "result": {
+            "edges": 4038,
+            "weight": 33632,
+            "reached": 4039,
+            "maxDistance": null
+          }
+        }
+      }
+    }
+  ]
+}

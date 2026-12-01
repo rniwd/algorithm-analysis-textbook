@@ -11,6 +11,7 @@
     { id: "module2", href: "module2.html", title: T("Модуль 2", "Module 2") },
     { id: "sorting", href: "sorting.html", title: T("Сортировки", "Sorting") },
     { id: "grasshopper", href: "grasshopper.html", title: T("Кузнечик", "Grasshopper") },
+    { id: "graphs", href: (EN || KK ? "../" : "") + "graphs.html", title: T("Графы", "Graphs · RU") },
     { id: "glossary", href: "glossary.html", title: T("Глоссарий", "Glossary") },
     { id: "sources", href: "sources.html", title: T("Источники", "Sources") }
   ];
@@ -20,6 +21,7 @@
     module2: T("Модуль 2. Рекурсивные алгоритмы", "Module 2. Recursive algorithms"),
     sorting: T("Сортировки: вставками и слиянием", "Sorting: insertion sort and merge sort"),
     grasshopper: T("Кузнечик на лестнице", "The grasshopper on the stairs"),
+    graphs: T("Графы: Дейкстра, Прим и Крускал", "Graphs: Dijkstra, Prim and Kruskal · RU"),
     glossary: T("Глоссарий", "Glossary"),
     sources: T("Источники", "Sources")
   };
@@ -39,6 +41,7 @@
     html += '</nav><div class="lang-switch" role="group" aria-label="Язык / Тіл / Language">';
     langs.forEach(function (l) {
       if (l[0] === LANG) html += '<span aria-current="true">' + l[1] + "</span>";
+      else if (page === "graphs") html += '<span class="lang-unavailable" aria-disabled="true" title="Этот раздел пока доступен на русском">' + l[1] + "</span>";
       else html += '<a href="' + root + l[2] + file + location.hash + '" hreflang="' + l[0] + '" lang="' + l[0] + '" title="' + l[3] + '">' + l[1] + "</a>";
     });
     html += "</div></div>";

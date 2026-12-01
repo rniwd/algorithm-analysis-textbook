@@ -1,0 +1,129 @@
+/* Graph laboratory: inherits the textbook's typography, surfaces and themes. */
+.graph-page { max-width: 860px; --dijkstra: var(--accent); --prim: #20816c; --kruskal: #ab6522; }
+.graph-page h1 { font-size: clamp(1.9rem, 4vw, 2.65rem); letter-spacing: -.035em; }
+.lang-switch .lang-unavailable { color: var(--muted); background: transparent; cursor: default; }
+.graph-page .lead { max-width: 660px; }
+.gl-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.3rem 0 1.8rem; }
+.gl-tags span { border: 1px solid var(--line); border-radius: 5px; padding: .15rem .55rem; font-size: .875rem; color: var(--muted); }
+.gl-panel { margin: 0; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.gl-controls { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 1rem; }
+.gl-controls label, .gl-chart-toolbar label { display: flex; flex-direction: column; gap: .35rem; }
+.gl-controls label { min-width: 0; }
+.gl-controls select { width: 100%; }
+.graph-page select { min-height: 38px; max-width: 100%; padding: .4rem 1.75rem .4rem .65rem; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23787880' stroke-width='1.5' d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 12px; background-position: right .6rem center; }
+.gl-caption { font-size: .82rem; color: var(--muted); line-height: 1.55; margin: .75rem 0 0; }
+.gl-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 1.1rem 0; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.gl-facts > div { padding-left: 1rem; border-left: 1px solid var(--line); }
+.gl-facts > div:first-child { padding-left: 0; border-left: 0; }
+.gl-facts span { display: block; color: var(--muted); font-size: .82rem; }
+.gl-facts strong { display: block; font-size: 1.5rem; line-height: 1.5; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+.gl-toolbar, .gl-chart-toolbar, .gl-demo-head, .gl-playback, .gl-export { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.gl-toolbar > .primary { margin-left: auto; }
+.gl-segment { display: flex; padding: 3px; border-radius: 6px; background: var(--code-bg); gap: 2px; }
+.gl-segment button { border-color: transparent; background: transparent; padding: .4rem .6rem; font-size: .875rem; }
+.gl-segment button[aria-pressed="true"] { background: var(--surface); color: var(--fg); border-color: var(--line); box-shadow: 0 1px 2px #00000006; }
+.gl-result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0; }
+.gl-result { padding: 1rem; border: 1px solid var(--line); border-top: 2px solid var(--algorithm); border-radius: var(--radius); background: var(--surface); }
+.gl-result h3 { margin: 0 0 .3rem; font-size: 1rem; color: var(--algorithm); }
+.gl-result .gl-task { font-size: .875rem; color: var(--muted); margin: 0 0 .75rem; }
+.gl-time { font-size: 1.8rem; line-height: 1.3; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.gl-time small { font-size: .85rem; font-weight: 400; letter-spacing: 0; }
+.gl-result dl { font-size: .875rem; margin: .8rem 0; }
+.gl-result dl > div { display: flex; justify-content: space-between; gap: .35rem; margin: .25rem 0; }
+.gl-result dt { color: var(--muted); }
+.gl-result dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
+.gl-valid { color: var(--ok); font-size: .875rem; }
+.gl-invalid { color: var(--bad); font-size: .875rem; }
+.gl-takeaway { background: var(--accent-soft); border-radius: 6px; padding: .75rem 1rem; font-size: .88rem; }
+.gl-chart-toolbar { justify-content: space-between; margin: 1.6rem 0 .85rem; }
+.gl-chart-toolbar label { flex-direction: row; align-items: center; }
+.gl-legend { display: flex; gap: .85rem; font-size: .875rem; }
+.gl-legend span::before { content: ""; display: inline-block; width: 15px; height: 3px; background: currentColor; vertical-align: middle; margin-right: .3rem; }
+.gl-dijkstra { color: var(--dijkstra); }
+.gl-prim { color: var(--prim); }
+.gl-kruskal { color: var(--kruskal); }
+.gl-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.gl-charts .gl-panel { padding: 1rem .7rem .3rem; }
+.gl-charts figcaption { margin: 0 .3rem; color: var(--fg); text-align: left; }
+.gl-charts figcaption strong { display: block; font-size: .95rem; }
+.gl-charts figcaption span { display: block; font-size: .8125rem; color: var(--muted); margin-top: .15rem; }
+.gl-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gl-chart text { fill: var(--muted); font: 14px var(--font); }
+.gl-chart .gl-grid { stroke: var(--line); stroke-width: 1; }
+.gl-chart polyline { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+.gl-chart circle { stroke: var(--surface); stroke-width: 1.5; }
+.gl-chart circle:hover { r: 6; }
+.gl-chart-data { margin-top: .75rem; }
+.gl-operations { font-size: .85rem; }
+.gl-operations th { font-size: .875rem; }
+.gl-operations td { vertical-align: middle; white-space: nowrap; }
+.gl-export { justify-content: flex-end; font-size: .82rem; }
+.gl-demo-head { justify-content: space-between; }
+.gl-demo-head .gl-caption { margin: 0; }
+.gl-demo-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(140px, 1fr); align-items: center; gap: 1.5rem; padding: 1.3rem 0; }
+.gl-graph svg { display: block; width: 100%; height: auto; }
+.gl-edge { stroke: var(--line); stroke-width: 2; transition: stroke .2s, stroke-width .2s; }
+.gl-edge.selected { stroke: var(--algorithm); stroke-width: 3.5; }
+.gl-edge.rejected { stroke: var(--bad); stroke-dasharray: 5 4; }
+.gl-weight { font: 14px var(--mono); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 9px; stroke-linejoin: round; }
+.gl-node { fill: var(--surface); stroke: var(--line); stroke-width: 2; transition: fill .2s, stroke .2s; }
+.gl-node.visited { stroke: var(--algorithm); fill: var(--accent-soft); }
+.gl-node.active { fill: var(--algorithm); stroke: var(--algorithm); }
+.gl-node-label { font: 600 16px var(--font); fill: var(--fg); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.gl-node-label.active { fill: var(--surface); }
+.gl-node-distance { font: 13px var(--mono); fill: var(--muted); text-anchor: middle; }
+.gl-demo-goal { font-weight: 600; font-size: .95rem; }
+.gl-demo-info table { margin: 0; font-size: .875rem; }
+.gl-demo-info td, .gl-demo-info th { padding: .15rem .35rem; }
+.gl-demo-info .gl-demo-number { font-size: 2rem; letter-spacing: -.04em; line-height: 1.3; }
+.gl-demo-status { min-height: 3.5em; margin: 0 0 .6rem; font-size: .88rem; padding: .65rem .8rem; border-radius: 5px; background: var(--code-bg); }
+.gl-playback { border-top: 1px solid var(--line); padding-top: .85rem; }
+.gl-playback input { flex: 1; min-width: 80px; width: 100%; }
+.gl-playback output { color: var(--muted); font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gl-playback label { display: flex; align-items: center; gap: .35rem; font-size: .8rem; }
+.gl-playback select { font-size: .8rem; min-height: 32px; }
+.gl-formula { font-family: var(--mono); font-size: .85em; }
+.gl-equations { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); margin: 1.5rem 0; }
+.gl-equations > div { padding: 1rem .8rem; }
+.gl-equations > div + div { border-left: 1px solid var(--line); }
+.gl-equations span { color: var(--muted); font-size: .8rem; }
+.gl-equations p { margin: .5rem 0 0; font-size: .85rem; }
+.gl-method > li { margin-bottom: 1.1rem; }
+.gl-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.graph-page progress { width: 100%; height: 5px; accent-color: var(--accent); margin-top: .8rem; }
+[hidden] { display: none !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .graph-page { --prim: #70c7b0; --kruskal: #e3a565; } }
+:root[data-theme="dark"] .graph-page { --prim: #70c7b0; --kruskal: #e3a565; }
+@media (max-width: 1100px) { .gl-controls { gap: .6rem; } .gl-toolbar > .primary { margin-left: 0; } }
+@media (max-width: 600px) {
+  .gl-panel { padding: 1rem; }
+  .gl-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gl-controls label:first-child { grid-column: 1 / -1; }
+  .gl-result-grid { grid-template-columns: 1fr; gap: .6rem; }
+  .gl-result { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; }
+  .gl-result h3 { grid-column: 1; }
+  .gl-result .gl-task { grid-column: 1; margin-bottom: .3rem; }
+  .gl-result .gl-time { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 1.65rem; }
+  .gl-result dl { grid-column: 1 / -1; grid-row: 3; margin: .5rem 0; }
+  .gl-result .gl-valid { grid-column: 1 / -1; margin-top: .5rem; }
+  .gl-charts { grid-template-columns: 1fr; }
+  .gl-demo-grid { grid-template-columns: 1fr; gap: .5rem; }
+  .gl-demo-info { padding: .5rem 0; }
+  .gl-demo-info table { max-width: 290px; }
+  .gl-demo-info table tr { display: inline-table; width: 25%; }
+  .gl-demo-info table th, .gl-demo-info table td { display: table-cell; }
+  .gl-demo-goal { margin-bottom: .5rem; }
+  .gl-playback input { order: 1; flex-basis: 65%; }
+  .gl-playback output { order: 2; }
+  .gl-equations { grid-template-columns: 1fr; }
+  .gl-equations > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .gl-chart-toolbar { align-items: flex-start; gap: .8rem; }
+  .gl-operations { min-width: 630px; }
+  .gl-export { justify-content: flex-start; }
+  .gl-facts strong { font-size: clamp(1rem, 5vw, 1.3rem); white-space: nowrap; }
+  .gl-facts > div { padding-left: .5rem; }
+  .graph-page table { min-width: 600px; }
+  .gl-demo-info table { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .gl-edge, .gl-node { transition: none; } }
+@media print { .gl-toolbar, .gl-playback, .gl-export { display: none; } .gl-charts { break-inside: avoid; } }

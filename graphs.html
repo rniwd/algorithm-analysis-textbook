@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Графы: Дейкстра, Прим, Крускал — 3AM</title>
+<meta name="description" content="Интерактивное сравнение Дейкстры, Прима и Крускала на реальных графах SNAP: время, память, масштабируемость, плотность, операции и корректность.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/graphs.css">
+<script defer src="data/graphs/snap-data.js"></script>
+<script defer src="data/graphs/benchmark.js"></script>
+<script defer src="assets/viz/graphs-engine.js"></script>
+<script defer src="assets/viz/graphs.js"></script>
+<script defer src="assets/nav.js"></script>
+</head>
+<body data-page="graphs">
+<div class="layout">
+<nav class="toc" aria-label="Разделы страницы"></nav>
+<main class="graph-page">
+<p class="kicker">Практикум · жадные алгоритмы на графах</p>
+<h1>Один граф. Три алгоритма.</h1>
+<p class="lead">Дейкстра, Прим и Крускал: наблюдаем за шагами, запускаем на реальных сетях и сравниваем затраты.</p>
+<div class="gl-tags"><span>3 алгоритма</span><span>3 датасета SNAP</span><span>45 экспериментов Python</span></div>
+<div class="def"><p><strong>Две разные задачи.</strong> Дейкстра минимизирует расстояние от одной вершины до каждой другой. Прим и Крускал минимизируют суммарный вес рёбер, соединяющих все вершины. Сравниваем ресурсы; качество результата проверяем отдельно по каждой задаче.</p></div>
+
+<h2 id="experiment">Лаборатория SNAP</h2>
+<p>Выберите сеть, размер и долю рёбер. В отчёте — реальные замеры Python. Кнопка запуска выполнит новую серию на вашем устройстве.</p>
+<section class="gl-panel" aria-label="Параметры эксперимента">
+<div class="gl-controls">
+<label>Датасет<select id="gl-dataset"><option value="grqc">ca-GrQc · научные связи</option><option value="hepth">ca-HepTh · научные связи</option><option value="facebook">Facebook · социальная сеть</option></select></label>
+<label>Вершины<select id="gl-size"><option value="250">250</option><option value="500">500</option><option value="1000">1 000</option><option value="2000">2 000</option><option value="0" selected>Вся компонента</option></select></label>
+<label>Доля рёбер<select id="gl-fraction"><option value="0.25">25 % · минимум V − 1</option><option value="0.5">50 %</option><option value="1" selected>100 %</option></select></label>
+</div>
+<p id="gl-source" class="gl-caption"></p>
+<div class="gl-facts" aria-label="Размер выбранного графа"><div><span>Вершины · V</span><strong id="gl-v">—</strong></div><div><span>Рёбра · E</span><strong id="gl-e">—</strong></div><div><span>Плотность · ρ</span><strong id="gl-density">—</strong></div></div>
+<div class="gl-toolbar"><div class="gl-segment" role="group" aria-label="Источник результатов"><button id="gl-python" type="button" aria-pressed="true">Python · отчёт</button><button id="gl-browser" type="button" aria-pressed="false" disabled>Браузер · замеры</button></div><button id="gl-run" class="primary" type="button">Запустить в браузере</button><button id="gl-cancel" type="button" hidden>Отменить</button></div>
+<progress id="gl-progress" max="1" value="0" hidden aria-label="Прогресс экспериментов"></progress>
+<p id="gl-status" class="gl-caption" role="status" aria-live="polite">Загружаем данные…</p>
+<noscript><p class="def">Для графиков и экспериментов включите JavaScript. Описание алгоритмов и методика ниже доступны без него. <a href="data/graphs/benchmark.json">Скачать измеренный отчёт</a>.</p></noscript>
+</section>
+
+<div id="gl-results" class="gl-result-grid" aria-label="Результаты трёх алгоритмов"></div>
+<p id="gl-conclusion" class="gl-takeaway"></p>
+<div class="gl-chart-toolbar"><label>Показатель<select id="gl-metric"><option value="ms">Время · мс</option><option value="peakBytes">Пиковая память · МиБ</option><option value="edgeChecks">Проверки рёбер</option></select></label><div class="gl-legend"><span class="gl-dijkstra">Дейкстра</span><span class="gl-prim">Прим</span><span class="gl-kruskal">Крускал</span></div></div>
+<div class="gl-charts"><figure class="gl-panel"><figcaption><strong>Рост графа</strong><span>Одна сеть и доля рёбер, разное число вершин</span></figcaption><div id="gl-scale-chart" class="gl-chart"></div></figure><figure class="gl-panel"><figcaption><strong>Влияние плотности</strong><span>Одно число вершин, разное число рёбер</span></figcaption><div id="gl-density-chart" class="gl-chart"></div></figure></div>
+<details class="gl-chart-data"><summary>Числовые данные графиков</summary><div class="body table-wrap" id="gl-chart-table"></div></details>
+
+<h3 id="operations">Что происходит внутри</h3>
+<p class="small muted">Счётчики относятся к одному запуску на выбранном графе. Прочерк означает, что операция в алгоритме не используется.</p>
+<div class="table-wrap"><table class="gl-operations"><caption class="gl-sr-only">Операции алгоритмов на выбранном графе</caption><thead><tr><th>Алгоритм</th><th class="num">Проверки рёбер</th><th class="num">Очередь<br>добавить / извлечь</th><th class="num">Сравнения<br>сортировки</th><th class="num">DSU<br>find / union</th></tr></thead><tbody id="gl-ops"></tbody></table></div>
+<div class="gl-export"><button id="gl-export" type="button">Скачать CSV</button><a href="data/graphs/benchmark.json" download>Полный отчёт Python · JSON</a></div>
+
+<h2 id="animation">Посмотреть по шагам</h2>
+<p>Небольшой учебный граф помогает увидеть разницу задач. Это отдельный пример с 8 вершинами, а замеры выше используют реальные сети SNAP.</p>
+<section class="gl-panel gl-demo" aria-label="Пошаговая визуализация алгоритмов">
+<div class="gl-demo-head"><div id="gl-algorithms" class="gl-segment" role="group" aria-label="Алгоритм анимации"><button type="button" data-algorithm="dijkstra" aria-pressed="true">Дейкстра</button><button type="button" data-algorithm="prim" aria-pressed="false">Прим</button><button type="button" data-algorithm="kruskal" aria-pressed="false">Крускал</button></div><span class="gl-caption">Источник / старт: A</span></div>
+<div class="gl-demo-grid"><div id="gl-graph" class="gl-graph"></div><div class="gl-demo-info"><p id="gl-demo-goal" class="gl-demo-goal"></p><div id="gl-demo-state"></div><p id="gl-demo-note" class="gl-caption"></p></div></div>
+<p id="gl-demo-status" class="gl-demo-status" role="status" aria-live="polite"></p>
+<div class="gl-playback"><button id="gl-play" class="primary" type="button">Пуск</button><button id="gl-step" type="button">Шаг</button><button id="gl-reset" type="button">Сначала</button><label for="gl-timeline" class="gl-sr-only">Шаг алгоритма</label><input id="gl-timeline" type="range" min="0" max="8" value="0"><output id="gl-step-count" for="gl-timeline">0 / 8</output><label>Темп<select id="gl-speed"><option value="1200">Медленно</option><option value="650" selected>Обычно</option><option value="250">Быстро</option></select></label></div>
+<p class="gl-caption">Число на ребре — его вес. Цветом выделены уже выбранные рёбра; пунктиром — ребро, отклонённое Крускалом.</p>
+</section>
+
+<h2 id="theory">Коротко об алгоритмах</h2>
+<div class="table-wrap"><table><thead><tr><th>Критерий</th><th>Дейкстра</th><th>Прим</th><th>Крускал</th></tr></thead><tbody>
+<tr><th scope="row">Что находит</th><td>Кратчайшие пути от источника</td><td>Минимальный остов</td><td>Минимальный остов</td></tr>
+<tr><th scope="row">Жадный выбор</th><td>Вершина с наименьшим известным расстоянием</td><td>Самое лёгкое ребро из дерева наружу</td><td>Самое лёгкое ребро, не создающее цикл</td></tr>
+<tr><th scope="row">Структуры</th><td>Списки смежности, бинарная куча</td><td>Списки смежности, бинарная куча</td><td>Сортировка, DSU со сжатием путей и рангами</td></tr>
+<tr><th scope="row">Время¹</th><td><span class="gl-formula">O((V + E) log V)</span></td><td><span class="gl-formula">O((V + E) log V)</span></td><td><span class="gl-formula">O(E log E)</span></td></tr>
+<tr><th scope="row">Доп. память¹</th><td>O(V + E)</td><td>O(V + E)</td><td>O(V + E)</td></tr>
+<tr><th scope="row">Условие по весам</th><td>Неотрицательные</td><td>В том числе отрицательные</td><td>В том числе отрицательные</td></tr>
+</tbody></table></div>
+<p class="gl-caption">¹ Для реализованных версий на простом неориентированном графе. В куче сохраняются устаревшие записи, поэтому её размер может достигать O(E). Крускал создаёт отсортированную копию рёбер. Хранение входного графа не входит в дополнительную память.</p>
+<div class="gl-equations"><div><span>Дейкстра · обновить расстояние</span><p class="gl-formula">d[v] ← min(d[v], d[u] + w(u, v))</p></div><div><span>Прим и Крускал · цель остова</span><p class="gl-formula">W(T) = Σ<sub>e ∈ T</sub> w(e) → min</p></div></div>
+<p><strong>Почему дерево Дейкстры может быть тяжелее?</strong> Оно сохраняет кратчайший путь от источника до каждой вершины. В минимальном остове путь между двумя вершинами может быть длиннее, зато сумма весов всех рёбер минимальна.</p>
+<p><strong>Плотный граф:</strong> число рёбер близко к V². Для Дейкстры и Прима существует версия с матрицей за O(V²), которая может быть выгоднее кучи. Здесь сравниваются конкретные реализации со списками смежности. Даже Facebook в этом эксперименте остаётся разреженным графом; уменьшение доли рёбер показывает влияние плотности внутри выбранной сети.</p>
+
+<h2 id="method">Данные и методика</h2>
+<div class="table-wrap"><table><caption>Исходные сети SNAP · статистика до очистки</caption><thead><tr><th>Сеть</th><th class="num">Вершины</th><th class="num">Рёбра</th><th>Связи</th></tr></thead><tbody><tr><td><a href="https://snap.stanford.edu/data/ca-GrQc.html" target="_blank" rel="noopener">ca-GrQc</a></td><td class="num">5 242</td><td class="num">14 496</td><td>Соавторство · общая теория относительности</td></tr><tr><td><a href="https://snap.stanford.edu/data/ca-HepTh.html" target="_blank" rel="noopener">ca-HepTh</a></td><td class="num">9 877</td><td class="num">25 998</td><td>Соавторство · теоретическая физика</td></tr><tr><td><a href="https://snap.stanford.edu/data/ego-Facebook.html" target="_blank" rel="noopener">Facebook</a></td><td class="num">4 039</td><td class="num">88 234</td><td>Анонимизированные социальные связи</td></tr></tbody></table></div>
+<ol class="steps gl-method">
+<li><strong>Один и тот же граф для всех.</strong> Удаляем петли и дубли неориентированных рёбер, берём крупнейшую связную компоненту. Перенумеровываем вершины в порядке BFS от вершины с максимальной степенью; при равенстве выбираем меньший исходный ID. Размер — префикс этого порядка. Источник Дейкстры и старт Прима — вершина 0.</li>
+<li><strong>Веса добавлены искусственно.</strong> В этих файлах SNAP нет весов: назначаем каждому ребру фиксированный вес от 1 до 100 по исходным ID. Это учебная модель стоимости, а не расстояния или сила социальных связей. Правило приведено в коде и одинаково во всех запусках.</li>
+<li><strong>Плотность меняем без разрыва сети.</strong> Сохраняем BFS-дерево; остальные рёбра выбираем в фиксированном порядке хеша. Число оставленных рёбер: max(V − 1, round(pE)), где p — выбранная доля, E — число рёбер до прореживания. Поэтому фактическая доля иногда больше выбранной. Плотность простого неориентированного графа: <span class="gl-formula">ρ = 2E / (V(V − 1))</span>.</li>
+<li><strong>Время — отдельно от подготовки.</strong> Один прогрев и 5 повторов, на графиках — медиана. Порядок алгоритмов циклически меняется. Сортировка Крускала входит во время. Чтение файлов, построение графа, проверка ответа и анимация исключены. Счётчики операций включены в измеряемые реализации, поэтому результаты характеризуют именно этот код.</li>
+<li><strong>Память — отдельный запуск Python.</strong> <code>tracemalloc</code> измеряет пиковые дополнительные выделения Python во время алгоритма, включая результат, кучу и сортировку. Входной граф уже создан. Это не полный RSS процесса; 1 МиБ = 1 048 576 байт. Во время замеров скорости трассировка памяти отключена. В браузере этот показатель недоступен.</li>
+<li><strong>Корректность — по задаче.</strong> Для Дейкстры проверяем нулевое расстояние источника, все неравенства релаксации и точные расстояния вдоль дерева предков. Положительные веса исключают цикл предков. Для каждого остова проверяем рёбра исходного графа, связность, отсутствие циклов и V − 1 ребро, затем свойство цикла: любое ребро графа не легче максимального ребра на пути в остове. Дополнительно сравниваем веса Прима и Крускала.</li>
+</ol>
+<details><summary>Как читать счётчики операций</summary><div class="body"><p>«Проверки рёбер» — просмотр записи смежности у Дейкстры и Прима (у неориентированного ребра их две), у Крускала — рассмотрение ребра после сортировки до завершения остова. Очередь считает все добавления и извлечения, включая устаревшие записи. «Сравнения сортировки» — вызовы компаратора; число зависит от движка. DSU: <code>find</code> — число вызовов поиска корня, <code>union</code> — только успешные объединения. Эти разные операции не складываются в единый рейтинг.</p></div></details>
+<details><summary>Повторить измерения и посмотреть код</summary><div class="body"><p>В корне папки <code>8</code> выполните:</p><pre><code>python3 code/graphs/benchmark.py --repeats 5</code></pre><p>Нужны Python 3 и <code>curl</code>; сторонних Python-библиотек нет. Архивы уже сохранены в <code>data/graphs/raw/</code>. При их отсутствии скрипт скачает файлы с SNAP. Он пересоздаёт наборы данных и отчёт; SHA-256 архивов хранится в данных.</p><p><a href="code/graphs/benchmark.py">Реализации и замеры Python</a> · <a href="assets/viz/graphs-engine.js">Алгоритмы JavaScript</a> · <a href="code/graphs/README.md">Описание эксперимента</a></p><p id="gl-environment" class="gl-caption"></p></div></details>
+<p class="small muted">Результаты зависят от реализации, устройства и среды исполнения. Время Python и JavaScript показано раздельно. Выборка BFS связная, но не случайная; по этим трём сетям нельзя делать вывод обо всех типах графов.</p>
+</main>
+</div>
+</body>
+</html>
