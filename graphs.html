@@ -3,45 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MathOverflow: Дейкстра, Прим, Крускал — 3AM</title>
-<meta name="description" content="Интерактивное исследование Дейкстры, Прима и Крускала на реальном MathOverflow из Stanford SNAP: время, операции, масштабируемость, модели весов, SPT и MST.">
+<title>Дейкстра, Прим и Крускал — 3AM</title>
+<meta name="description" content="Три жадных алгоритма: понятные объяснения, псевдокод, пошаговая анимация и сравнение сложности и масштабируемости.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/graphs.css">
-<link rel="stylesheet" href="assets/mathoverflow.css">
-<script defer src="data/graphs/mathoverflow-meta.js"></script>
-<script defer src="data/graphs/mathoverflow-reference.js"></script>
 <script defer src="assets/viz/graphs-engine.js"></script>
 <script defer src="assets/viz/graphs-demo.js"></script>
-<script defer src="assets/viz/mathoverflow-engine.js"></script>
-<script defer src="assets/viz/graphs.js?v=mathoverflow-1"></script>
+<script defer src="assets/viz/graphs.js?v=lesson-2"></script>
 <script defer src="assets/nav.js"></script>
 </head>
 <body data-page="graphs">
 <div class="layout">
 <nav class="toc" aria-label="Разделы страницы"></nav>
 <main class="graph-page">
-<p class="kicker">Практикум · жадные алгоритмы · Stanford SNAP</p>
-<h1>От шага алгоритма<br>к исследованию сети.</h1>
-<p class="lead">Изучаем Дейкстру, Прима и Крускала, затем сравниваем их на реальных взаимодействиях пользователей MathOverflow.</p>
-<div class="gl-tags"><span>Один реальный датасет</span><span>Шесть экспериментов</span><span>Воспроизводимые результаты</span></div>
-<div class="def"><p><strong>Две задачи, три алгоритма.</strong> Дейкстра решает Single-Source Shortest Path (SSSP): минимизирует расстояние от источника до каждой вершины. Прим и Крускал решают Minimum Spanning Tree (MST): минимизируют суммарный вес остова. Ресурсы можно сопоставлять у всех трёх; оптимальность остовов — у Прима и Крускала.</p></div>
+<p class="kicker">Жадные алгоритмы · графы</p>
+<h1>Дейкстра, Прим и Крускал</h1>
+<p class="lead">Как выбирается следующий шаг, что получается в результате и как растут затраты при увеличении графа.</p>
+<div class="def"><p><strong>Дейкстра ищет кратчайшие пути от одной вершины.</strong> Прим и Крускал строят минимальный остов — соединяют все вершины с наименьшей суммой весов. Это разные задачи.</p></div>
 
-<h2 id="dijkstra">Дейкстра · кратчайшие пути</h2>
-<p>Извлекаем из бинарной кучи ближайшую ещё не обработанную вершину и улучшаем расстояния до её соседей. При неотрицательных весах извлечённое актуальное расстояние окончательно. Результат — расстояния и дерево кратчайших путей, SPT.</p>
-<div class="gl-equations"><div><span>Обновление расстояния</span><p class="gl-formula">d[v] ← min(d[v], d[u] + w(u, v))</p></div><div><span>Стоимость реализации</span><p class="gl-formula">O((V + E) log V) · память O(V + E)</p></div></div>
-<p class="small muted">Применения: маршрутизация, поиск доступности и кратчайших маршрутов. Здесь используются списки смежности и куча с ленивым удалением устаревших записей.</p>
+<h2 id="algorithms">Как работают алгоритмы</h2>
+<h3 id="dijkstra">Дейкстра · ближайшая вершина</h3>
+<p>Начинаем с источника s. Выбираем вершину с наименьшим известным расстоянием и пробуем улучшить пути через неё к соседям. Веса должны быть неотрицательными.</p>
+<p class="gl-formula lesson-formula">d[v] ← min(d[v], d[u] + w(u, v))</p>
+<details class="lesson-code"><summary>Псевдокод Дейкстры</summary><div class="body"><pre class="lesson-pseudo" aria-label="Псевдокод Дейкстры"><code>d[s] ← 0; остальные расстояния ← ∞
+добавить (0, s) в очередь с приоритетом
+пока очередь не пуста:
+    извлечь (расстояние, u) с наименьшим приоритетом
+    если запись устарела: пропустить её
+    для каждого ребра (u, v, w):
+        если d[u] + w &lt; d[v]:
+            d[v] ← d[u] + w; parent[v] ← u
+            добавить (d[v], v) в очередь
+вернуть расстояния и дерево предков</code></pre></div></details>
 
-<h2 id="prim">Прим · растим один остов</h2>
-<p>Начинаем с одной вершины. На каждом шаге подключаем новую вершину самым лёгким ребром на границе дерева. В куче хранится лучшая известная стоимость подключения каждой вершины; старые записи пропускаются.</p>
-<p class="small muted">Время O((V + E) log V), дополнительная память O(V + E). Применения: проектирование сети с минимальной суммарной стоимостью связей. Стартовая вершина может менять порядок и структуру при равных весах, но не оптимальный вес MST.</p>
+<h3 id="prim">Прим · самое дешёвое подключение</h3>
+<p>Растим одно дерево от стартовой вершины. На каждом шаге подключаем новую вершину самым лёгким ребром на границе дерева. Ключ key[v] — стоимость лучшего подключения.</p>
+<details class="lesson-code"><summary>Псевдокод Прима</summary><div class="body"><pre class="lesson-pseudo" aria-label="Псевдокод Прима"><code>key[s] ← 0; остальные ключи ← ∞
+добавить (0, s) в очередь; дерево T ← ∅
+пока очередь не пуста:
+    извлечь вершину u с наименьшим ключом
+    если u уже добавлена: пропустить её
+    добавить u и её ребро подключения (если есть) в T
+    для каждого ребра (u, v, w), где v ещё вне T:
+        если w &lt; key[v]:
+            key[v] ← w; parent[v] ← u
+            добавить (key[v], v) в очередь
+вернуть T</code></pre></div></details>
 
-<h2 id="kruskal">Крускал · соединяем компоненты</h2>
-<p>Сортируем рёбра по весу и добавляем очередное ребро, если оно соединяет разные компоненты. DSU со сжатием путей и объединением по рангу быстро определяет, возникнет ли цикл. Начальная вершина не нужна.</p>
-<div class="gl-equations"><div><span>Общая цель Прима и Крускала</span><p class="gl-formula">W(T) = Σ<sub>e ∈ T</sub> w(e) → min</p></div><div><span>Стоимость Крускала</span><p class="gl-formula">O(E log E + V) · память O(V + E)</p></div></div>
-<p class="small muted">Применения: минимальные соединяющие сети и кластеризация. Сортировка входит во время алгоритма и измеряется также отдельно.</p>
+<h3 id="kruskal">Крускал · самое лёгкое ребро без цикла</h3>
+<p>Сначала сортируем все рёбра по весу. Берём ребро, если оно соединяет разные компоненты. Для проверки используем DSU — структуру непересекающихся множеств.</p>
+<details class="lesson-code"><summary>Псевдокод Крускала</summary><div class="body"><pre class="lesson-pseudo" aria-label="Псевдокод Крускала"><code>отсортировать рёбра по возрастанию веса
+создать отдельное множество для каждой вершины
+дерево T ← ∅
+для каждого ребра (u, v, w) в отсортированном порядке:
+    если find(u) ≠ find(v):
+        добавить ребро в T
+        union(u, v)
+    если в T уже V − 1 рёбер: остановиться
+вернуть T</code></pre></div></details>
+<p class="gl-caption">Псевдокод Прима и Крускала записан для связного неориентированного графа. Если граф несвязный, Крускал получает лес, а Прим нужно перезапускать для остальных компонент.</p>
+
 <h2 id="animation">Посмотреть по шагам</h2>
-<p>Небольшой учебный граф помогает увидеть разницу задач. Это отдельный пример с 8 вершинами, а замеры выше используют реальные сети SNAP.</p>
+<p>Один учебный граф с восемью вершинами. Переключайте алгоритм и наблюдайте, какие рёбра он выбирает.</p>
 <section class="gl-panel gl-demo" aria-label="Пошаговая визуализация алгоритмов">
 <div class="gl-demo-head"><div id="gl-algorithms" class="gl-segment" role="group" aria-label="Алгоритм анимации"><button type="button" data-algorithm="dijkstra" aria-pressed="true">Дейкстра</button><button type="button" data-algorithm="prim" aria-pressed="false">Прим</button><button type="button" data-algorithm="kruskal" aria-pressed="false">Крускал</button></div><span class="gl-caption">Источник / старт: A</span></div>
 <div class="gl-demo-grid"><div id="gl-graph" class="gl-graph"></div><div class="gl-demo-info"><p id="gl-demo-goal" class="gl-demo-goal"></p><div id="gl-demo-state"></div><p id="gl-demo-note" class="gl-caption"></p></div></div>
@@ -49,112 +73,34 @@
 <div class="gl-playback"><button id="gl-play" class="primary" type="button">Пуск</button><button id="gl-step" type="button">Шаг</button><button id="gl-reset" type="button">Сначала</button><label for="gl-timeline" class="gl-sr-only">Шаг алгоритма</label><input id="gl-timeline" type="range" min="0" max="8" value="0"><output id="gl-step-count" for="gl-timeline">0 / 8</output><label>Темп<select id="gl-speed"><option value="1200">Медленно</option><option value="650" selected>Обычно</option><option value="250">Быстро</option></select></label></div>
 <p class="gl-caption">Число на ребре — его вес. Цветом выделены уже выбранные рёбра; пунктиром — ребро, отклонённое Крускалом.</p>
 </section>
-
-
-<h2 id="theory">Теоретическое сравнение</h2>
-<div class="table-wrap"><table class="mo-theory"><caption>Свойства фактически используемых реализаций</caption><thead><tr><th>Критерий</th><th>Дейкстра</th><th>Прим</th><th>Крускал</th></tr></thead><tbody>
-<tr><th scope="row">Задача</th><td>SSSP: пути от одного источника</td><td>MST: минимальный остов</td><td>MST: минимальный остов</td></tr>
-<tr><th scope="row">Целевая функция</th><td>Минимум длины пути s–v для каждого v</td><td colspan="2">Минимум суммы весов выбранных рёбер</td></tr>
-<tr><th scope="row">Жадный выбор</th><td>Минимальное известное расстояние</td><td>Минимальный ключ подключения к дереву</td><td>Легчайшее ребро без цикла</td></tr>
-<tr><th scope="row">Время</th><td>O((V + E) log V)</td><td>O((V + E) log V)</td><td>O(E log E + V); для связного графа O(E log E)</td></tr>
-<tr><th scope="row">Доп. память</th><td>O(V + E), включая очередь и результат</td><td>O(V + E), включая очередь и результат</td><td>O(V + E), включая сортировку и DSU</td></tr>
-<tr><th scope="row">Структуры</th><td>Списки смежности, бинарная min-heap</td><td>Списки смежности, бинарная min-heap</td><td>Индексы рёбер, сортировка, DSU</td></tr>
-<tr><th scope="row">Стартовая вершина</th><td>Нужна; определяет расстояния</td><td>Нужна; вес MST не зависит от старта</td><td>Не нужна</td></tr>
-<tr><th scope="row">Отрицательные веса</th><td>Не поддерживаются</td><td>Допустимы в задаче MST</td><td>Допустимы в задаче MST</td></tr>
-<tr><th scope="row">Ориентированный граф</th><td>Алгоритм применим</td><td>Стандартный алгоритм MST не применим</td><td>Стандартный алгоритм MST не применим</td></tr>
-<tr><th scope="row">Несвязный граф</th><td>Недостижимым вершинам соответствует ∞</td><td>Эта версия обходит компоненту старта; для леса нужен перезапуск</td><td>Получает минимальный остовный лес</td></tr>
-<tr><th scope="row">Гарантия</th><td>Кратчайшие пути при неотрицательных весах</td><td>Минимальный вес остова</td><td>Минимальный вес остова</td></tr>
-<tr><th scope="row">Результат</th><td>Массив расстояний, SPT</td><td>MST (на связном входе)</td><td>MST или лес</td></tr>
-<tr><th scope="row">Несколько оптимумов</th><td>Возможны разные равные кратчайшие пути</td><td colspan="2">При равных весах возможны разные MST с одинаковой суммой</td></tr>
-<tr><th scope="row">Применения</th><td>Маршрутизация, логистика</td><td>Проектирование связных сетей</td><td>Соединяющие сети, кластеризация</td></tr>
+<h2 id="theory">Базовое сравнение</h2>
+<p>V — число вершин, E — число рёбер. Ниже сравниваются реализации со списками смежности, бинарной кучей у Дейкстры и Прима и DSU у Крускала.</p>
+<div class="table-wrap"><table class="lesson-comparison"><thead><tr><th>Критерий</th><th>Дейкстра</th><th>Прим</th><th>Крускал</th></tr></thead><tbody>
+<tr><th scope="row">Задача</th><td>Кратчайшие пути от источника</td><td>Минимальный остов</td><td>Минимальный остов</td></tr>
+<tr><th scope="row">Жадный выбор</th><td>Ближайшая вершина</td><td>Самое дешёвое подключение к дереву</td><td>Самое лёгкое ребро без цикла</td></tr>
+<tr><th scope="row">Время</th><td>O((V + E) log V)</td><td>O((V + E) log V)</td><td>O(E log E + V)</td></tr>
+<tr><th scope="row">Доп. память</th><td>O(V + E)</td><td>O(V + E)</td><td>O(V + E)</td></tr>
+<tr><th scope="row">Основная структура</th><td>Очередь с приоритетом</td><td>Очередь с приоритетом</td><td>Сортировка и DSU</td></tr>
+<tr><th scope="row">Стартовая вершина</th><td>Нужна; определяет пути</td><td>Нужна; вес остова от неё не зависит</td><td>Не нужна</td></tr>
+<tr><th scope="row">Отрицательные веса</th><td>Недопустимы</td><td>Допустимы</td><td>Допустимы</td></tr>
 </tbody></table></div>
-<p class="gl-caption">Таблица различает свойства алгоритмов и границы кода лаборатории: все её входы — связные простые неориентированные графы с положительными весами. Размер ленивой кучи может достигать O(E). Время и память входного графа в дополнительную память не включаются. Для плотных графов матричные версии Дейкстры и Прима за O(V²) могут быть выгоднее; они здесь не измеряются.</p>
-<p><strong>Почему SPT бывает тяжелее MST?</strong> Дерево Дейкстры сохраняет кратчайший путь от источника до каждой вершины. В минимальном остове эти пути могут быть длиннее, зато сумма весов всех рёбер минимальна. Универсального победителя у задач с разными целями нет.</p>
+<p class="gl-caption">Это оценки для используемых версий: куча хранит устаревшие записи и может вырасти до O(E), Крускал создаёт отсортированную копию рёбер. Память результата включена, входного графа — исключена.</p>
+<div class="gl-equations"><div><span>Дейкстра · цель для каждой вершины v</span><p class="gl-formula">d(s, v) = min Σ w(e) по путям s → v</p></div><div><span>Прим и Крускал · цель всего дерева</span><p class="gl-formula">W(T) = Σ<sub>e ∈ T</sub> w(e) → min</p></div></div>
+<p><strong>Почему дерево Дейкстры может быть тяжелее?</strong> Оно сохраняет кратчайший путь до каждой вершины. У минимального остова меньше общая стоимость, но путь между двумя вершинами может оказаться длиннее. На учебном графе выше вес дерева путей — 17, минимального остова — 14.</p>
 
-<h2 id="dataset">Датасет · Stanford SNAP MathOverflow</h2>
-<p>Реальная сеть взаимодействий пользователей математического сообщества <a href="https://snap.stanford.edu/data/sx-mathoverflow.html" target="_blank" rel="noopener">MathOverflow в коллекции Stanford SNAP</a>. Используется объединённый файл <code>sx-mathoverflow.txt.gz</code>: ответы на вопросы, комментарии к вопросам и комментарии к ответам.</p>
-<div id="mo-dataset-stats" class="mo-stats"></div>
-<dl class="mo-definitions"><div><dt>Вершина</dt><dd>Пользователь; исходный ID соответствует OwnerUserId из дампа Stack Exchange.</dd></div><div><dt>Направленное ребро</dt><dd>Пользователь SRC ответил пользователю DST или оставил комментарий к его вопросу/ответу. Объединённый файл не содержит столбца типа взаимодействия.</dd></div><div><dt>Временная метка</dt><dd>UNIXTS — время события в секундах с начала эпохи Unix. Повторные строки пары — отдельные события; они учитываются в частоте.</dd></div><div><dt>Тип исходных данных</dt><dd>Ориентированный временной мультиграф. После обработки — статический взвешенный неориентированный простой граф.</dd></div><div><dt>Период</dt><dd id="mo-period"></dd></div></dl>
-<details><summary>Реальные строки и структура исходного файла</summary><div class="body"><pre id="mo-raw-lines"></pre><p><code>SRC</code> — автор действия, <code>DST</code> — другой пользователь, <code>UNIXTS</code> — время события. Это первые шесть строк исходного файла, без генерации.</p><div id="mo-raw-table" class="table-wrap"></div></div></details>
-<div class="gl-charts mo-distributions"><figure class="gl-panel"><figcaption><strong>Распределение степеней LCC</strong><span>Число пользователей по интервалам степени</span></figcaption><div id="mo-degree-chart" class="gl-chart"></div></figure><figure class="gl-panel"><figcaption><strong>Распределение весов LCC</strong><span id="mo-weight-hist-caption">Основная модель: w = 1 / frequency</span></figcaption><div id="mo-weight-chart" class="gl-chart"></div></figure></div>
-<p class="gl-caption">Оба распределения относятся ко всей обработанной крупнейшей компоненте, а не к текущей выборке. Интервалы степеней и частот логарифмические, высота столбца — фактическое число объектов. Точные границы и значения доступны в подсказках и метаданных.</p>
+<h2 id="scalability">Как растут затраты</h2>
+<p>Чем больше рёбер, тем больше соседей нужно проверить, записей обработать в очереди или рёбер отсортировать. Измените тип графа и его размер.</p>
+<div class="lesson-controls"><label>Тип графа<select id="gg-density"><option value="sparse">Разреженный · E ≈ 3V</option><option value="dense">Полный · E = V(V − 1)/2</option></select></label><label for="gg-size"><span>До <output id="gg-size-value">5 000</output> вершин</span><input id="gg-size" type="range" min="500" max="20000" step="500" value="5000"></label></div>
+<div class="gl-legend lesson-legend"><span class="gl-dijkstra">Дейкстра</span><span class="gl-prim">Прим · пунктир</span><span class="gl-kruskal">Крускал</span></div>
+<div class="gl-charts"><figure class="gl-panel"><figcaption><strong>Рост вычислительной работы</strong><span>Нормированные функции сложности</span></figcaption><div id="gg-time-chart" class="gl-chart"></div></figure><figure class="gl-panel"><figcaption><strong>Рост дополнительной памяти</strong><span>Масштаб O(V + E) для всех трёх версий</span></figcaption><div id="gg-memory-chart" class="gl-chart"></div></figure></div>
+<p class="gl-caption"><strong>Теоретические оценки.</strong> Здесь нет замеров времени или памяти. Каждая функция нормирована к 1 при V = 100; скрытые константы не учитываются. Кривые Дейкстры и Прима совпадают, а на графике памяти совпадают все три. Это не рейтинг скорости алгоритмов.</p>
+<p id="gg-explanation" class="lesson-insight" role="status" aria-live="polite"></p>
+<details><summary>Формулы и числовые значения графиков</summary><div class="body"><p>Сравниваем функции (V + E) log₂ V у Дейкстры и Прима и E log₂ E + V у Крускала. Для памяти берём V + E. Нормировка: f(V,E) / f(100,E₁₀₀).</p><div id="gg-values" class="table-wrap"></div></div></details>
+<p class="small muted">Для плотных графов у Дейкстры и Прима есть версии с матрицей за O(V²). Их можно рассмотреть отдельно: оценки выше относятся к версиям с кучей.</p>
 
-<h2 id="preprocessing">Подготовка данных</h2>
-<ol class="mo-pipeline" aria-label="Этапы подготовки"><li>Скачать оригинал</li><li>Разобрать SRC, DST, UNIXTS</li><li>Удалить self-loops</li><li>Убрать направление</li><li>Объединить пары</li><li>Посчитать частоты</li><li>Назначить веса</li><li>Найти компоненты</li><li>Выделить LCC</li><li>Сохранить граф</li></ol>
-<div id="mo-preprocessing-table" class="table-wrap"></div>
-<p><strong>Основная модель:</strong> <span class="gl-formula">w(u,v) = 1 / frequency(u,v)</span>. Чем больше событий между двумя пользователями в обоих направлениях, тем ниже условная стоимость связи. Веса не содержатся в SNAP: это исследовательская модель, основанная на реальной частоте. Временной порядок событий после агрегации не используется.</p>
-<details><summary>Альтернативные модели и воспроизводимость</summary><div class="body"><p><code>1 / log(1 + frequency)</code> использует натуральный логарифм и сглаживает преимущество очень частых взаимодействий. <code>w = 1</code> — контроль: кратчайшее расстояние равно числу переходов, а любой остов имеет вес V − 1. Абсолютные веса разных моделей имеют разный смысл и не сравниваются как одинаковые физические величины.</p><p>Выборка строится BFS из LCC. Seed определяет начальную вершину выборки и циклический порядок обхода соседей. Для собственного исходного ID он становится корнем выборки. Префиксы BFS вложены и связны; затем добавляются все существующие рёбра между выбранными вершинами. Для прореживания сохраняется BFS-дерево, остальные рёбра выбираются по фиксированному хешу с seed. Количество: max(V − 1, round(pE)).</p><p>Изолированные после удаления петель исходные вершины учитываются в числе компонент. Все три алгоритма внутри эксперимента используют один подготовленный граф. Плотность: <span class="gl-formula">ρ = 2E / (V(V − 1))</span>. Даже полная MathOverflow — разреженная сеть; исследуется плотность внутри неё, а не произвольные плотные графы.</p><p id="mo-data-version" class="gl-caption"></p></div></details>
-
-<h2 id="experiment">Экспериментальная лаборатория</h2>
-<p>Настройте эксперимент на реальном MathOverflow. Полный граф загружается только при первом запуске; все вычисления и проверки выполняются в фоновом Web Worker.</p>
-<section class="gl-panel" aria-label="Параметры эксперимента">
-<form id="mo-form"><div class="mo-controls">
-<label>Алгоритмы<select id="mo-algorithm"><option value="all">Все три</option><option value="dijkstra">Дейкстра · SSSP</option><option value="prim">Прим · MST</option><option value="kruskal">Крускал · MST</option></select></label>
-<label>Число вершин<select id="mo-size"><option value="100">100</option><option value="500">500</option><option value="1000" selected>1 000</option><option value="2500">2 500</option><option value="5000">5 000</option><option value="10000">10 000</option><option value="20000">20 000</option><option value="0">Вся LCC · 24 668</option></select></label>
-<label>Доля рёбер<select id="mo-fraction"><option value="0.1">10 % · минимум V − 1</option><option value="0.25">25 %</option><option value="0.5">50 %</option><option value="0.75">75 %</option><option value="1" selected>100 %</option></select></label>
-<label>Стартовая вершина<select id="mo-source"><option value="high">Максимальная степень</option><option value="median">Медианная степень</option><option value="low">Минимальная степень</option><option value="random">Случайная · по seed</option><option value="custom">Свой ID пользователя</option></select></label>
-<label>ID пользователя<input id="mo-source-id" type="number" min="0" step="1" value="1" disabled></label>
-<label>Модель весов<select id="mo-model"><option value="frequency">1 / frequency</option><option value="log">1 / log(1 + frequency)</option><option value="unit">1 · контроль</option></select></label>
-<label>Повторные запуски<input id="mo-repeats" type="number" min="1" max="30" step="1" value="5" required></label>
-<label>Random seed<input id="mo-seed" type="number" min="0" max="4294967295" step="1" value="42" required></label>
-<label>Серия<select id="mo-suite"><option value="single">1 · Один граф</option><option value="scale">2 · Масштабируемость</option><option value="density">3 · Плотность</option><option value="start">4 · Стартовая вершина</option><option value="weight">5 · Модель весов</option><option value="all" selected>Все серии + SPT / MST</option></select></label>
-</div><div class="mo-actions"><button id="mo-run" class="primary" type="submit">Запустить эксперимент</button><button id="mo-compare" type="button">Сравнить все алгоритмы</button><button id="mo-reset" type="button">Сбросить параметры</button><button id="mo-cancel" type="button" hidden>Остановить</button></div></form>
-<progress id="mo-progress" value="0" max="1" hidden aria-label="Выполнение серии"></progress>
-<p id="mo-status" class="gl-caption" role="status" aria-live="polite">Загружаем сохранённый отчёт…</p>
-<noscript><p>Включите JavaScript для лаборатории. <a href="data/graphs/mathoverflow-reference.json">Сохранённый отчёт</a> и описание методики доступны без него.</p></noscript>
-</section>
-<div class="mo-report-toolbar"><div class="gl-segment" role="group" aria-label="Среда измерений"><button id="mo-reference" type="button" aria-pressed="true">Node.js · сохранённый отчёт</button><button id="mo-live" type="button" aria-pressed="false" disabled>Браузер · мой запуск</button></div><a href="data/graphs/mathoverflow-reference.json" download class="small">Исходный отчёт JSON</a></div>
-<p id="mo-environment" class="gl-caption"></p>
-<label class="mo-record-label">Показать эксперимент<select id="mo-record"></select></label>
-<div id="mo-graph-facts" class="gl-facts"></div>
-<p id="mo-stage-times" class="gl-caption"></p>
-<div id="gl-results" class="gl-result-grid"></div>
-
-<h2 id="performance">Производительность и масштабируемость</h2>
-<div class="gl-legend mo-legend"><span class="gl-dijkstra">Дейкстра</span><span class="gl-prim">Прим</span><span class="gl-kruskal">Крускал</span></div>
-<div class="gl-charts"><figure class="gl-panel"><figcaption><strong>Время выполнения</strong><span>Медиана, мс · один и тот же граф</span></figcaption><div id="mo-time-chart" class="gl-chart"></div><p id="mo-time-interpretation" class="gl-caption"></p></figure><figure class="gl-panel"><figcaption><strong>Estimated Memory Usage</strong><span>Расчётная ёмкость числовых структур, КиБ</span></figcaption><div id="mo-memory-chart" class="gl-chart"></div><p id="mo-memory-interpretation" class="gl-caption"></p></figure><figure class="gl-panel"><figcaption><strong>Разброс времени</strong><span>Минимум, Q1, медиана, Q3, максимум · мс</span></figcaption><div id="mo-runtime-chart" class="gl-chart"></div><p id="mo-runtime-interpretation" class="gl-caption"></p></figure><figure class="gl-panel"><figcaption><strong>Вес минимального остова</strong><span>Только Прим и Крускал · одна модель весов</span></figcaption><div id="mo-mst-chart" class="gl-chart"></div><p id="mo-mst-interpretation" class="gl-caption"></p></figure></div>
-<p id="mo-performance-note" class="gl-caption"></p>
-<div class="gl-chart-toolbar"><label>Показатель<select id="mo-chart-metric"><option value="time">Медианное время · мс</option><option value="memory">Расчётная память · КиБ</option><option value="edges">Просмотры рёбер</option></select></label><label>Размер на оси X<select id="mo-scale-axis"><option value="n">Вершины V</option><option value="m">Рёбра E</option></select></label></div>
-<div class="gl-charts"><figure class="gl-panel"><figcaption><strong>Масштабируемость</strong><span>100 … 24 668 вершин · фактические V и E</span></figcaption><div id="mo-scale-chart" class="gl-chart"></div><p id="mo-scale-interpretation" class="gl-caption"></p></figure><figure class="gl-panel"><figcaption><strong>Влияние плотности</strong><span>Одни вершины · только существующие рёбра</span></figcaption><div id="mo-density-chart" class="gl-chart"></div><p id="mo-density-interpretation" class="gl-caption"></p></figure></div>
-<p class="gl-caption">Переключайте ось и показатель для зависимостей V/E–время, V–память и размер–операции. При росте E Крускал сортирует больше рёбер; у Прима и Дейкстры увеличиваются просмотры смежности и могут расти куча и число её операций. Графики показывают измеренные точки без теоретической экстраполяции.</p>
-<details><summary>Точные числовые данные графиков</summary><div id="mo-chart-table" class="body table-wrap"></div></details>
-<h3 id="operations">Операции алгоритмов</h3>
-<label class="mo-inline-label">Показать счётчик<select id="mo-operation"><option value="edgeChecks">Просмотры рёбер</option><option value="verticesProcessed">Обработанные вершины</option><option value="heapPush">Добавления в очередь</option><option value="heapPop">Извлечения из очереди</option><option value="maxQueueSize">Максимальный размер очереди</option><option value="relaxAttempts">Попытки релаксации · Дейкстра</option><option value="successfulRelaxations">Успешные релаксации · Дейкстра</option><option value="keyComparisons">Проверки ключа · Прим</option><option value="keyUpdates">Улучшения ключа · Прим</option><option value="sortComparisons">Сравнения сортировки · Крускал</option><option value="finds">DSU find · Крускал</option><option value="unions">Успешные DSU union · Крускал</option><option value="rejected">Отклонения из-за цикла · Крускал</option></select></label>
-<div id="mo-operations-chart" class="gl-chart mo-wide-chart"></div>
-<div id="mo-operations-table" class="table-wrap"></div>
-<p class="gl-caption">Счётчики получены в отдельном нетаймируемом запуске. Просмотр ребра у алгоритмов с кучей — одна запись списка смежности (до 2E); у Крускала — ребро после сортировки до завершения остова. Обработанные вершины Крускала — инициализированные элементы DSU. Попытки релаксации и сравнения ключа считаются только для ещё не обработанного соседа. Устаревшие извлечения входят в счётчик очереди. Разные операции не складываются в общий рейтинг.</p>
-<h3 id="sensitivity">Чувствительность к старту и весам</h3>
-<p>Для стартовой вершины фиксируем граф и сравниваем минимальную, медианную и максимальную степень, а также seed-зависимый случайный старт. Крускал исключён из этой серии: источник ему не нужен. Веса в серии моделей меняются при неизменных вершинах и рёбрах.</p>
-<div id="mo-start-table" class="table-wrap"></div><div id="mo-model-table" class="table-wrap"></div>
-<p class="gl-caption">Доля общих рёбер сравнивает результат с опорным деревом того же алгоритма на выбранном графе. Отпечаток дополнительно позволяет заметить изменение набора рёбер. Равный вес не требует одинаковой структуры MST. Абсолютные значения весов и расстояний разных моделей не эквивалентны по смыслу.</p>
-
-<h2 id="trees">Дерево путей и минимальный остов</h2>
-<p>Шестой эксперимент: 18 реальных пользователей MathOverflow, одинаковые позиции вершин и один источник для всех деревьев. Этот небольшой связный подграф вычисляется отдельно от большого benchmark.</p>
-<section class="gl-panel"><div class="mo-tree-toolbar"><label>Дерево<select id="mo-tree-algorithm"><option value="dijkstra">Дейкстра · SPT</option><option value="prim">Прим · MST</option><option value="kruskal">Крускал · MST</option></select></label><label><input id="mo-tree-overlay" type="checkbox"> Показать SPT пунктиром</label></div><div id="mo-tree-graph" class="mo-real-tree"></div><p id="mo-tree-caption" class="gl-caption"></p></section>
-<div id="mo-tree-table" class="table-wrap"></div>
-<details><summary>Совпадение рёбер и исходные пользователи</summary><div class="body"><div id="mo-overlap-table" class="table-wrap"></div><div id="mo-tree-ids" class="table-wrap"></div></div></details>
-<p><span class="gl-formula">Stretch(s,v) = d<sub>MST</sub>(s,v) / d<sub>Dijkstra</sub>(s,v)</span>. Источник исключён из средних, максимумов и stretch. Значение 1 означает сохранение кратчайшего расстояния; больше 1 — удлинение пути в остове. Дерево с минимальной суммой весов не обязано сохранять кратчайшие пути.</p>
-
-<h2 id="validation">Автоматическая проверка корректности</h2>
-<div id="mo-validation"></div>
-<details><summary>Что проверяется и какой допуск используется</summary><div class="body"><p><strong>Дейкстра:</strong> источник имеет расстояние 0; все расстояния конечны и неотрицательны; дерево содержит V − 1 исходное ребро, связно и ациклично; длины восстановленных путей равны расстояниям; для каждого ребра выполнены оба неравенства оптимальности.</p><p><strong>Прим и Крускал:</strong> V − 1 исходное ребро, связность, отсутствие циклов, совпадение заявленного и пересчитанного веса. Дополнительно проверяется независимое свойство цикла: ни одно ребро графа не легче максимального ребра на пути между его концами в остове. Веса двух MST сравниваются, если запущены оба алгоритма.</p><p>Для чисел с плавающей точкой используется |a − b| ≤ 10⁻⁹ × max(1, |a|, |b|). Проверки не входят во время алгоритма. Метаданные отдельно подтверждают сохранение числа взаимодействий при агрегации.</p><p>Автотесты сравнивают малые дробно-взвешенные графы с независимым Floyd–Warshall и полным перебором остовов, проверяют известные ответы, ошибки сертификатов, seed, модели и полную LCC.</p></div></details>
-
-<h2 id="comparison">Итоговое сравнение</h2>
-<div id="mo-comparison-table" class="table-wrap"></div>
-<div class="mo-export-toolbar"><label>Сортировать запуски<select id="mo-sort"><option value="median">По медианному времени</option><option value="memory">По расчётной памяти</option><option value="vertices">По числу вершин</option><option value="algorithm">По алгоритму</option></select></label><label>Формат<select id="mo-export-format"><option value="json">JSON · полный отчёт</option><option value="csv">CSV · все запуски</option></select></label><button id="mo-export" type="button">Экспорт результатов</button></div>
-<details><summary>Все запуски серии · сортируемая таблица</summary><div id="mo-all-runs" class="body table-wrap"></div></details>
-
-<h2 id="findings">Выводы по экспериментам</h2>
-<ul id="mo-findings" class="mo-findings"></ul>
-<p class="def"><strong>Границы исследования.</strong> Один социальный датасет преобразован из направленного временного графа в статический неориентированный. Веса — модель по частоте, а выборка BFS не является равномерной случайной сетью. Производительность зависит от устройства, движка, JIT и сборщика мусора. Дейкстра и MST-алгоритмы решают разные задачи; результаты не обобщаются автоматически на все типы графов.</p>
-
-<h2 id="method">Источники и воспроизведение</h2>
-<p><a href="https://snap.stanford.edu/data/sx-mathoverflow.html" target="_blank" rel="noopener">Stanford SNAP · MathOverflow temporal network</a>. Рекомендуемая цитата: A. Paranjape, A. R. Benson, J. Leskovec. <em>Motifs in Temporal Networks.</em> WSDM, 2017. Исходный объединённый файл хранится в <code>data/graphs/raw/sx-mathoverflow.txt.gz</code>.</p>
-<details><summary>Методология времени и расчёт памяти</summary><div class="body"><p>Один прогрев, затем выбранное число повторов. Для коротких запусков один sample — пакет из 1–64 полных вычислений, нормированный на один вызов; batchSize сохраняется в отчёте. Очерёдность алгоритмов циклически меняется; основной показатель — медиана. Также показываем среднее, минимум, максимум, выборочное стандартное отклонение и квартили. При одном повторе стандартное отклонение не определено.</p><p>Счётчики и проверки выполняются отдельно от основных замеров. Время Крускала включает сортировку; её медиана получена из тех же таймируемых запусков. Загрузка, декодирование, BFS, выбор рёбер, назначение весов и построение CSR показаны отдельно и не входят во время алгоритмов. Пропускная способность — число просмотров рёбер / медианное время; она сравнивает именно эти реализации, а не эквивалентные операции.</p><p><strong>Estimated Memory Usage</strong> — сумма ёмкостей дополнительных типизированных числовых буферов, включая результат. Для Дейкстры/Прима: 8V + 4V + V + 4(V − 1) + 12C байт, где C — выделенная ёмкость кучи. Для Крускала: 4E + 5V + 4(V − 1). Это расчёт, не измеренный пик и не RSS. Не включены накладные расходы объектов JS, память движка, временные буферы sort, одновременное существование старых буферов при расширении кучи и задержки GC. Входной граф и структуры валидации исключены.</p><p>Сохранённый отчёт измерен программно в Node.js и подписан характеристиками окружения. Новые замеры в браузере показываются отдельно. Даже повторный запуск с тем же seed воспроизводит входной граф, но не точные значения времени.</p></div></details>
-<details><summary>Команды и структура файлов</summary><div class="body"><pre><code>python3 code/graphs/preprocess_mathoverflow.py
-node code/graphs/verify_mathoverflow.cjs
-node code/graphs/benchmark_mathoverflow.cjs
-python3 -m http.server 8000</code></pre><p>Из корня папки <code>8</code> откройте <code>http://localhost:8000/graphs.html</code>. Сайт статический и совместим с GitHub Pages. Для запуска с диска предусмотрена отдельная ленивая загрузка данных; для разработки предпочтителен HTTP-сервер.</p><p><a href="code/graphs/README.md">Полная документация</a> · <a href="code/graphs/preprocess_mathoverflow.py">Preprocessing Python</a> · <a href="assets/viz/mathoverflow-engine.js">Benchmark JavaScript</a> · <a href="data/graphs/mathoverflow-meta.json">Метаданные и SHA-256</a> · <a href="data/graphs/mathoverflow-reference.json">Реальные исходные замеры</a></p></div></details>
+<h2 id="practice">Практика на Python</h2>
+<p>Работа с реальным датасетом вынесена в отдельный Jupyter Notebook: понятная подготовка данных, реализации алгоритмов, проверки и настоящие замеры.</p>
+<p class="lesson-download"><a class="btn" href="mathoverflow.ipynb" download>Скачать mathoverflow.ipynb</a><a href="https://github.com/rniwd/algorithm-analysis-textbook/blob/main/mathoverflow.ipynb" target="_blank" rel="noopener">Посмотреть ноутбук на GitHub</a></p>
 </main>
 </div>
 </body>

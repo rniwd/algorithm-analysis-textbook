@@ -1,4 +1,15 @@
 /* Graph laboratory: inherits the textbook's typography, surfaces and themes. */
+.lesson-pseudo { font-size: .875rem; line-height: 1.6; }
+.lesson-formula { background: var(--accent-soft); border-radius: 6px; padding: .75rem 1rem; overflow-x: auto; }
+.lesson-comparison { min-width: 660px; }
+.lesson-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1.5rem; margin: 1.2rem 0; }
+.lesson-controls label { display: flex; flex-direction: column; gap: .5rem; min-width: 0; max-width: 100%; }
+.lesson-controls label:last-child { flex: 1; min-width: 170px; }
+.lesson-controls input { width: 100%; }
+.lesson-legend { flex-wrap: wrap; margin-bottom: 1rem; }
+.lesson-insight { border-left: 2px solid var(--accent); padding: .2rem 0 .2rem 1rem; margin: 1.3rem 0; }
+.lesson-download { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; font-size: .9rem; }
+.lesson-download .btn { display: inline-block; }
 .graph-page { max-width: 860px; --dijkstra: var(--accent); --prim: #20816c; --kruskal: #ab6522; }
 .graph-page h1 { font-size: clamp(1.9rem, 4vw, 2.65rem); letter-spacing: -.035em; }
 .lang-switch .lang-unavailable { color: var(--muted); background: transparent; cursor: default; }

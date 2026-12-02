@@ -50,7 +50,7 @@ python3 verify_answers.py     # проверка всех числовых от�
 <tr><td><code>m2_rec_max.py</code>, <code>m2_fast_pow.py</code>, <code>m2_rec_sum.py</code></td><td>свои примеры модуля 2, лимит рекурсии в Python</td></tr>
 <tr><td><code>hw_insertion_sort.py</code>, <code>hw_merge_sort.py</code></td><td>домашнее задание: <a href="sorting.html">сортировки вставками и слиянием</a></td></tr>
 <tr><td><code>hw_grasshopper.py</code></td><td>задача о <a href="grasshopper.html">кузнечике на лестнице</a></td></tr>
-<tr><td><a href="code/graphs/preprocess_mathoverflow.py"><code>graphs/preprocess_mathoverflow.py</code></a><br><a href="code/graphs/benchmark_mathoverflow.cjs"><code>graphs/benchmark_mathoverflow.cjs</code></a></td><td><a href="graphs.html">MathOverflow: Дейкстра, Прим и Крускал</a>: подготовка реальных данных Python, benchmark JavaScript, независимые проверки, оценка памяти и шесть экспериментов</td></tr>
+<tr><td><a href="mathoverflow.ipynb"><code>mathoverflow.ipynb</code></a></td><td>Отдельное исследование MathOverflow целиком на Python: подготовка реальных данных, три алгоритма, измерения времени и пиковой памяти, проверки и графики</td></tr>
 <tr><td><code>tasks/m1_e1_triple_loop.py</code>, <code>tasks/m2_e1_split.py</code></td><td>решения эмпирических задач</td></tr>
 <tr><td><code>verify_answers.py</code></td><td>все числовые ответы задач и квизов сайта</td></tr>
 </tbody>
@@ -58,10 +58,9 @@ python3 verify_answers.py     # проверка всех числовых от�
 </div>
 <p>Графики из этих скриптов показаны в разделах эмпирической проверки <a href="module1.html#empirical">модуля 1</a> и <a href="module2.html#empirical">модуля 2</a>.</p>
 
-<h2 id="snap">Данные графов · SNAP MathOverflow</h2>
-<p><a href="graphs.html">Практикум по графам</a> использует <a href="https://snap.stanford.edu/data/sx-mathoverflow.html">Stanford SNAP MathOverflow</a> — объединённый направленный временной граф взаимодействий пользователей. Оригинальный файл <code>sx-mathoverflow.txt.gz</code> сохранён в <code>data/graphs/raw/</code>. Для экспериментов события агрегируются по неориентированным парам, веса строятся из частоты взаимодействий; <a href="graphs.html#preprocessing">методика</a> описывает все преобразования и ограничения.</p>
-<p>A. Paranjape, A. R. Benson, J. Leskovec. <em>Motifs in Temporal Networks.</em> WSDM, 2017.</p>
-<p><a href="code/graphs/README.md">Воспроизведение и документация</a> · <a href="data/graphs/mathoverflow-meta.json">Метаданные и SHA-256</a> · <a href="data/graphs/mathoverflow-reference.json">Измеренный отчёт Node.js</a>. Предыдущие эксперименты ca-GrQc, ca-HepTh и Facebook сохранены в репозитории как архив; текущая страница их не использует.</p>
+<h2 id="snap">Практическое исследование на Python</h2>
+<p>Работа с <a href="https://snap.stanford.edu/data/sx-mathoverflow.html">Stanford SNAP MathOverflow</a> вынесена в <a href="mathoverflow.ipynb" download>Jupyter Notebook</a>. Описание данных, обработка, реальные измерения и выводы находятся внутри него. На <a href="graphs.html">странице алгоритмов</a> показаны теория, псевдокод и учебные модели.</p>
+<p>Источник датасета: A. Paranjape, A. R. Benson, J. Leskovec. <em>Motifs in Temporal Networks.</em> WSDM, 2017. <a href="code/graphs/README.md">Инструкция по запуску ноутбука</a>.</p>
 
 <h2 id="tools">Инструменты</h2>
 <ul>
