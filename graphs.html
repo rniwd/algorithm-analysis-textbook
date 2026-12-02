@@ -26,42 +26,62 @@
 <h3 id="dijkstra">Дейкстра · ближайшая вершина</h3>
 <p>Начинаем с источника s. Выбираем вершину с наименьшим известным расстоянием и пробуем улучшить пути через неё к соседям. Веса должны быть неотрицательными.</p>
 <p class="gl-formula lesson-formula">d[v] ← min(d[v], d[u] + w(u, v))</p>
-<details class="lesson-code"><summary>Псевдокод Дейкстры</summary><div class="body"><pre class="lesson-pseudo" aria-label="Псевдокод Дейкстры"><code>d[s] ← 0; остальные расстояния ← ∞
-добавить (0, s) в очередь с приоритетом
-пока очередь не пуста:
-    извлечь (расстояние, u) с наименьшим приоритетом
-    если запись устарела: пропустить её
-    для каждого ребра (u, v, w):
-        если d[u] + w &lt; d[v]:
-            d[v] ← d[u] + w; parent[v] ← u
-            добавить (d[v], v) в очередь
-вернуть расстояния и дерево предков</code></pre></div></details>
+<details class="lesson-code"><summary>Псевдокод Дейкстры</summary><div class="body"><pre class="pseudo lesson-pseudo" lang="en" aria-label="Псевдокод Дейкстры">ALGORITHM Dijkstra(G, s)
+//Input: weighted graph G = (V, E), nonnegative weights, source s
+//Output: shortest distances d and predecessor array parent
+for each v in V do
+    d[v] ← ∞; parent[v] ← NIL
+d[s] ← 0
+Q ← empty min-priority queue
+Insert(Q, (0, s))
+while Q is not empty do
+    (du, u) ← ExtractMin(Q)
+    if du = d[u]
+        for each (v, w) in Adj[u] do
+            if d[u] + w &lt; d[v]
+                d[v] ← d[u] + w
+                parent[v] ← u
+                Insert(Q, (d[v], v))
+return d, parent</pre></div></details>
 
 <h3 id="prim">Прим · самое дешёвое подключение</h3>
 <p>Растим одно дерево от стартовой вершины. На каждом шаге подключаем новую вершину самым лёгким ребром на границе дерева. Ключ key[v] — стоимость лучшего подключения.</p>
-<details class="lesson-code"><summary>Псевдокод Прима</summary><div class="body"><pre class="lesson-pseudo" aria-label="Псевдокод Прима"><code>key[s] ← 0; остальные ключи ← ∞
-добавить (0, s) в очередь; дерево T ← ∅
-пока очередь не пуста:
-    извлечь вершину u с наименьшим ключом
-    если u уже добавлена: пропустить её
-    добавить u и её ребро подключения (если есть) в T
-    для каждого ребра (u, v, w), где v ещё вне T:
-        если w &lt; key[v]:
-            key[v] ← w; parent[v] ← u
-            добавить (key[v], v) в очередь
-вернуть T</code></pre></div></details>
+<details class="lesson-code"><summary>Псевдокод Прима</summary><div class="body"><pre class="pseudo lesson-pseudo" lang="en" aria-label="Псевдокод Прима">ALGORITHM Prim(G, s)
+//Input: connected weighted undirected graph G = (V, E), start s
+//Output: edge set T of a minimum spanning tree
+for each v in V do
+    key[v] ← ∞; parent[v] ← NIL; inTree[v] ← false
+key[s] ← 0; T ← ∅
+Q ← empty min-priority queue
+Insert(Q, (0, s))
+while Q is not empty do
+    (k, u) ← ExtractMin(Q)
+    if not inTree[u]
+        inTree[u] ← true
+        if parent[u] ≠ NIL
+            T ← T ∪ {(parent[u], u)}
+        for each (v, w) in Adj[u] do
+            if not inTree[v] and w &lt; key[v]
+                key[v] ← w; parent[v] ← u
+                Insert(Q, (key[v], v))
+return T</pre></div></details>
 
 <h3 id="kruskal">Крускал · самое лёгкое ребро без цикла</h3>
 <p>Сначала сортируем все рёбра по весу. Берём ребро, если оно соединяет разные компоненты. Для проверки используем DSU — структуру непересекающихся множеств.</p>
-<details class="lesson-code"><summary>Псевдокод Крускала</summary><div class="body"><pre class="lesson-pseudo" aria-label="Псевдокод Крускала"><code>отсортировать рёбра по возрастанию веса
-создать отдельное множество для каждой вершины
-дерево T ← ∅
-для каждого ребра (u, v, w) в отсортированном порядке:
-    если find(u) ≠ find(v):
-        добавить ребро в T
-        union(u, v)
-    если в T уже V − 1 рёбер: остановиться
-вернуть T</code></pre></div></details>
+<details class="lesson-code"><summary>Псевдокод Крускала</summary><div class="body"><pre class="pseudo lesson-pseudo" lang="en" aria-label="Псевдокод Крускала">ALGORITHM Kruskal(G)
+//Input: connected weighted undirected graph G = (V, E)
+//Output: edge set T of a minimum spanning tree
+for each v in V do
+    MakeSet(v)
+T ← ∅
+L ← edges E sorted by nondecreasing weight
+for each (u, v) in L do
+    if Find(u) ≠ Find(v)
+        T ← T ∪ {(u, v)}
+        Union(u, v)
+        if |T| = |V| − 1
+            return T
+return T</pre></div></details>
 <p class="gl-caption">Псевдокод Прима и Крускала записан для связного неориентированного графа. Если граф несвязный, Крускал получает лес, а Прим нужно перезапускать для остальных компонент.</p>
 
 <h2 id="animation">Посмотреть по шагам</h2>
